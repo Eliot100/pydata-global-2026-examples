@@ -1,0 +1,354 @@
+{
+  "level": 1,
+  "kind": "toy_illustrative",
+  "n_wires": 28,
+  "n_entities": 19,
+  "total_usd": 786500.0,
+  "date_min": "2013-11-04",
+  "date_max": "2013-11-13",
+  "integration_nodes": [
+    "HILUX SERVICES LP",
+    "POLUX MANAGEMENT LP",
+    "LCM ALLIANCE LLP",
+    "METASTAR INVEST LLP"
+  ],
+  "swift_decoded": [
+    {
+      "bic": "BARCGB22",
+      "bank_code": "BARC",
+      "country_iso2": "GB",
+      "country_name": "United Kingdom",
+      "location": "22",
+      "branch": ""
+    },
+    {
+      "bic": "DEUTDEFFXXX",
+      "bank_code": "DEUT",
+      "country_iso2": "DE",
+      "country_name": "Germany",
+      "location": "FF",
+      "branch": "XXX"
+    },
+    {
+      "bic": "FOREEE2X",
+      "bank_code": "FORE",
+      "country_iso2": "EE",
+      "country_name": "Estonia",
+      "location": "2X",
+      "branch": ""
+    },
+    {
+      "bic": "PAHAAZ22",
+      "bank_code": "PAHA",
+      "country_iso2": "AZ",
+      "country_name": "Azerbaijan",
+      "location": "22",
+      "branch": ""
+    }
+  ],
+  "inn_decoded": [
+    {
+      "raw": "INN5240004417.KPP524001001",
+      "inn": "5240004417",
+      "kpp": "524001001",
+      "kind": "legal_entity_10"
+    },
+    {
+      "raw": "INN7707083893",
+      "inn": "7707083893",
+      "kpp": null,
+      "kind": "legal_entity_10"
+    }
+  ],
+  "foreee2x_country": {
+    "bic": "FOREEE2X",
+    "bank_code": "FORE",
+    "country_iso2": "EE",
+    "country_name": "Estonia",
+    "location": "2X",
+    "branch": ""
+  },
+  "flow": {
+    "n_nodes": 19,
+    "n_edges": 28,
+    "max_flow_usd": 314500.0,
+    "core_through": {
+      "HILUX SERVICES LP": {
+        "in_usd": 134000.0,
+        "out_usd": 119500.0,
+        "net_usd": 14500.0,
+        "maxflow_in": 108500.0,
+        "maxflow_out": 108500.0
+      },
+      "POLUX MANAGEMENT LP": {
+        "in_usd": 65500.0,
+        "out_usd": 80000.0,
+        "net_usd": -14500.0,
+        "maxflow_in": 59500.0,
+        "maxflow_out": 59500.0
+      },
+      "LCM ALLIANCE LLP": {
+        "in_usd": 113500.0,
+        "out_usd": 94000.0,
+        "net_usd": 19500.0,
+        "maxflow_in": 94000.0,
+        "maxflow_out": 94000.0
+      },
+      "METASTAR INVEST LLP": {
+        "in_usd": 90000.0,
+        "out_usd": 102000.0,
+        "net_usd": -12000.0,
+        "maxflow_in": 90000.0,
+        "maxflow_out": 90000.0
+      }
+    },
+    "sources": [
+      {
+        "name": "FOREEE2X",
+        "out_usd": 80000.0
+      },
+      {
+        "name": "INN7707083893",
+        "out_usd": 70000.0
+      },
+      {
+        "name": "BARCGB22",
+        "out_usd": 60000.0
+      },
+      {
+        "name": "INN5240004417.KPP524001001",
+        "out_usd": 50000.0
+      },
+      {
+        "name": "PAHAAZ22",
+        "out_usd": 45000.0
+      },
+      {
+        "name": "DEUTDEFFXXX",
+        "out_usd": 40000.0
+      }
+    ],
+    "sinks": [
+      {
+        "name": "MEP CONSULTING BV",
+        "in_usd": 95000.0
+      },
+      {
+        "name": "MEDIA ADVISORY SA",
+        "in_usd": 85000.0
+      },
+      {
+        "name": "UNESCO SPOUSE GMBH",
+        "in_usd": 75000.0
+      },
+      {
+        "name": "ELECTION OBSERVER LTD",
+        "in_usd": 65000.0
+      }
+    ],
+    "integration_share_of_outflow": 0.5028607755880483
+  },
+  "regimes": {
+    "layering": {
+      "n_days": 5,
+      "n_txns": 18,
+      "volume_usd": 121500.0,
+      "avg_usd": 6750.0,
+      "mean_daily_count": 3.6
+    },
+    "payoff": {
+      "n_days": 2,
+      "n_txns": 4,
+      "volume_usd": 320000.0,
+      "avg_usd": 80000.0,
+      "mean_daily_count": 2.0
+    },
+    "n_days": 10
+  },
+  "daily": [
+    {
+      "date": "2013-11-04",
+      "n": 2,
+      "volume_usd": 150000.0,
+      "avg_usd": 75000.0
+    },
+    {
+      "date": "2013-11-05",
+      "n": 2,
+      "volume_usd": 110000.0,
+      "avg_usd": 55000.0
+    },
+    {
+      "date": "2013-11-06",
+      "n": 2,
+      "volume_usd": 85000.0,
+      "avg_usd": 42500.0
+    },
+    {
+      "date": "2013-11-07",
+      "n": 3,
+      "volume_usd": 33500.0,
+      "avg_usd": 11166.666666666666
+    },
+    {
+      "date": "2013-11-08",
+      "n": 4,
+      "volume_usd": 35000.0,
+      "avg_usd": 8750.0
+    },
+    {
+      "date": "2013-11-09",
+      "n": 3,
+      "volume_usd": 21000.0,
+      "avg_usd": 7000.0
+    },
+    {
+      "date": "2013-11-10",
+      "n": 4,
+      "volume_usd": 21000.0,
+      "avg_usd": 5250.0
+    },
+    {
+      "date": "2013-11-11",
+      "n": 4,
+      "volume_usd": 11000.0,
+      "avg_usd": 2750.0
+    },
+    {
+      "date": "2013-11-12",
+      "n": 2,
+      "volume_usd": 180000.0,
+      "avg_usd": 90000.0
+    },
+    {
+      "date": "2013-11-13",
+      "n": 2,
+      "volume_usd": 140000.0,
+      "avg_usd": 70000.0
+    }
+  ],
+  "entity_resolution": {
+    "n_records": 11,
+    "n_true_entities": 6,
+    "fuzzy_threshold_token_set": 80.0,
+    "n_string_equality_clusters": 10,
+    "n_fuzzy_clusters": 4,
+    "n_gold_same_pairs_missed_by_string_equality": 11,
+    "missed_by_string_equality": [
+      {
+        "a": "Abdul Qaddash",
+        "b": "Abu Qaddash",
+        "token_set_ratio": 91.7
+      },
+      {
+        "a": "Abdul Qaddash",
+        "b": "Al-Hajj Abdul Qaddash",
+        "token_set_ratio": 100.0
+      },
+      {
+        "a": "Abdul Qaddash",
+        "b": "Abdul Qaddash Bin Amir",
+        "token_set_ratio": 100.0
+      },
+      {
+        "a": "Abdul Qaddash",
+        "b": "Abd al-Qaddash",
+        "token_set_ratio": 81.5
+      },
+      {
+        "a": "Abu Qaddash",
+        "b": "Al-Hajj Abdul Qaddash",
+        "token_set_ratio": 77.8
+      },
+      {
+        "a": "Abu Qaddash",
+        "b": "Abdul Qaddash Bin Amir",
+        "token_set_ratio": 77.8
+      },
+      {
+        "a": "Abu Qaddash",
+        "b": "Abd al-Qaddash",
+        "token_set_ratio": 80.0
+      },
+      {
+        "a": "Al-Hajj Abdul Qaddash",
+        "b": "Abdul Qaddash Bin Amir",
+        "token_set_ratio": 76.5
+      },
+      {
+        "a": "Al-Hajj Abdul Qaddash",
+        "b": "Abd al-Qaddash",
+        "token_set_ratio": 74.3
+      },
+      {
+        "a": "Abdul Qaddash Bin Amir",
+        "b": "Abd al-Qaddash",
+        "token_set_ratio": 61.1
+      },
+      {
+        "a": "Sergey Ivanov",
+        "b": "Sergei Ivanov",
+        "token_set_ratio": 92.3
+      }
+    ],
+    "fuzzy_false_negatives": [
+      {
+        "a": "Abu Qaddash",
+        "b": "Al-Hajj Abdul Qaddash",
+        "token_set_ratio": 77.8
+      },
+      {
+        "a": "Abu Qaddash",
+        "b": "Abdul Qaddash Bin Amir",
+        "token_set_ratio": 77.8
+      },
+      {
+        "a": "Al-Hajj Abdul Qaddash",
+        "b": "Abdul Qaddash Bin Amir",
+        "token_set_ratio": 76.5
+      },
+      {
+        "a": "Al-Hajj Abdul Qaddash",
+        "b": "Abd al-Qaddash",
+        "token_set_ratio": 74.3
+      },
+      {
+        "a": "Abdul Qaddash Bin Amir",
+        "b": "Abd al-Qaddash",
+        "token_set_ratio": 61.1
+      }
+    ],
+    "fuzzy_false_positives": [
+      {
+        "a": "John R. Smith",
+        "b": "Johnny Smith",
+        "token_set_ratio": 80.0,
+        "note": "different people; naive fuzzy merge"
+      },
+      {
+        "a": "Maria Garcia",
+        "b": "Maria Garcia",
+        "token_set_ratio": 100.0,
+        "note": "different people; naive fuzzy merge"
+      }
+    ],
+    "talk_pair_john_r_smith_vs_johnny_smith": {
+      "token_set_ratio": 80.0,
+      "gold_same": false,
+      "fuzzy_merge_at_80": true
+    },
+    "same_name_same_dob_collision": {
+      "name": "Maria Garcia",
+      "dob": "1980-05-12",
+      "cities": [
+        "New York",
+        "Los Angeles"
+      ],
+      "string_equal": true,
+      "fuzzy_merge": true,
+      "gold_same": false
+    },
+    "llm_note": "Talk (Claire Sullivan analysis, not reproduced here): throwing this ER problem at an LLM fails expensively. Cultural norms (kunya Abu, honorific Al-Hajj, patronymic Bin, transliteration) are not string equality and are not a generic LLM match."
+  },
+  "notes": "Toy ledger. Core names match the talk's four UK shells; amounts and counterparties are illustrative. Real leak is Level 2."
+}

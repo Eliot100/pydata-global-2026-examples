@@ -1,0 +1,807 @@
+{
+  "talk": {
+    "title": "Stress-testing multilingual embeddings beyond single words",
+    "speaker": "Kavit Tolia",
+    "venue": "PyData Global 2026",
+    "video": "https://www.youtube.com/watch?v=CbI0HZ_uDbI"
+  },
+  "data": {
+    "flores": "mteb/FloresBitextMining devtest (FLORES-200 / FLORES+), 1012 x 204",
+    "belebele": "facebook/belebele passages aligned by link",
+    "cache": "/workspace/pydata-hackathon/data/row23_flores"
+  },
+  "n_flores": 160,
+  "n_flores_full": 1012,
+  "n_mixed_extra_same_lang": 159,
+  "n_belebele_unique_passages": 120,
+  "n_belebele_rows_per_file": 900,
+  "seed": 23,
+  "languages": {
+    "eng_Latn": "English",
+    "fra_Latn": "French",
+    "deu_Latn": "German",
+    "hin_Deva": "Hindi",
+    "guj_Gujr": "Gujarati",
+    "san_Deva": "Sanskrit"
+  },
+  "models": {
+    "labse": {
+      "id": "sentence-transformers/LaBSE",
+      "short": "LaBSE",
+      "year": 2020,
+      "kind": "translation-matching",
+      "uses_prefix": false
+    },
+    "me5": {
+      "id": "intfloat/multilingual-e5-small",
+      "short": "mE5-small",
+      "year": 2024,
+      "kind": "retrieval",
+      "uses_prefix": true
+    },
+    "granite": {
+      "id": "ibm-granite/granite-embedding-278m-multilingual",
+      "short": "Granite-278m",
+      "year": 2025,
+      "kind": "retrieval",
+      "uses_prefix": false
+    },
+    "bge_m3": {
+      "id": "BAAI/bge-m3",
+      "short": "BGE-M3",
+      "year": 2024,
+      "kind": "retrieval",
+      "uses_prefix": false
+    }
+  },
+  "skipped": {
+    "google/embeddinggemma-300m": "gated (license acceptance required)",
+    "Qwen/Qwen3-Embedding-0.6B": "skipped for CPU-only runtime budget"
+  },
+  "prefixes": {
+    "labse": {
+      "query": null,
+      "passage": null,
+      "symmetric": null
+    },
+    "me5": {
+      "query": "query: ",
+      "passage": "passage: ",
+      "symmetric": "query: "
+    },
+    "granite": {
+      "query": null,
+      "passage": null,
+      "symmetric": null
+    },
+    "bge_m3": {
+      "query": null,
+      "passage": null,
+      "symmetric": null
+    }
+  },
+  "cosine": {
+    "labse": {
+      "true_mean": 0.8263320922851562,
+      "unrelated_mean": 0.18499258160591125,
+      "unrelated_p90": 0.3027656376361847,
+      "true_p10": 0.6603538990020752,
+      "frac_true_below_0_7": 0.1275,
+      "frac_unrelated_above_0_7": 0.0,
+      "true_mean_by_lang": {
+        "French": 0.8985946774482727,
+        "German": 0.8799324035644531,
+        "Hindi": 0.8527603149414062,
+        "Gujarati": 0.8595978021621704,
+        "Sanskrit": 0.6407750844955444
+      },
+      "unrelated_mean_by_lang": {
+        "French": 0.20155707001686096,
+        "German": 0.21282610297203064,
+        "Hindi": 0.21428675949573517,
+        "Gujarati": 0.20547045767307281,
+        "Sanskrit": 0.10827689617872238
+      }
+    },
+    "me5": {
+      "true_mean": 0.9039455652236938,
+      "unrelated_mean": 0.7517569661140442,
+      "unrelated_p90": 0.7885303497314453,
+      "true_p10": 0.860117495059967,
+      "frac_true_below_0_7": 0.0,
+      "frac_unrelated_above_0_7": 0.9623584905660377,
+      "true_mean_by_lang": {
+        "French": 0.9291105270385742,
+        "German": 0.9163417816162109,
+        "Hindi": 0.9174686670303345,
+        "Gujarati": 0.8880171775817871,
+        "Sanskrit": 0.868789792060852
+      },
+      "unrelated_mean_by_lang": {
+        "French": 0.7732587456703186,
+        "German": 0.7480356693267822,
+        "Hindi": 0.7511442303657532,
+        "Gujarati": 0.7360508441925049,
+        "Sanskrit": 0.7557669281959534
+      }
+    },
+    "granite": {
+      "true_mean": 0.8468553423881531,
+      "unrelated_mean": 0.4948667883872986,
+      "unrelated_p90": 0.5697397589683533,
+      "true_p10": 0.7289214730262756,
+      "frac_true_below_0_7": 0.04625,
+      "frac_unrelated_above_0_7": 0.00042452830188679245,
+      "true_mean_by_lang": {
+        "French": 0.9301319122314453,
+        "German": 0.9272163510322571,
+        "Hindi": 0.8267011642456055,
+        "Gujarati": 0.8107659220695496,
+        "Sanskrit": 0.7394613027572632
+      },
+      "unrelated_mean_by_lang": {
+        "French": 0.4633200168609619,
+        "German": 0.45908311009407043,
+        "Hindi": 0.5087866187095642,
+        "Gujarati": 0.5107648372650146,
+        "Sanskrit": 0.517109215259552
+      }
+    },
+    "bge_m3": {
+      "true_mean": 0.8293708562850952,
+      "unrelated_mean": 0.3434537947177887,
+      "unrelated_p90": 0.42490074038505554,
+      "true_p10": 0.7127242088317871,
+      "frac_true_below_0_7": 0.08125,
+      "frac_unrelated_above_0_7": 4.7169811320754715e-05,
+      "true_mean_by_lang": {
+        "French": 0.8954612612724304,
+        "German": 0.8852702379226685,
+        "Hindi": 0.8311044573783875,
+        "Gujarati": 0.8030271530151367,
+        "Sanskrit": 0.7319914698600769
+      },
+      "unrelated_mean_by_lang": {
+        "French": 0.347096711397171,
+        "German": 0.3391488790512085,
+        "Hindi": 0.3408395051956177,
+        "Gujarati": 0.3396741449832916,
+        "Sanskrit": 0.34976068139076233
+      }
+    }
+  },
+  "matching": {
+    "labse": {
+      "recall_at_1_by_lang": {
+        "French": 1.0,
+        "German": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 0.99375
+      },
+      "global_mean": 0.99875,
+      "worst_lang": "Sanskrit",
+      "worst_recall": 0.99375,
+      "detail": {
+        "French": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "German": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Hindi": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Gujarati": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Sanskrit": {
+          "recall_at_1": 0.99375,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.00625,
+          "median_rank": 1.0,
+          "worst_rank": 2,
+          "n_correct": 159,
+          "n": 160
+        }
+      }
+    },
+    "me5": {
+      "recall_at_1_by_lang": {
+        "French": 1.0,
+        "German": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 0.98125
+      },
+      "global_mean": 0.9962500000000001,
+      "worst_lang": "Sanskrit",
+      "worst_recall": 0.98125,
+      "detail": {
+        "French": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "German": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Hindi": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Gujarati": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Sanskrit": {
+          "recall_at_1": 0.98125,
+          "recall_at_5": 0.99375,
+          "mean_rank": 1.09375,
+          "median_rank": 1.0,
+          "worst_rank": 14,
+          "n_correct": 157,
+          "n": 160
+        }
+      }
+    },
+    "granite": {
+      "recall_at_1_by_lang": {
+        "French": 1.0,
+        "German": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 0.925
+      },
+      "global_mean": 0.985,
+      "worst_lang": "Sanskrit",
+      "worst_recall": 0.925,
+      "detail": {
+        "French": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "German": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Hindi": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Gujarati": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Sanskrit": {
+          "recall_at_1": 0.925,
+          "recall_at_5": 0.95625,
+          "mean_rank": 2.13125,
+          "median_rank": 1.0,
+          "worst_rank": 62,
+          "n_correct": 148,
+          "n": 160
+        }
+      }
+    },
+    "bge_m3": {
+      "recall_at_1_by_lang": {
+        "French": 1.0,
+        "German": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 1.0
+      },
+      "global_mean": 1.0,
+      "worst_lang": "French",
+      "worst_recall": 1.0,
+      "detail": {
+        "French": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "German": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Hindi": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Gujarati": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        },
+        "Sanskrit": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mean_rank": 1.0,
+          "median_rank": 1.0,
+          "worst_rank": 1,
+          "n_correct": 160,
+          "n": 160
+        }
+      }
+    }
+  },
+  "hubness": {
+    "labse": {
+      "n_searches": 800,
+      "top_k": 10,
+      "fair_share": 50.0,
+      "max_hub_count": 243,
+      "max_hub_share_of_searches": 0.30375,
+      "max_hub_index": 129,
+      "max_hub_sentence": "North Shore beaches (in North Harbour district) are on the Pacific Ocean and stretch from Long Bay in the north to Devonport in the south.",
+      "n_hubs_gt_2x_fair": 21
+    },
+    "me5": {
+      "n_searches": 800,
+      "top_k": 10,
+      "fair_share": 50.0,
+      "max_hub_count": 261,
+      "max_hub_share_of_searches": 0.32625,
+      "max_hub_index": 126,
+      "max_hub_sentence": "Each year, dozens of visitors are injured because they didn't keep a proper distance. These animals are large, wild, and potentially dangerous, so give them their space.",
+      "n_hubs_gt_2x_fair": 14
+    },
+    "granite": {
+      "n_searches": 800,
+      "top_k": 10,
+      "fair_share": 50.0,
+      "max_hub_count": 186,
+      "max_hub_share_of_searches": 0.2325,
+      "max_hub_index": 6,
+      "max_hub_sentence": "The feathers' structure suggests that they were not used in flight but rather for temperature regulation or display. The researchers suggested that, even though this is the tail of a young dinosaur, the sample shows adult plumage and not a chick's down.",
+      "n_hubs_gt_2x_fair": 8
+    },
+    "bge_m3": {
+      "n_searches": 800,
+      "top_k": 10,
+      "fair_share": 50.0,
+      "max_hub_count": 179,
+      "max_hub_share_of_searches": 0.22375,
+      "max_hub_index": 87,
+      "max_hub_sentence": "Others are alleged to have been brought up by animals; some are said to have lived in the wild on their own.",
+      "n_hubs_gt_2x_fair": 18
+    }
+  },
+  "script_vs_language": {
+    "labse": {
+      "frac_closer_to_gujarati": 0.2625,
+      "mean_cos_to_original_hindi": 0.6374552845954895,
+      "mean_cos_to_gujarati": 0.6013672947883606,
+      "n": 160
+    },
+    "me5": {
+      "frac_closer_to_gujarati": 0.75625,
+      "mean_cos_to_original_hindi": 0.8941755294799805,
+      "mean_cos_to_gujarati": 0.9040040969848633,
+      "n": 160
+    },
+    "granite": {
+      "frac_closer_to_gujarati": 0.525,
+      "mean_cos_to_original_hindi": 0.7779830098152161,
+      "mean_cos_to_gujarati": 0.7820879817008972,
+      "n": 160
+    },
+    "bge_m3": {
+      "frac_closer_to_gujarati": 0.375,
+      "mean_cos_to_original_hindi": 0.7583333253860474,
+      "mean_cos_to_gujarati": 0.7375941872596741,
+      "n": 160
+    }
+  },
+  "romanized_hindi": {
+    "labse": {
+      "n_passages": 120,
+      "recall_hin_deva": 1.0,
+      "recall_hin_latn": 0.825,
+      "recall_guj_gujr": 1.0,
+      "hin_latn_miss_rate": 0.175,
+      "share_of_misses_unrelated_english": 1.0,
+      "note": "English-only Belebele index: every miss is an unrelated English passage."
+    },
+    "me5": {
+      "n_passages": 120,
+      "recall_hin_deva": 1.0,
+      "recall_hin_latn": 0.7333333333333333,
+      "recall_guj_gujr": 1.0,
+      "hin_latn_miss_rate": 0.26666666666666666,
+      "share_of_misses_unrelated_english": 1.0,
+      "note": "English-only Belebele index: every miss is an unrelated English passage."
+    },
+    "granite": {
+      "n_passages": 120,
+      "recall_hin_deva": 1.0,
+      "recall_hin_latn": 0.7583333333333333,
+      "recall_guj_gujr": 1.0,
+      "hin_latn_miss_rate": 0.24166666666666667,
+      "share_of_misses_unrelated_english": 1.0,
+      "note": "English-only Belebele index: every miss is an unrelated English passage."
+    },
+    "bge_m3": {
+      "n_passages": 120,
+      "recall_hin_deva": 1.0,
+      "recall_hin_latn": 0.9083333333333333,
+      "recall_guj_gujr": 1.0,
+      "hin_latn_miss_rate": 0.09166666666666666,
+      "share_of_misses_unrelated_english": 1.0,
+      "note": "English-only Belebele index: every miss is an unrelated English passage."
+    }
+  },
+  "mixed_pile": {
+    "labse": {
+      "French": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 1.0,
+        "share_top_is_unrelated_same_lang": 0.0,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 0,
+        "n_miss_and_same_lang_top": 0,
+        "share_of_misses_same_lang": 0.0
+      },
+      "Hindi": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 1.0,
+        "share_top_is_unrelated_same_lang": 0.0,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 0,
+        "n_miss_and_same_lang_top": 0,
+        "share_of_misses_same_lang": 0.0
+      },
+      "Gujarati": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 1.0,
+        "share_top_is_unrelated_same_lang": 0.0,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 0,
+        "n_miss_and_same_lang_top": 0,
+        "share_of_misses_same_lang": 0.0
+      },
+      "Sanskrit": {
+        "clean_recall_at_1": 0.99375,
+        "mixed_recall_at_1": 0.88125,
+        "share_top_is_unrelated_same_lang": 0.11875,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 19,
+        "n_miss_and_same_lang_top": 19,
+        "share_of_misses_same_lang": 1.0
+      }
+    },
+    "me5": {
+      "French": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 0.96875,
+        "share_top_is_unrelated_same_lang": 0.03125,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 5,
+        "n_miss_and_same_lang_top": 5,
+        "share_of_misses_same_lang": 1.0
+      },
+      "Hindi": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 0.99375,
+        "share_top_is_unrelated_same_lang": 0.00625,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 1,
+        "n_miss_and_same_lang_top": 1,
+        "share_of_misses_same_lang": 1.0
+      },
+      "Gujarati": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 0.86875,
+        "share_top_is_unrelated_same_lang": 0.13125,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 21,
+        "n_miss_and_same_lang_top": 21,
+        "share_of_misses_same_lang": 1.0
+      },
+      "Sanskrit": {
+        "clean_recall_at_1": 0.98125,
+        "mixed_recall_at_1": 0.29375,
+        "share_top_is_unrelated_same_lang": 0.70625,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 113,
+        "n_miss_and_same_lang_top": 113,
+        "share_of_misses_same_lang": 1.0
+      },
+      "_asymmetric_query_passage": {
+        "French": {
+          "clean_recall_at_1": 1.0,
+          "mixed_recall_at_1": 0.9875,
+          "share_top_is_unrelated_same_lang": 0.0125,
+          "n_extra_same_lang": 159,
+          "n_miss_mixed": 2,
+          "n_miss_and_same_lang_top": 2,
+          "share_of_misses_same_lang": 1.0
+        },
+        "Hindi": {
+          "clean_recall_at_1": 1.0,
+          "mixed_recall_at_1": 1.0,
+          "share_top_is_unrelated_same_lang": 0.0,
+          "n_extra_same_lang": 159,
+          "n_miss_mixed": 0,
+          "n_miss_and_same_lang_top": 0,
+          "share_of_misses_same_lang": 0.0
+        },
+        "Gujarati": {
+          "clean_recall_at_1": 1.0,
+          "mixed_recall_at_1": 1.0,
+          "share_top_is_unrelated_same_lang": 0.0,
+          "n_extra_same_lang": 159,
+          "n_miss_mixed": 0,
+          "n_miss_and_same_lang_top": 0,
+          "share_of_misses_same_lang": 0.0
+        },
+        "Sanskrit": {
+          "clean_recall_at_1": 0.95,
+          "mixed_recall_at_1": 0.89375,
+          "share_top_is_unrelated_same_lang": 0.0875,
+          "n_extra_same_lang": 159,
+          "n_miss_mixed": 17,
+          "n_miss_and_same_lang_top": 14,
+          "share_of_misses_same_lang": 0.8235294117647058
+        }
+      },
+      "_asymmetric_note": "query:/passage: retrieval encoding; same-language pull is weaker than in a shared (query: both sides) index."
+    },
+    "granite": {
+      "French": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 1.0,
+        "share_top_is_unrelated_same_lang": 0.0,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 0,
+        "n_miss_and_same_lang_top": 0,
+        "share_of_misses_same_lang": 0.0
+      },
+      "Hindi": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 0.9625,
+        "share_top_is_unrelated_same_lang": 0.0375,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 6,
+        "n_miss_and_same_lang_top": 6,
+        "share_of_misses_same_lang": 1.0
+      },
+      "Gujarati": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 0.88125,
+        "share_top_is_unrelated_same_lang": 0.11875,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 19,
+        "n_miss_and_same_lang_top": 19,
+        "share_of_misses_same_lang": 1.0
+      },
+      "Sanskrit": {
+        "clean_recall_at_1": 0.925,
+        "mixed_recall_at_1": 0.51875,
+        "share_top_is_unrelated_same_lang": 0.48125,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 77,
+        "n_miss_and_same_lang_top": 77,
+        "share_of_misses_same_lang": 1.0
+      }
+    },
+    "bge_m3": {
+      "French": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 1.0,
+        "share_top_is_unrelated_same_lang": 0.0,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 0,
+        "n_miss_and_same_lang_top": 0,
+        "share_of_misses_same_lang": 0.0
+      },
+      "Hindi": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 1.0,
+        "share_top_is_unrelated_same_lang": 0.0,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 0,
+        "n_miss_and_same_lang_top": 0,
+        "share_of_misses_same_lang": 0.0
+      },
+      "Gujarati": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 1.0,
+        "share_top_is_unrelated_same_lang": 0.0,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 0,
+        "n_miss_and_same_lang_top": 0,
+        "share_of_misses_same_lang": 0.0
+      },
+      "Sanskrit": {
+        "clean_recall_at_1": 1.0,
+        "mixed_recall_at_1": 0.99375,
+        "share_top_is_unrelated_same_lang": 0.00625,
+        "n_extra_same_lang": 159,
+        "n_miss_mixed": 1,
+        "n_miss_and_same_lang_top": 1,
+        "share_of_misses_same_lang": 1.0
+      }
+    }
+  },
+  "prefix_ablation": {
+    "labse": {
+      "uses_prefix": false,
+      "note": "model card does not use a text prefix"
+    },
+    "me5": {
+      "with_prefix_global": 0.9962500000000001,
+      "without_prefix_global": 0.99375,
+      "with_prefix_by_lang": {
+        "French": 1.0,
+        "German": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 0.98125
+      },
+      "without_prefix_by_lang": {
+        "French": 1.0,
+        "German": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 0.96875
+      }
+    },
+    "granite": {
+      "uses_prefix": false,
+      "note": "model card does not use a text prefix"
+    },
+    "bge_m3": {
+      "uses_prefix": false,
+      "note": "model card does not use a text prefix"
+    }
+  },
+  "instruction_wording": {
+    "labse": {
+      "uses_instruction": false
+    },
+    "me5": {
+      "query:": {
+        "mixed_recall_at_1": 0.86875,
+        "mixed_error_rate": 0.13124999999999998,
+        "share_top_is_unrelated_same_lang": 0.13125,
+        "prefix": "query: "
+      },
+      "query_web_search": {
+        "mixed_recall_at_1": 0.7375,
+        "mixed_error_rate": 0.26249999999999996,
+        "share_top_is_unrelated_same_lang": 0.2625,
+        "prefix": "query: web search: "
+      },
+      "query_same_meaning_any_language": {
+        "mixed_recall_at_1": 0.925,
+        "mixed_error_rate": 0.07499999999999996,
+        "share_top_is_unrelated_same_lang": 0.075,
+        "prefix": "query: find the same meaning in any language: "
+      }
+    },
+    "granite": {
+      "uses_instruction": false
+    },
+    "bge_m3": {
+      "uses_instruction": false
+    }
+  },
+  "talk_comparison": {
+    "granite_overall_vs_sanskrit": {
+      "talk_overall": 0.96,
+      "talk_sanskrit": 0.73,
+      "this_run_overall": 0.985,
+      "this_run_sanskrit": 0.925
+    },
+    "labse_hub_one_in_eight": {
+      "talk_share": 0.125,
+      "this_run_share": 0.30375,
+      "this_run_sentence": "North Shore beaches (in North Harbour district) are on the Pacific Ocean and stretch from Long Bay in the north to Devonport in the south."
+    },
+    "me5_gujarati_mixed": {
+      "talk_clean": 0.998,
+      "talk_mixed": 0.29,
+      "this_run_clean": 1.0,
+      "this_run_mixed": 0.86875,
+      "this_run_share_top_same_lang": 0.13125,
+      "this_run_sanskrit_clean": 0.98125,
+      "this_run_sanskrit_mixed": 0.29375,
+      "this_run_sanskrit_share_top_same_lang": 0.70625,
+      "note": "Talk used a larger mE5 on the full 1012+1012 mixed pile (Gujarati 99.8% \u2192 29%). This run uses multilingual-e5-small, n=160 English + 159 extra in-sample sentences in a shared index. The Gujarati collapse is milder; Sanskrit reproduces the 98% \u2192 ~29% pattern."
+    },
+    "not_reproduced": [
+      "google/embeddinggemma-300m (gated) cosine scale and prefix drop",
+      "Qwen3-Embedding instruction-wording contrast",
+      "60 native-checked proverbs / meaning-vs-opposite checkerboard",
+      "full 10-language / 1012-sentence matching game on a Colab T4"
+    ]
+  },
+  "charts": {
+    "main": "row23_multilingual_embeddings.png",
+    "script_and_romanized": "row23_script_and_romanized.png"
+  }
+}

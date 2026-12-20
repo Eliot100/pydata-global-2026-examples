@@ -1,0 +1,1174 @@
+{
+  "dataset": "OCCRP Azerbaijani Laundromat (Danske Bank Estonia branch statements)",
+  "source_url": "https://www.occrp.org/en/project/the-azerbaijani-laundromat/the-raw-data",
+  "enrichment": "github.com/ikwattro/occrp-azerbaijani-laundromat-dataset",
+  "disclaimer": "OCCRP: presence of a person or company in the Azerbaijani Laundromat data does not mean they were involved in wrongdoing. Many counterparties are ordinary vendors paid from the four UK shells' Danske Estonia accounts.",
+  "n_payments": 16940,
+  "date_min": "2012-06-30",
+  "date_max": "2014-12-31",
+  "n_unique_dates": 645,
+  "gross_sum_usd": 6099557846.0,
+  "core_inflow_usd": 3170213789.0,
+  "core_outflow_usd": 3220601428.0,
+  "mean_usd": 360068.3498229044,
+  "currencies": [
+    {
+      "amount_orig_currency": "USD",
+      "n": 12032
+    },
+    {
+      "amount_orig_currency": "EUR",
+      "n": 4554
+    },
+    {
+      "amount_orig_currency": "RUB",
+      "n": 155
+    },
+    {
+      "amount_orig_currency": "GBP",
+      "n": 126
+    },
+    {
+      "amount_orig_currency": "CHF",
+      "n": 71
+    },
+    {
+      "amount_orig_currency": "SEK",
+      "n": 2
+    }
+  ],
+  "payer_types": [
+    {
+      "payer_type": "Company",
+      "n": 16877
+    },
+    {
+      "payer_type": "Invalid",
+      "n": 51
+    },
+    {
+      "payer_type": "Person",
+      "n": 12
+    }
+  ],
+  "beneficiary_types": [
+    {
+      "beneficiary_type": "Company",
+      "n": 15998
+    },
+    {
+      "beneficiary_type": "Person",
+      "n": 932
+    },
+    {
+      "beneficiary_type": "Invalid",
+      "n": 10
+    }
+  ],
+  "core_companies": {
+    "companies": {
+      "HILUX SERVICES LP": {
+        "in_n": 905,
+        "in_usd": 1539388216.0,
+        "out_n": 5178,
+        "out_usd": 1587710923.0,
+        "net_usd": -48322707.0,
+        "through_usd": 3127099139.0
+      },
+      "POLUX MANAGEMENT LP": {
+        "in_n": 433,
+        "in_usd": 381192733.0,
+        "out_n": 1344,
+        "out_usd": 333122969.0,
+        "net_usd": 48069764.0,
+        "through_usd": 714315702.0
+      },
+      "LCM ALLIANCE LLP": {
+        "in_n": 1758,
+        "in_usd": 860794229.0,
+        "out_n": 2820,
+        "out_usd": 845191172.0,
+        "net_usd": 15603057.0,
+        "through_usd": 1705985401.0
+      },
+      "METASTAR INVEST LLP": {
+        "in_n": 1237,
+        "in_usd": 388838611.0,
+        "out_n": 3846,
+        "out_usd": 454576364.0,
+        "net_usd": -65737753.0,
+        "through_usd": 843414975.0
+      }
+    },
+    "both_core_n": 581,
+    "either_core_n": 16940,
+    "payer_core_true_n": 13188,
+    "beneficiary_core_true_n": 4333,
+    "core_inflow_usd": 3170213789.0,
+    "core_outflow_usd": 3220601428.0,
+    "gross_sum_usd": 6099557846.0,
+    "note": "Every row touches at least one of the four UK shells because OCCRP published those four Danske Estonia account statements. Gross sum counts each movement; OCCRP's ~$2.9B investigative total is the one-sided flow (inflows ~$3.17B / outflows ~$3.22B here)."
+  },
+  "largest_named_placement_counterparty": {
+    "name_norm": "BAKTELEKOM MMC",
+    "n": 530,
+    "usd": 1452918429.0,
+    "payer_jurisdiction": "AZ",
+    "note": "Largest named payer into the four cores in this public ledger. Not an allegation."
+  },
+  "graph": {
+    "n_nodes": 3440,
+    "n_edges": 4022,
+    "n_weakly_connected_components": 1,
+    "largest_wcc_nodes": 3440,
+    "n_sources": 255,
+    "n_sinks": 3045,
+    "pagerank_seconds": 0.005,
+    "betweenness_seconds": 5.5336,
+    "spearman_pagerank_vs_through": {
+      "rho": 0.6167766543755797,
+      "p": 0.0
+    },
+    "spearman_pagerank_vs_abs_net": {
+      "rho": 0.6011899978651437,
+      "p": 0.0
+    },
+    "core": {
+      "HILUX SERVICES LP": {
+        "pagerank": 0.014562236046810544,
+        "pagerank_rank": 3,
+        "betweenness": 0.04079255813239123,
+        "in_degree": 60,
+        "out_degree": 1114,
+        "in_usd": 1539135833.0,
+        "out_usd": 1587458540.0,
+        "net_usd": -48322707.0,
+        "through_usd": 3126594373.0
+      },
+      "POLUX MANAGEMENT LP": {
+        "pagerank": 0.0042276351468813955,
+        "pagerank_rank": 10,
+        "betweenness": 0.011212120782227091,
+        "in_degree": 18,
+        "out_degree": 446,
+        "in_usd": 381192733.0,
+        "out_usd": 333122969.0,
+        "net_usd": 48069764.0,
+        "through_usd": 714315702.0
+      },
+      "LCM ALLIANCE LLP": {
+        "pagerank": 0.0701897976597061,
+        "pagerank_rank": 1,
+        "betweenness": 0.06949334709058871,
+        "in_degree": 235,
+        "out_degree": 862,
+        "in_usd": 860794229.0,
+        "out_usd": 845191172.0,
+        "net_usd": 15603057.0,
+        "through_usd": 1705985401.0
+      },
+      "METASTAR INVEST LLP": {
+        "pagerank": 0.04002492853727996,
+        "pagerank_rank": 2,
+        "betweenness": 0.0549529501952805,
+        "in_degree": 126,
+        "out_degree": 1166,
+        "in_usd": 330295149.0,
+        "out_usd": 396032902.0,
+        "net_usd": -65737753.0,
+        "through_usd": 726328051.0
+      }
+    },
+    "top_pagerank": [
+      {
+        "name": "LCM ALLIANCE LLP",
+        "pagerank": 0.0701897976597061,
+        "through_usd": 1705985401.0,
+        "net_usd": 15603057.0,
+        "is_core": true
+      },
+      {
+        "name": "METASTAR INVEST LLP",
+        "pagerank": 0.04002492853727996,
+        "through_usd": 726328051.0,
+        "net_usd": -65737753.0,
+        "is_core": true
+      },
+      {
+        "name": "HILUX SERVICES LP",
+        "pagerank": 0.014562236046810544,
+        "through_usd": 3126594373.0,
+        "net_usd": -48322707.0,
+        "is_core": true
+      },
+      {
+        "name": "BONINVEST LLP",
+        "pagerank": 0.0063425687244661475,
+        "through_usd": 107929906.0,
+        "net_usd": 58111626.0,
+        "is_core": false
+      },
+      {
+        "name": "KG COMMERCE LLP",
+        "pagerank": 0.005897345781547073,
+        "through_usd": 137267184.0,
+        "net_usd": 118928408.0,
+        "is_core": false
+      },
+      {
+        "name": "LOTA SALES LLP",
+        "pagerank": 0.005873586839347079,
+        "through_usd": 94452675.0,
+        "net_usd": 57792163.0,
+        "is_core": false
+      },
+      {
+        "name": "GFG EXPORT LLP",
+        "pagerank": 0.005652339379838672,
+        "through_usd": 84173806.0,
+        "net_usd": 68350064.0,
+        "is_core": false
+      },
+      {
+        "name": "SMART TEAM GENERAL TRADING LLC",
+        "pagerank": 0.00518789245142614,
+        "through_usd": 70154797.0,
+        "net_usd": 70154797.0,
+        "is_core": false
+      }
+    ],
+    "top_sources_by_outflow": [
+      {
+        "name": "BAKTELEKOM MMC",
+        "out_usd": 1452918429.0,
+        "jurisdiction_hint": null
+      },
+      {
+        "name": "ELEKTROMASH MMC",
+        "out_usd": 45700000.0,
+        "jurisdiction_hint": null
+      },
+      {
+        "name": "JSC ROSOBORONEXPORT",
+        "out_usd": 29401402.0,
+        "jurisdiction_hint": null
+      },
+      {
+        "name": "ZI WU TRADING CO LIMITED",
+        "out_usd": 27447316.0,
+        "jurisdiction_hint": null
+      },
+      {
+        "name": "SECURO LTD.",
+        "out_usd": 20559970.0,
+        "jurisdiction_hint": null
+      },
+      {
+        "name": "DIGIMARK MERCHANTS LLP",
+        "out_usd": 17133000.0,
+        "jurisdiction_hint": null
+      },
+      {
+        "name": "TOOLMARK PRODUCTS LLP",
+        "out_usd": 17017300.0,
+        "jurisdiction_hint": null
+      },
+      {
+        "name": "HIGH-RIDGE INVEST LTD",
+        "out_usd": 15464094.0,
+        "jurisdiction_hint": null
+      }
+    ],
+    "top_sinks_by_inflow": [
+      {
+        "name": "SMART TEAM GENERAL TRADING LLC",
+        "in_usd": 70154797.0
+      },
+      {
+        "name": "UPFIELD EXPRESS INC",
+        "in_usd": 41674031.0
+      },
+      {
+        "name": "CITYPORT CONTRACTS L.P.",
+        "in_usd": 31708745.0
+      },
+      {
+        "name": "MOYA ENGINEERING LLP",
+        "in_usd": 23987537.0
+      },
+      {
+        "name": "SACEM MAKINA LTD STI",
+        "in_usd": 21694369.0
+      },
+      {
+        "name": "VASSA IMPEX LLP",
+        "in_usd": 20715000.0
+      },
+      {
+        "name": "YAKAMOZ GENERAL TRADING LLC",
+        "in_usd": 17291591.0
+      },
+      {
+        "name": "GBD FIZ LIMITED",
+        "in_usd": 14255610.0
+      }
+    ],
+    "talk_ledger_vs_centrality": "Period-aggregated net ledger (in USD minus out USD) vs PageRank. The four cores sit at high PageRank with near-zero net (pass-through hubs). The talk's figure used daily balances; this leak has no per-node opening balance, so we report period net, not daily."
+  },
+  "time_series": {
+    "layering_2013_apr_jun": {
+      "n": 3678,
+      "usd": 1051419861.0,
+      "avg_usd": 285867.2814029364
+    },
+    "payoff_2013_nov": {
+      "n": 660,
+      "usd": 319939768.0,
+      "avg_usd": 484757.22424242424
+    },
+    "later_volume_peak_2014_sep_oct": {
+      "n": 1095,
+      "usd": 749592693.0,
+      "avg_usd": 684559.5369863014
+    },
+    "peak_2013_month_by_volume": {
+      "month": "2013-04",
+      "n": 1232,
+      "usd": 403804247.0,
+      "avg_usd": 327763.1875
+    },
+    "peak_2013_month_by_avg_size": {
+      "month": "2013-11",
+      "n": 660,
+      "usd": 319939768.0,
+      "avg_usd": 484757.22424242424
+    },
+    "top_volume_days": [
+      {
+        "date": "2013-11-28",
+        "n": 39,
+        "usd": 40870127.0
+      },
+      {
+        "date": "2013-06-06",
+        "n": 98,
+        "usd": 34397151.0
+      },
+      {
+        "date": "2013-11-25",
+        "n": 47,
+        "usd": 32869474.0
+      },
+      {
+        "date": "2014-10-10",
+        "n": 24,
+        "usd": 32269381.0
+      },
+      {
+        "date": "2013-06-12",
+        "n": 114,
+        "usd": 32171514.0
+      }
+    ],
+    "top_count_days": [
+      {
+        "date": "2013-06-12",
+        "n": 114,
+        "usd": 32171514.0
+      },
+      {
+        "date": "2013-06-04",
+        "n": 109,
+        "usd": 21847204.0
+      },
+      {
+        "date": "2013-06-06",
+        "n": 98,
+        "usd": 34397151.0
+      },
+      {
+        "date": "2013-05-15",
+        "n": 92,
+        "usd": 28294711.0
+      },
+      {
+        "date": "2013-06-13",
+        "n": 90,
+        "usd": 22122935.0
+      }
+    ],
+    "regime_note": "Apr\u2013Jun 2013: high transaction count, lower average size (layering). Nov 2013: talk's payoff window \u2014 fewer txs, higher average and the single largest day (2013-11-28). Sep\u2013Oct 2014 is a later volume peak not highlighted in the talk; we report it for honesty."
+  },
+  "time_series_monthly": [
+    {
+      "month": "2012-06",
+      "n": 1,
+      "usd": 535470.0,
+      "avg_usd": 535470.0
+    },
+    {
+      "month": "2012-07",
+      "n": 205,
+      "usd": 48484502.0,
+      "avg_usd": 236509.76585365852
+    },
+    {
+      "month": "2012-08",
+      "n": 338,
+      "usd": 87800749.0,
+      "avg_usd": 259765.52958579882
+    },
+    {
+      "month": "2012-09",
+      "n": 406,
+      "usd": 99746061.0,
+      "avg_usd": 245679.95320197043
+    },
+    {
+      "month": "2012-10",
+      "n": 595,
+      "usd": 168296679.0,
+      "avg_usd": 282851.5613445378
+    },
+    {
+      "month": "2012-11",
+      "n": 538,
+      "usd": 137263103.0,
+      "avg_usd": 255135.87918215615
+    },
+    {
+      "month": "2012-12",
+      "n": 548,
+      "usd": 134167623.0,
+      "avg_usd": 244831.4288321168
+    },
+    {
+      "month": "2013-01",
+      "n": 401,
+      "usd": 101461408.0,
+      "avg_usd": 253020.9675810474
+    },
+    {
+      "month": "2013-02",
+      "n": 658,
+      "usd": 191077623.0,
+      "avg_usd": 290391.5243161094
+    },
+    {
+      "month": "2013-03",
+      "n": 850,
+      "usd": 261997154.0,
+      "avg_usd": 308231.94588235294
+    },
+    {
+      "month": "2013-04",
+      "n": 1232,
+      "usd": 403804247.0,
+      "avg_usd": 327763.1875
+    },
+    {
+      "month": "2013-05",
+      "n": 1185,
+      "usd": 330366021.0,
+      "avg_usd": 278789.8911392405
+    },
+    {
+      "month": "2013-06",
+      "n": 1261,
+      "usd": 317249593.0,
+      "avg_usd": 251585.72006344172
+    },
+    {
+      "month": "2013-07",
+      "n": 919,
+      "usd": 211860811.0,
+      "avg_usd": 230534.07072905332
+    },
+    {
+      "month": "2013-08",
+      "n": 805,
+      "usd": 156540384.0,
+      "avg_usd": 194460.1043478261
+    },
+    {
+      "month": "2013-09",
+      "n": 638,
+      "usd": 257057756.0,
+      "avg_usd": 402911.84326018806
+    },
+    {
+      "month": "2013-10",
+      "n": 512,
+      "usd": 187025827.0,
+      "avg_usd": 365284.818359375
+    },
+    {
+      "month": "2013-11",
+      "n": 660,
+      "usd": 319939768.0,
+      "avg_usd": 484757.22424242424
+    },
+    {
+      "month": "2013-12",
+      "n": 469,
+      "usd": 178246641.0,
+      "avg_usd": 380056.8038379531
+    },
+    {
+      "month": "2014-01",
+      "n": 364,
+      "usd": 178540619.0,
+      "avg_usd": 490496.20604395604
+    },
+    {
+      "month": "2014-02",
+      "n": 247,
+      "usd": 82380692.0,
+      "avg_usd": 333525.0688259109
+    },
+    {
+      "month": "2014-03",
+      "n": 298,
+      "usd": 113041271.0,
+      "avg_usd": 379333.1241610738
+    },
+    {
+      "month": "2014-04",
+      "n": 324,
+      "usd": 109084764.0,
+      "avg_usd": 336681.3703703704
+    },
+    {
+      "month": "2014-05",
+      "n": 367,
+      "usd": 177259311.0,
+      "avg_usd": 482995.39782016346
+    },
+    {
+      "month": "2014-06",
+      "n": 362,
+      "usd": 166749858.0,
+      "avg_usd": 460634.9668508287
+    },
+    {
+      "month": "2014-07",
+      "n": 434,
+      "usd": 198011612.0,
+      "avg_usd": 456247.9539170507
+    },
+    {
+      "month": "2014-08",
+      "n": 419,
+      "usd": 233903923.0,
+      "avg_usd": 558243.2529832936
+    },
+    {
+      "month": "2014-09",
+      "n": 641,
+      "usd": 408099369.0,
+      "avg_usd": 636660.4820592824
+    },
+    {
+      "month": "2014-10",
+      "n": 454,
+      "usd": 341493324.0,
+      "avg_usd": 752187.9383259912
+    },
+    {
+      "month": "2014-11",
+      "n": 427,
+      "usd": 286087086.0,
+      "avg_usd": 669993.1756440281
+    },
+    {
+      "month": "2014-12",
+      "n": 382,
+      "usd": 211984597.0,
+      "avg_usd": 554933.5
+    }
+  ],
+  "swift_banks": {
+    "n_accounts": 3706,
+    "n_with_swift": 2404,
+    "n_unique_bic": 496,
+    "n_with_bank_country": 2471,
+    "swift_cc_equals_bank_country": 2404,
+    "swift_cc_compared": 2404,
+    "swift_country_agreement_rate": 1.0,
+    "danske_estonia_foreee2x_accounts": 47,
+    "top_swift_countries": {
+      "TR": 792,
+      "IT": 301,
+      "DE": 257,
+      "LV": 168,
+      "AE": 125,
+      "GB": 86,
+      "CH": 76,
+      "ES": 58,
+      "EE": 53,
+      "CY": 52,
+      "NL": 45,
+      "PL": 43
+    },
+    "top_bank_names": {
+      "Garanti BBVA": 479,
+      "Turkiye Cumhuriyeti Ziraat Bankasi A.S.": 82,
+      "AKBANK T.A.S.": 70,
+      "ABLV BANK, AS": 68,
+      "ALBARAKA T\u00dcRK KATILIM BANKASI A.S.": 67,
+      "DANSKE BANK A/S ESTONIA BRANCH": 47,
+      "Deutsche Bank": 42,
+      "Commerzbank": 37
+    },
+    "bic_decode": "chars 5-6 of SWIFT/BIC are the ISO 3166-1 alpha-2 country code"
+  },
+  "jurisdictions": {
+    "n_unique_noncore_entities": 3436,
+    "unique_entities_by_jurisdiction": [
+      {
+        "iso2": "TR",
+        "name": "Turkey",
+        "n": 714,
+        "haven": false
+      },
+      {
+        "iso2": "IT",
+        "name": "Italy",
+        "n": 303,
+        "haven": false
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "n": 295,
+        "haven": false
+      },
+      {
+        "iso2": "GB",
+        "name": "United Kingdom",
+        "n": 276,
+        "haven": false
+      },
+      {
+        "iso2": "UNKNOWN",
+        "name": "Unknown",
+        "n": 270,
+        "haven": false
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "n": 256,
+        "haven": false
+      },
+      {
+        "iso2": "HK",
+        "name": "Hong Kong",
+        "n": 158,
+        "haven": true
+      },
+      {
+        "iso2": "RU",
+        "name": "Russia",
+        "n": 104,
+        "haven": false
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "n": 99,
+        "haven": false
+      },
+      {
+        "iso2": "AE",
+        "name": "UAE",
+        "n": 97,
+        "haven": true
+      },
+      {
+        "iso2": "ES",
+        "name": "Spain",
+        "n": 57,
+        "haven": false
+      },
+      {
+        "iso2": "CH",
+        "name": "Switzerland",
+        "n": 53,
+        "haven": false
+      },
+      {
+        "iso2": "AZ",
+        "name": "Azerbaijan",
+        "n": 50,
+        "haven": false
+      },
+      {
+        "iso2": "PL",
+        "name": "Poland",
+        "n": 43,
+        "haven": false
+      },
+      {
+        "iso2": "NL",
+        "name": "Netherlands",
+        "n": 37,
+        "haven": false
+      }
+    ],
+    "placement_into_cores_by_payer_jur": [
+      {
+        "iso2": "AZ",
+        "name": "Azerbaijan",
+        "n": 609,
+        "usd": 1545183557.0
+      },
+      {
+        "iso2": "GB",
+        "name": "United Kingdom",
+        "n": 1886,
+        "usd": 790515393.0
+      },
+      {
+        "iso2": "NZ",
+        "name": "New Zealand",
+        "n": 134,
+        "usd": 107824924.0
+      },
+      {
+        "iso2": "UNKNOWN",
+        "name": "Unknown",
+        "n": 205,
+        "usd": 92403565.0
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "n": 108,
+        "usd": 92218328.0
+      },
+      {
+        "iso2": "CY",
+        "name": "Cyprus",
+        "n": 132,
+        "usd": 53196322.0
+      },
+      {
+        "iso2": "HK",
+        "name": "Hong Kong",
+        "n": 71,
+        "usd": 39855724.0
+      },
+      {
+        "iso2": "RU",
+        "name": "Russia",
+        "n": 76,
+        "usd": 31872693.0
+      },
+      {
+        "iso2": "AE",
+        "name": "UAE",
+        "n": 33,
+        "usd": 28520697.0
+      },
+      {
+        "iso2": "KZ",
+        "name": "Kazakhstan",
+        "n": 201,
+        "usd": 27685701.0
+      },
+      {
+        "iso2": "VG",
+        "name": "BVI",
+        "n": 34,
+        "usd": 19563642.0
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "n": 37,
+        "usd": 6773615.0
+      }
+    ],
+    "integration_from_cores_by_ben_jur": [
+      {
+        "iso2": "GB",
+        "name": "United Kingdom",
+        "n": 3940,
+        "usd": 1784821774.0
+      },
+      {
+        "iso2": "AE",
+        "name": "UAE",
+        "n": 521,
+        "usd": 220336302.0
+      },
+      {
+        "iso2": "TR",
+        "name": "Turkey",
+        "n": 2051,
+        "usd": 191154865.0
+      },
+      {
+        "iso2": "UNKNOWN",
+        "name": "Unknown",
+        "n": 653,
+        "usd": 110597827.0
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "n": 848,
+        "usd": 80560996.0
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "n": 148,
+        "usd": 77271516.0
+      },
+      {
+        "iso2": "VG",
+        "name": "BVI",
+        "n": 204,
+        "usd": 70871318.0
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "n": 671,
+        "usd": 47847438.0
+      },
+      {
+        "iso2": "HK",
+        "name": "Hong Kong",
+        "n": 387,
+        "usd": 42509311.0
+      },
+      {
+        "iso2": "IT",
+        "name": "Italy",
+        "n": 707,
+        "usd": 41162325.0
+      },
+      {
+        "iso2": "RU",
+        "name": "Russia",
+        "n": 251,
+        "usd": 30190185.0
+      },
+      {
+        "iso2": "UA",
+        "name": "Ukraine",
+        "n": 113,
+        "usd": 28976010.0
+      }
+    ],
+    "n_haven_tagged_noncore_entities": 383,
+    "haven_iso2_set": [
+      "AE",
+      "AG",
+      "BZ",
+      "CY",
+      "GG",
+      "HK",
+      "IM",
+      "JE",
+      "KN",
+      "KY",
+      "LC",
+      "LI",
+      "LU",
+      "MH",
+      "MT",
+      "NR",
+      "PA",
+      "SC",
+      "SG",
+      "VG",
+      "VU",
+      "WS"
+    ],
+    "haven_placement_usd": 145980511.0,
+    "haven_integration_usd": 386808658.0,
+    "haven_note": "Haven tags are ISO jurisdictions often cited as offshore/financial centers (BVI, Cyprus, Seychelles, Panama, HK, UAE, \u2026). Tagging a jurisdiction is not an allegation about any named entity."
+  },
+  "entity_resolution": {
+    "n_raw_names": 3880,
+    "n_norm_names": 3440,
+    "n_raw_minus_norm": 440,
+    "n_norms_collapsing_gt1_raw": 364,
+    "n_raw_involved_in_collapse": 804,
+    "top_collapses": [
+      {
+        "norm": "HUAHE TRADE CO LIMITED",
+        "n_raw": 7,
+        "raw_examples": [
+          "HUA HE TRADE CO LIMITED RM289 14/F",
+          "HUAHE TRADE CO LIMIED",
+          "HUAHE TRADE CO LIMITED RM289 14/FGO",
+          "HUA HE TRADE CO LIMITED",
+          "HUAHE TRADE CO LIMITED",
+          "HUAHE TRADE CO LIMITED RM289 14/F G"
+        ]
+      },
+      {
+        "norm": "OJSC ARCELORMITTAL KRYVIY RIH",
+        "n_raw": 6,
+        "raw_examples": [
+          "PUBLIC JOINT STOCK COMPANY ARCELOR",
+          "PJSC ARCELORMITTAL KRYVYI RIH",
+          "PJSC ARCELORMITTAL KRYVYI RIH,",
+          "PJSC ARCELORMITTAL KRYVIY RIH",
+          "AREELORMITTAL KRYVYI RIH",
+          "OJSC ARCELORMITTAL KRYVIY RIH"
+        ]
+      },
+      {
+        "norm": "STILL HAIR ACCESSORY CO., LIMITED",
+        "n_raw": 5,
+        "raw_examples": [
+          "STILL HAIR ACCESSORY CO., LIMITED",
+          "STILL HAIR ACCESSORY CO.,LTD AIL",
+          "STILL HAIR ACCESSORY CO LIMTIED",
+          "STILL HAIRA ACCESSORY CO LIMITED",
+          "STILL HAIR ACCESSORY CO LIMITED"
+        ]
+      },
+      {
+        "norm": "ZI WU TRADING CO LIMITED",
+        "n_raw": 5,
+        "raw_examples": [
+          "ZI WU TRADING CO LIMITED RM289 B14/",
+          "ZIWU TRADING CO LIMITED RM289 14/F",
+          "ZI WU TRADING CO LIMITED RM289 14/F",
+          "ZIWU TRADING CO LIMITED",
+          "ZIWU TRADING CO LIMITED NO285 LO"
+        ]
+      },
+      {
+        "norm": "ROBELLO (SHANGHAI) THERMAL TECHNOLOGY",
+        "n_raw": 5,
+        "raw_examples": [
+          "ROBELLO (SHANGHAI) THERMAL",
+          "ROBELLO (SHANGHAI) THERMAL TECHNOLO",
+          "ROBELLO THERMAL TECHNOLOGY",
+          "ROBELLA (SHANGHAI) THERMAL TECHNOLO",
+          "ROBELLO(SHANGHAI)THERMAL TECHNOLOGY"
+        ]
+      },
+      {
+        "norm": "APPOLLO (CHINA) CO., LTD",
+        "n_raw": 4,
+        "raw_examples": [
+          "APPOLLO (CHINA) CO., LTD",
+          "APPOLLA (CHINA)CO LTD",
+          "APOLLO(CHINA) CO.,LTD",
+          "APPOLLO(CHINA) CO.,LTD"
+        ]
+      },
+      {
+        "norm": "UNIVAR KIMYA SANAYI VE DIS TIC LTD.",
+        "n_raw": 4,
+        "raw_examples": [
+          "UNIVAR KIMYA SANAYI VE DIS",
+          "UNIVAR",
+          "UNIVAR KIMYA SAN DIS TIC.LTD.STI.",
+          "UNIVAR KIMYA SAN VE DIS TIC LTD."
+        ]
+      },
+      {
+        "norm": "LUXURY GOODS INTERNATIONAL (LGI) S.A.",
+        "n_raw": 4,
+        "raw_examples": [
+          "LUXURY GOODS INTERNATIONAL (LGI)SA",
+          "LUXURY GOODS INTERNATIONAL S.A",
+          "YSL SS14",
+          "LUXURY GOODS INTERNATIONAL S.A."
+        ]
+      }
+    ],
+    "near_duplicate_norm_pairs_for_manual_review": [
+      {
+        "a": "MARIA ANCA MUNTEANU",
+        "b": "MARIA ANCUTA MUNTEANU",
+        "token_sort_ratio": 95.0
+      },
+      {
+        "a": "SAMIR RAJABOV",
+        "b": "SAMIR RAJADOV",
+        "token_sort_ratio": 92.3
+      },
+      {
+        "a": "ZHEJIANG MENGNA KNITTING CO LTD",
+        "b": "ZHEJIANG MENGRUN KNITTING CO., LTD",
+        "token_sort_ratio": 92.3
+      },
+      {
+        "a": "CANDY HOOVER EUROASIA",
+        "b": "CANDY HOOVER EUROASIA A.S",
+        "token_sort_ratio": 91.3
+      },
+      {
+        "a": "TOO ESTVAI",
+        "b": "TOO ESTVAY",
+        "token_sort_ratio": 90.0
+      },
+      {
+        "a": "XINJIANG KAIMEI INTERNATIONAL",
+        "b": "XINJIANG XINBEI INTERNATIONAL",
+        "token_sort_ratio": 89.7
+      },
+      {
+        "a": "ZHEJIANG NOBLE FURNITURE CO., LTD",
+        "b": "ZHEJIANG ORLIDA FURNITURE CO., LTD",
+        "token_sort_ratio": 89.6
+      },
+      {
+        "a": "AVROMED COMPANY",
+        "b": "AVROMED COMPANY LLP",
+        "token_sort_ratio": 88.2
+      }
+    ],
+    "near_dup_note": "High rapidfuzz scores are an inspection queue, not identity. Some pairs are spelling/OCR variants of one name; some are distinct companies (e.g. Zhejiang Mengna vs Zhejiang Mengrun).",
+    "opaque_swift_like_names": [
+      "BARCGB22",
+      "BKCHCNBJ",
+      "BKTRUS33",
+      "BOTKGB2L",
+      "COBADEFFXXX",
+      "DENITRIS",
+      "DEUTDEFFXXX",
+      "EBILAEAD",
+      "HASEHKHH",
+      "HSBCHKHHHKH",
+      "HYIBLI22",
+      "IDBLILIT",
+      "KABANL2A",
+      "NORSDE71",
+      "NRAKAEAK",
+      "OWHBDEFF",
+      "PAHAAZ22",
+      "TDOMUS33",
+      "UBSWCHZH80A",
+      "VOAGLI22",
+      "YAPITRIS"
+    ],
+    "n_opaque_swift_like_names": 21,
+    "opaque_inn_names_n": 40,
+    "opaque_inn_examples": [
+      "INN1325029808",
+      "INN1653007780",
+      "INN2626008088",
+      "INN2631026460",
+      "INN3016043171",
+      "INN3016055642",
+      "INN3017030922",
+      "INN3018016381",
+      "INN3025004852",
+      "INN3526011667",
+      "INN3528101147",
+      "INN4028023076"
+    ],
+    "invalid_payer_names": [
+      "BARCGB22",
+      "BKCHCNBJ",
+      "BKTRUS33",
+      "BOTKGB2L",
+      "COBADEFFXXX",
+      "DENITRIS",
+      "DEUTDEFFXXX",
+      "EBILAEAD",
+      "HASEHKHH",
+      "HSBCHKHHHKH",
+      "HYIBLI22",
+      "IDBLILIT",
+      "KABANL2A",
+      "NORSDE71",
+      "NRAKAEAK",
+      "OWHBDEFF",
+      "PAHAAZ22",
+      "ROYCCAT2X",
+      "TDOMUS33",
+      "UBSWCHZH80A",
+      "VOAGLI22",
+      "YAPITRIS"
+    ],
+    "n_invalid_payer_names": 22,
+    "string_equality_insufficient": "payer_name vs payer_name_norm already collapses transliteration, truncation, and punctuation. Residual near-dups remain after normalization; naive fuzzy matching still collides distinct names."
+  },
+  "enrichment_tables": {
+    "n_companies": 3031,
+    "n_persons": 377,
+    "company_columns": [
+      "id",
+      "name",
+      "jurisdiction"
+    ],
+    "person_columns": [
+      "id",
+      "name",
+      "jurisdiction"
+    ],
+    "has_registered_office": false,
+    "has_directors": false,
+    "company_jurisdiction_top": {
+      "TR": 606,
+      "CN": 293,
+      "IT": 284,
+      "GB": 260,
+      "DE": 211,
+      "UNKNOWN": 178,
+      "HK": 156,
+      "RU": 101,
+      "US": 95,
+      "AE": 92
+    },
+    "person_jurisdiction_top": {
+      "TR": 106,
+      "UNKNOWN": 90,
+      "DE": 41,
+      "IT": 19,
+      "GB": 17,
+      "RO": 16,
+      "AZ": 13,
+      "CH": 11
+    }
+  },
+  "chart_png": "/workspace/pydata-hackathon/batch3/row_21_az_laundromat_graph/artifacts/row21_az_laundromat_graph.png",
+  "not_reproduced_from_talk": [
+    {
+      "item": "Shared Hertfordshire mailbox (~50 shells at one registered office)",
+      "reason": "companies.csv has only id, name, jurisdiction \u2014 no address field"
+    },
+    {
+      "item": "Overlapping island-haven directors (Seychelles / BVI nominees)",
+      "reason": "no director / officer / BODS records in this dump"
+    },
+    {
+      "item": "OpenCheck + BODS beneficial-ownership graph",
+      "reason": "OpenCheck not installed; BODS filings not in the leak"
+    },
+    {
+      "item": "Senzing (talk said Sensing) identity-resolution SDK",
+      "reason": "commercial SDK; we demonstrate string-equality vs rapidfuzz error directions only"
+    },
+    {
+      "item": "Garfield / Garfia / PyVis interactive visualisation",
+      "reason": "talk captions render the viz tool as Garfia/Garfield (unconfirmed); PyVis named in the abstract but not run here"
+    },
+    {
+      "item": "Claire Sullivan LLM-on-ER failure analysis",
+      "reason": "cited in the talk; not reproduced. We do not call an LLM for ER."
+    },
+    {
+      "item": "Danske Estonia branch-wide $234B / up-to-$800B estimates",
+      "reason": "those figures are the wider non-resident portfolio, not this 4-shell leak (~$3B one-sided)"
+    },
+    {
+      "item": "Daily general-ledger balance vs centrality (talk figure)",
+      "reason": "no opening balances; we report period net ledger vs PageRank"
+    }
+  ],
+  "runtime_seconds": 6.65
+}

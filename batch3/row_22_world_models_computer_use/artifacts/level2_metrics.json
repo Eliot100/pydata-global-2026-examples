@@ -1,0 +1,1243 @@
+{
+  "dataset": {
+    "name": "xlangai/ubuntu_osworld_verified_trajs",
+    "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_verified_trajs",
+    "cache": "/workspace/pydata-hackathon/data/row22_osworld",
+    "n_runs_extracted": 7,
+    "n_trajectories": 2551,
+    "n_scored": 2523,
+    "n_unique_tasks": 369,
+    "n_transitions": 48211,
+    "domains": [
+      "chrome",
+      "gimp",
+      "libreoffice_calc",
+      "libreoffice_impress",
+      "libreoffice_writer",
+      "multi_apps",
+      "os",
+      "thunderbird",
+      "vlc",
+      "vs_code"
+    ],
+    "screenshots_extracted": false,
+    "note": "traj.jsonl / result.txt / runtime.log / args.json only; screenshots skipped at extract time."
+  },
+  "all_result_snapshot": {
+    "n_tasks": 361,
+    "n_domains": 10,
+    "mean_score": 0.401546,
+    "full_success_rate": 0.398892,
+    "by_domain": [
+      {
+        "domain": "libreoffice_writer",
+        "n": 23,
+        "mean_score": 0.565217,
+        "full_success_rate": 0.565217
+      },
+      {
+        "domain": "libreoffice_calc",
+        "n": 47,
+        "mean_score": 0.276596,
+        "full_success_rate": 0.276596
+      },
+      {
+        "domain": "gimp",
+        "n": 26,
+        "mean_score": 0.692308,
+        "full_success_rate": 0.692308
+      },
+      {
+        "domain": "libreoffice_impress",
+        "n": 47,
+        "mean_score": 0.424644,
+        "full_success_rate": 0.404255
+      },
+      {
+        "domain": "vlc",
+        "n": 17,
+        "mean_score": 0.352941,
+        "full_success_rate": 0.352941
+      },
+      {
+        "domain": "os",
+        "n": 24,
+        "mean_score": 0.5,
+        "full_success_rate": 0.5
+      },
+      {
+        "domain": "multi_apps",
+        "n": 93,
+        "mean_score": 0.172043,
+        "full_success_rate": 0.172043
+      },
+      {
+        "domain": "thunderbird",
+        "n": 15,
+        "mean_score": 0.733333,
+        "full_success_rate": 0.733333
+      },
+      {
+        "domain": "chrome",
+        "n": 46,
+        "mean_score": 0.391304,
+        "full_success_rate": 0.391304
+      },
+      {
+        "domain": "vs_code",
+        "n": 23,
+        "mean_score": 0.782609,
+        "full_success_rate": 0.782609
+      }
+    ],
+    "note": "Cached all_result.json per-domain snapshot for one OSWorld run. It does not exactly match any of the 7 extracted trajectory runs (max exact-score agreement < 75%). Used as a domain-mix reference only."
+  },
+  "per_run": [
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "short": "UI-TARS 7B",
+      "max_steps": 15,
+      "n_traj": 361,
+      "n_scored": 359,
+      "mean_score": 0.257652,
+      "full_success_rate": 0.247911,
+      "any_credit_rate": 0.259053,
+      "n_full_success": 89,
+      "mean_n_steps": 12.521,
+      "median_n_steps": 15.0,
+      "mean_n_steps_success": 9.112,
+      "mean_n_steps_fail": 13.644,
+      "median_n_steps_success": 8.0,
+      "median_n_steps_fail": 15.0,
+      "frac_fail_at_cap": 0.777778,
+      "frac_success_at_cap": 0.224719,
+      "frac_at_cap": 0.640669,
+      "implied_p_from_mean_n_all": 0.894591,
+      "implied_p_from_mean_n_success": 0.858083,
+      "frac_has_repeat3": 0.178273,
+      "frac_has_loop": 0.284123,
+      "frac_term_DONE": 0.364903,
+      "frac_term_FAIL": 0.629526,
+      "mean_dt_s": 20.7514,
+      "mean_frac_consec_repeat": 0.08418
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "short": "UI-TARS 7B",
+      "max_steps": 50,
+      "n_traj": 361,
+      "n_scored": 359,
+      "mean_score": 0.250807,
+      "full_success_rate": 0.24234,
+      "any_credit_rate": 0.256267,
+      "n_full_success": 87,
+      "mean_n_steps": 28.32,
+      "median_n_steps": 23.0,
+      "mean_n_steps_success": 12.414,
+      "mean_n_steps_fail": 33.408,
+      "median_n_steps_success": 8.0,
+      "median_n_steps_fail": 38.0,
+      "frac_fail_at_cap": 0.415441,
+      "frac_success_at_cap": 0.057471,
+      "frac_at_cap": 0.328691,
+      "implied_p_from_mean_n_all": 0.951182,
+      "implied_p_from_mean_n_success": 0.892097,
+      "frac_has_repeat3": 0.167131,
+      "frac_has_loop": 0.303621,
+      "frac_term_DONE": 0.699164,
+      "frac_term_FAIL": 0.295265,
+      "mean_dt_s": 16.8732,
+      "mean_frac_consec_repeat": 0.061992
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "short": "Claude 4.5",
+      "max_steps": 15,
+      "n_traj": 361,
+      "n_scored": 361,
+      "mean_score": 0.42882,
+      "full_success_rate": 0.418283,
+      "any_credit_rate": 0.429363,
+      "n_full_success": 151,
+      "mean_n_steps": 13.687,
+      "median_n_steps": 15.0,
+      "mean_n_steps_success": 10.821,
+      "mean_n_steps_fail": 15.748,
+      "median_n_steps_success": 10.0,
+      "median_n_steps_fail": 15.0,
+      "frac_fail_at_cap": 0.861905,
+      "frac_success_at_cap": 0.317881,
+      "frac_at_cap": 0.634349,
+      "implied_p_from_mean_n_all": 0.938304,
+      "implied_p_from_mean_n_success": 0.922613,
+      "frac_has_repeat3": 0.132964,
+      "frac_has_loop": 0.224377,
+      "frac_term_DONE": 0.407202,
+      "frac_term_FAIL": 0.01108,
+      "mean_dt_s": 11.3625,
+      "mean_frac_consec_repeat": 0.066519
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "short": "Claude 4.5",
+      "max_steps": 50,
+      "n_traj": 361,
+      "n_scored": 361,
+      "mean_score": 0.580819,
+      "full_success_rate": 0.562327,
+      "any_credit_rate": 0.584488,
+      "n_full_success": 203,
+      "mean_n_steps": 25.402,
+      "median_n_steps": 19.0,
+      "mean_n_steps_success": 17.118,
+      "mean_n_steps_fail": 36.044,
+      "median_n_steps_success": 13.0,
+      "median_n_steps_fail": 37.5,
+      "frac_fail_at_cap": 0.411392,
+      "frac_success_at_cap": 0.049261,
+      "frac_at_cap": 0.207756,
+      "implied_p_from_mean_n_all": 0.977592,
+      "implied_p_from_mean_n_success": 0.96693,
+      "frac_has_repeat3": 0.202216,
+      "frac_has_loop": 0.310249,
+      "frac_term_DONE": 0.797784,
+      "frac_term_FAIL": 0.01385,
+      "mean_dt_s": 25.2822,
+      "mean_frac_consec_repeat": 0.05867
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "short": "o3",
+      "max_steps": 15,
+      "n_traj": 369,
+      "n_scored": 361,
+      "mean_score": 0.091,
+      "full_success_rate": 0.088643,
+      "any_credit_rate": 0.091413,
+      "n_full_success": 32,
+      "mean_n_steps": 13.562,
+      "median_n_steps": 15.0,
+      "mean_n_steps_success": 7.781,
+      "mean_n_steps_fail": 14.125,
+      "median_n_steps_success": 7.5,
+      "median_n_steps_fail": 15.0,
+      "frac_fail_at_cap": 0.878419,
+      "frac_success_at_cap": 0.1875,
+      "frac_at_cap": 0.817175,
+      "implied_p_from_mean_n_all": 0.836384,
+      "implied_p_from_mean_n_success": 0.732415,
+      "frac_has_repeat3": 0.207756,
+      "frac_has_loop": 0.274238,
+      "frac_term_DONE": 0.124654,
+      "frac_term_FAIL": 0.072022,
+      "mean_dt_s": 39.2883,
+      "mean_frac_consec_repeat": 0.114109
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "short": "o3",
+      "max_steps": 50,
+      "n_traj": 369,
+      "n_scored": 361,
+      "mean_score": 0.171704,
+      "full_success_rate": 0.166205,
+      "any_credit_rate": 0.171745,
+      "n_full_success": 60,
+      "mean_n_steps": 38.753,
+      "median_n_steps": 50.0,
+      "mean_n_steps_success": 19.617,
+      "mean_n_steps_fail": 42.568,
+      "median_n_steps_success": 14.0,
+      "median_n_steps_fail": 50.0,
+      "frac_fail_at_cap": 0.700997,
+      "frac_success_at_cap": 0.066667,
+      "frac_at_cap": 0.595568,
+      "implied_p_from_mean_n_all": 0.954749,
+      "implied_p_from_mean_n_success": 0.91258,
+      "frac_has_repeat3": 0.459834,
+      "frac_has_loop": 0.540166,
+      "frac_term_DONE": 0.249307,
+      "frac_term_FAIL": 0.182825,
+      "mean_dt_s": 36.5439,
+      "mean_frac_consec_repeat": 0.113146
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "short": "Qwen2.5-VL 72B",
+      "max_steps": 15,
+      "n_traj": 369,
+      "n_scored": 361,
+      "mean_score": 0.044317,
+      "full_success_rate": 0.041551,
+      "any_credit_rate": 0.044321,
+      "n_full_success": 15,
+      "mean_n_steps": 8.341,
+      "median_n_steps": 9.0,
+      "mean_n_steps_success": 6.933,
+      "mean_n_steps_fail": 8.402,
+      "median_n_steps_success": 6.0,
+      "median_n_steps_fail": 9.0,
+      "frac_fail_at_cap": 0.289017,
+      "frac_success_at_cap": 0.133333,
+      "frac_at_cap": 0.282548,
+      "implied_p_from_mean_n_all": 0.682931,
+      "implied_p_from_mean_n_success": 0.632059,
+      "frac_has_repeat3": 0.401662,
+      "frac_has_loop": 0.462604,
+      "frac_term_DONE": 0.058172,
+      "frac_term_FAIL": 0.0,
+      "mean_dt_s": 21.2003,
+      "mean_frac_consec_repeat": 0.350226
+    }
+  ],
+  "success_by_length_bins": [
+    {
+      "max_steps": 15,
+      "bin": "1-5",
+      "lo": 1,
+      "hi": 5,
+      "mid": 3.0,
+      "n": 237,
+      "full_success_rate": 0.261603,
+      "mean_score": 0.265194,
+      "frac_at_cap": 0.0,
+      "n_agents": 4
+    },
+    {
+      "max_steps": 15,
+      "bin": "6-10",
+      "lo": 6,
+      "hi": 10,
+      "mid": 8.0,
+      "n": 205,
+      "full_success_rate": 0.521951,
+      "mean_score": 0.536164,
+      "frac_at_cap": 0.0,
+      "n_agents": 4
+    },
+    {
+      "max_steps": 15,
+      "bin": "11-15",
+      "lo": 11,
+      "hi": 15,
+      "mid": 13.0,
+      "n": 956,
+      "full_success_rate": 0.112971,
+      "mean_score": 0.118605,
+      "frac_at_cap": 0.849372,
+      "n_agents": 4
+    },
+    {
+      "max_steps": 50,
+      "bin": "1-10",
+      "lo": 1,
+      "hi": 10,
+      "mid": 5.5,
+      "n": 248,
+      "full_success_rate": 0.645161,
+      "mean_score": 0.665094,
+      "frac_at_cap": 0.0,
+      "n_agents": 3
+    },
+    {
+      "max_steps": 50,
+      "bin": "11-20",
+      "lo": 11,
+      "hi": 20,
+      "mid": 15.5,
+      "n": 185,
+      "full_success_rate": 0.52973,
+      "mean_score": 0.54009,
+      "frac_at_cap": 0.0,
+      "n_agents": 3
+    },
+    {
+      "max_steps": 50,
+      "bin": "21-35",
+      "lo": 21,
+      "hi": 35,
+      "mid": 28.0,
+      "n": 138,
+      "full_success_rate": 0.355072,
+      "mean_score": 0.362292,
+      "frac_at_cap": 0.0,
+      "n_agents": 3
+    },
+    {
+      "max_steps": 50,
+      "bin": "36-50",
+      "lo": 36,
+      "hi": 50,
+      "mid": 43.0,
+      "n": 469,
+      "full_success_rate": 0.08742,
+      "mean_score": 0.095617,
+      "frac_at_cap": 0.782516,
+      "n_agents": 3
+    }
+  ],
+  "per_domain": [
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "chrome",
+      "n": 46,
+      "mean_score": 0.520861,
+      "full_success_rate": 0.5
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "gimp",
+      "n": 26,
+      "mean_score": 0.5,
+      "full_success_rate": 0.5
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "libreoffice_calc",
+      "n": 47,
+      "mean_score": 0.361702,
+      "full_success_rate": 0.361702
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "libreoffice_impress",
+      "n": 47,
+      "mean_score": 0.488474,
+      "full_success_rate": 0.468085
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "libreoffice_writer",
+      "n": 23,
+      "mean_score": 0.608632,
+      "full_success_rate": 0.565217
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "multi_apps",
+      "n": 93,
+      "mean_score": 0.182796,
+      "full_success_rate": 0.182796
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "os",
+      "n": 24,
+      "mean_score": 0.75,
+      "full_success_rate": 0.75
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "thunderbird",
+      "n": 15,
+      "mean_score": 0.666667,
+      "full_success_rate": 0.666667
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "vlc",
+      "n": 17,
+      "mean_score": 0.287509,
+      "full_success_rate": 0.235294
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_15steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 15,
+      "domain": "vs_code",
+      "n": 23,
+      "mean_score": 0.608696,
+      "full_success_rate": 0.608696
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "chrome",
+      "n": 46,
+      "mean_score": 0.564339,
+      "full_success_rate": 0.543478
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "gimp",
+      "n": 26,
+      "mean_score": 0.576923,
+      "full_success_rate": 0.576923
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "libreoffice_calc",
+      "n": 47,
+      "mean_score": 0.659574,
+      "full_success_rate": 0.659574
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "libreoffice_impress",
+      "n": 47,
+      "mean_score": 0.574799,
+      "full_success_rate": 0.553191
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "libreoffice_writer",
+      "n": 23,
+      "mean_score": 0.65211,
+      "full_success_rate": 0.608696
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "multi_apps",
+      "n": 93,
+      "mean_score": 0.469916,
+      "full_success_rate": 0.430108
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "os",
+      "n": 24,
+      "mean_score": 0.708333,
+      "full_success_rate": 0.708333
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "thunderbird",
+      "n": 15,
+      "mean_score": 0.666667,
+      "full_success_rate": 0.666667
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "vlc",
+      "n": 17,
+      "mean_score": 0.529412,
+      "full_success_rate": 0.529412
+    },
+    {
+      "run": "claude-sonnet-4-5-20250929_50steps",
+      "agent": "Claude Sonnet 4.5",
+      "max_steps": 50,
+      "domain": "vs_code",
+      "n": 23,
+      "mean_score": 0.695652,
+      "full_success_rate": 0.695652
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "chrome",
+      "n": 46,
+      "mean_score": 0.065217,
+      "full_success_rate": 0.065217
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "gimp",
+      "n": 26,
+      "mean_score": 0.115385,
+      "full_success_rate": 0.115385
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "libreoffice_calc",
+      "n": 47,
+      "mean_score": 0.0,
+      "full_success_rate": 0.0
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "libreoffice_impress",
+      "n": 47,
+      "mean_score": 0.0,
+      "full_success_rate": 0.0
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "libreoffice_writer",
+      "n": 23,
+      "mean_score": 0.043478,
+      "full_success_rate": 0.043478
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "multi_apps",
+      "n": 93,
+      "mean_score": 0.11828,
+      "full_success_rate": 0.11828
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "os",
+      "n": 24,
+      "mean_score": 0.375,
+      "full_success_rate": 0.375
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "thunderbird",
+      "n": 15,
+      "mean_score": 0.066667,
+      "full_success_rate": 0.066667
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "vlc",
+      "n": 17,
+      "mean_score": 0.108885,
+      "full_success_rate": 0.058824
+    },
+    {
+      "run": "o3_15steps",
+      "agent": "o3",
+      "max_steps": 15,
+      "domain": "vs_code",
+      "n": 23,
+      "mean_score": 0.130435,
+      "full_success_rate": 0.130435
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "chrome",
+      "n": 46,
+      "mean_score": 0.217391,
+      "full_success_rate": 0.217391
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "gimp",
+      "n": 26,
+      "mean_score": 0.384615,
+      "full_success_rate": 0.384615
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "libreoffice_calc",
+      "n": 47,
+      "mean_score": 0.085106,
+      "full_success_rate": 0.085106
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "libreoffice_impress",
+      "n": 47,
+      "mean_score": 0.042553,
+      "full_success_rate": 0.042553
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "libreoffice_writer",
+      "n": 23,
+      "mean_score": 0.217328,
+      "full_success_rate": 0.173913
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "multi_apps",
+      "n": 93,
+      "mean_score": 0.11828,
+      "full_success_rate": 0.11828
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "os",
+      "n": 24,
+      "mean_score": 0.375,
+      "full_success_rate": 0.375
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "thunderbird",
+      "n": 15,
+      "mean_score": 0.2,
+      "full_success_rate": 0.2
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "vlc",
+      "n": 17,
+      "mean_score": 0.17569,
+      "full_success_rate": 0.117647
+    },
+    {
+      "run": "o3_50steps",
+      "agent": "o3",
+      "max_steps": 50,
+      "domain": "vs_code",
+      "n": 23,
+      "mean_score": 0.217391,
+      "full_success_rate": 0.217391
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "chrome",
+      "n": 46,
+      "mean_score": 0.108696,
+      "full_success_rate": 0.108696
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "gimp",
+      "n": 26,
+      "mean_score": 0.0,
+      "full_success_rate": 0.0
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "libreoffice_calc",
+      "n": 47,
+      "mean_score": 0.042553,
+      "full_success_rate": 0.042553
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "libreoffice_impress",
+      "n": 47,
+      "mean_score": 0.0,
+      "full_success_rate": 0.0
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "libreoffice_writer",
+      "n": 23,
+      "mean_score": 0.043415,
+      "full_success_rate": 0.0
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "multi_apps",
+      "n": 93,
+      "mean_score": 0.053763,
+      "full_success_rate": 0.053763
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "os",
+      "n": 24,
+      "mean_score": 0.083333,
+      "full_success_rate": 0.083333
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "thunderbird",
+      "n": 15,
+      "mean_score": 0.0,
+      "full_success_rate": 0.0
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "vlc",
+      "n": 17,
+      "mean_score": 0.058824,
+      "full_success_rate": 0.058824
+    },
+    {
+      "run": "qwen2.5-vl-72b-instruct_15step",
+      "agent": "Qwen2.5-VL-72B",
+      "max_steps": 15,
+      "domain": "vs_code",
+      "n": 23,
+      "mean_score": 0.0,
+      "full_success_rate": 0.0
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "chrome",
+      "n": 45,
+      "mean_score": 0.242591,
+      "full_success_rate": 0.222222
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "gimp",
+      "n": 26,
+      "mean_score": 0.576923,
+      "full_success_rate": 0.576923
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "libreoffice_calc",
+      "n": 47,
+      "mean_score": 0.12766,
+      "full_success_rate": 0.12766
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "libreoffice_impress",
+      "n": 47,
+      "mean_score": 0.296985,
+      "full_success_rate": 0.276596
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "libreoffice_writer",
+      "n": 23,
+      "mean_score": 0.391241,
+      "full_success_rate": 0.347826
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "multi_apps",
+      "n": 93,
+      "mean_score": 0.053763,
+      "full_success_rate": 0.053763
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "os",
+      "n": 23,
+      "mean_score": 0.347826,
+      "full_success_rate": 0.347826
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "thunderbird",
+      "n": 15,
+      "mean_score": 0.266667,
+      "full_success_rate": 0.266667
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "vlc",
+      "n": 17,
+      "mean_score": 0.330803,
+      "full_success_rate": 0.294118
+    },
+    {
+      "run": "uitars15-7b-15step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 15,
+      "domain": "vs_code",
+      "n": 23,
+      "mean_score": 0.652174,
+      "full_success_rate": 0.652174
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "chrome",
+      "n": 45,
+      "mean_score": 0.287991,
+      "full_success_rate": 0.266667
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "gimp",
+      "n": 26,
+      "mean_score": 0.5,
+      "full_success_rate": 0.5
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "libreoffice_calc",
+      "n": 47,
+      "mean_score": 0.042553,
+      "full_success_rate": 0.042553
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "libreoffice_impress",
+      "n": 47,
+      "mean_score": 0.361424,
+      "full_success_rate": 0.340426
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "libreoffice_writer",
+      "n": 23,
+      "mean_score": 0.391241,
+      "full_success_rate": 0.347826
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "multi_apps",
+      "n": 93,
+      "mean_score": 0.097791,
+      "full_success_rate": 0.096774
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "os",
+      "n": 24,
+      "mean_score": 0.25,
+      "full_success_rate": 0.25
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "thunderbird",
+      "n": 15,
+      "mean_score": 0.466667,
+      "full_success_rate": 0.466667
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "vlc",
+      "n": 16,
+      "mean_score": 0.1875,
+      "full_success_rate": 0.1875
+    },
+    {
+      "run": "uitars15-7b-50step",
+      "agent": "UI-TARS-1.5-7B",
+      "max_steps": 50,
+      "domain": "vs_code",
+      "n": 23,
+      "mean_score": 0.478261,
+      "full_success_rate": 0.478261
+    }
+  ],
+  "compare_15_50": [
+    {
+      "agent": "Claude Sonnet 4.5",
+      "n_15": 361,
+      "n_50": 361,
+      "mean_score_15": 0.42882,
+      "mean_score_50": 0.580819,
+      "full_success_15": 0.418283,
+      "full_success_50": 0.562327,
+      "mean_score_lift_pp": 15.2,
+      "full_success_lift_pp": 14.404
+    },
+    {
+      "agent": "Qwen2.5-VL-72B",
+      "n_15": 361,
+      "n_50": 0,
+      "mean_score_15": 0.044317,
+      "mean_score_50": null,
+      "full_success_15": 0.041551,
+      "full_success_50": null,
+      "mean_score_lift_pp": null,
+      "full_success_lift_pp": null
+    },
+    {
+      "agent": "UI-TARS-1.5-7B",
+      "n_15": 359,
+      "n_50": 359,
+      "mean_score_15": 0.257652,
+      "mean_score_50": 0.250807,
+      "full_success_15": 0.247911,
+      "full_success_50": 0.24234,
+      "mean_score_lift_pp": -0.684,
+      "full_success_lift_pp": -0.557
+    },
+    {
+      "agent": "o3",
+      "n_15": 361,
+      "n_50": 361,
+      "mean_score_15": 0.091,
+      "mean_score_50": 0.171704,
+      "full_success_15": 0.088643,
+      "full_success_50": 0.166205,
+      "mean_score_lift_pp": 8.07,
+      "full_success_lift_pp": 7.756
+    }
+  ],
+  "failure_signals": {
+    "overall": {
+      "has_repeat3": 0.250099,
+      "has_loop": 0.342846,
+      "at_cap": 0.500991,
+      "any_FAIL": 0.171621,
+      "any_DONE": 0.385652,
+      "frac_consec_repeat_mean": 0.12134
+    },
+    "by_outcome": {
+      "success": {
+        "n": 637,
+        "has_repeat3": 0.10989,
+        "has_loop": 0.160126,
+        "at_cap": 0.149137,
+        "any_FAIL": 0.076923,
+        "any_DONE": 0.839874,
+        "mean_frac_consec_repeat": 0.055702,
+        "mean_n_steps": 13.391,
+        "mean_dt_s": 19.7128
+      },
+      "fail": {
+        "n": 1886,
+        "has_repeat3": 0.297455,
+        "has_loop": 0.40456,
+        "at_cap": 0.61983,
+        "any_FAIL": 0.203606,
+        "any_DONE": 0.232238,
+        "mean_frac_consec_repeat": 0.143509,
+        "mean_n_steps": 22.344,
+        "mean_dt_s": 26.2716
+      }
+    }
+  },
+  "world_model_proxy": {
+    "label": "PROXY \u2014 discretised action-type dynamics, not pixel+a11y latents",
+    "n_transitions": 48211,
+    "n_tasks": 361,
+    "markov_greedy_insample_acc": 0.636162,
+    "majority_next_type": 0.608637,
+    "task_holdout": {
+      "next_type_logreg_acc": 0.672686,
+      "majority_baseline": 0.63203,
+      "n_test_steps": 9691,
+      "n_train_steps": 38520
+    },
+    "family_holdout_multi_apps": {
+      "trained": true,
+      "holdout_domain": "multi_apps",
+      "n_train_steps": 33892,
+      "n_test_steps": 14319,
+      "next_type_acc": 0.610448,
+      "majority_baseline": 0.550946
+    },
+    "torch_mlp_task_holdout": {
+      "next_type_acc": 0.68899,
+      "majority_baseline": 0.63203,
+      "n_test_steps": 9691,
+      "epochs": 8,
+      "hidden": 32,
+      "note": "action-type embedding + domain + step fraction; CPU MLP, not a latent screenshot model"
+    },
+    "success_head_task_holdout": {
+      "auc_full_features": 0.829047,
+      "acc_full_features": 0.8,
+      "auc_length_only": 0.705259,
+      "test_success_rate": 0.243137,
+      "n_test_traj": 510
+    },
+    "success_head_family_holdout": {
+      "holdout_domain": "multi_apps",
+      "auc": 0.8728,
+      "acc": 0.877112,
+      "base_rate": 0.150538,
+      "n_test": 651
+    },
+    "top_markov_transitions": [
+      {
+        "from": "DONE",
+        "to": "other",
+        "p": 1.0
+      },
+      {
+        "from": "click",
+        "to": "click",
+        "p": 0.7349
+      },
+      {
+        "from": "drag",
+        "to": "click",
+        "p": 0.4454
+      },
+      {
+        "from": "key",
+        "to": "click",
+        "p": 0.4335
+      },
+      {
+        "from": "move",
+        "to": "click",
+        "p": 0.4481
+      },
+      {
+        "from": "other",
+        "to": "click",
+        "p": 0.6027
+      },
+      {
+        "from": "scroll",
+        "to": "scroll",
+        "p": 0.5159
+      },
+      {
+        "from": "type",
+        "to": "key",
+        "p": 0.5199
+      },
+      {
+        "from": "wait",
+        "to": "click",
+        "p": 0.3642
+      }
+    ],
+    "talk_post_training_gain_pct_speaker_reported": 15.0,
+    "talk_post_training_gain_reproduced": false
+  },
+  "implied_p": {
+    "claude15_from_success_len": 0.922613,
+    "claude15_from_mean_n_all": 0.938304,
+    "note": "p\u0302 = success_rate^(1/mean_n). Using mean_n of ALL trajs is downward-biased because failures run out the cap (survivorship). Using mean_n of successes asks: 'if every step were i.i.d., what p would finish a typical successful length?' Neither is a true per-step accuracy \u2014 OSWorld scores application state, not actions."
+  },
+  "pooled": {
+    "full_success_15": 0.199029,
+    "full_success_50": 0.323774,
+    "mean_score_15": 0.205375,
+    "mean_score_50": 0.334598,
+    "n_15": 1442,
+    "n_50": 1081,
+    "frac_fail_at_cap_15": 0.675325,
+    "frac_fail_at_cap_50": 0.532148
+  },
+  "highlights": {
+    "claude15_full_success": 0.418283,
+    "claude15_mean_score": 0.42882,
+    "claude15_n_scored": 361,
+    "claude15_mean_n_success": 10.821,
+    "claude15_mean_n_fail": 15.748,
+    "claude15_frac_fail_at_cap": 0.861905,
+    "claude50_full_success": 0.562327,
+    "claude50_mean_score": 0.580819,
+    "claude50_frac_fail_at_cap": 0.411392,
+    "claude_15_to_50_full_success_lift_pp": 14.404,
+    "o3_15_full_success": 0.088643,
+    "o3_50_full_success": 0.166205,
+    "uitars15_full_success": 0.247911,
+    "uitars50_full_success": 0.24234,
+    "qwen15_full_success": 0.041551,
+    "best_run": "claude-sonnet-4-5-20250929_50steps",
+    "best_full_success": 0.562327,
+    "claude50_full_success_pct": 56.23,
+    "claude15_full_success_pct": 41.83,
+    "pooled15_full_success_pct": 19.9,
+    "pooled50_full_success_pct": 32.38,
+    "multi_apps_is_hardest_note": "multi_apps is the largest domain (93 tasks) and typically the lowest-scoring.",
+    "claude50_hardest_domain": "multi_apps",
+    "claude50_hardest_full_success": 0.430108,
+    "claude50_hardest_n": 93,
+    "claude50_easiest_domain": "os",
+    "claude50_easiest_full_success": 0.708333,
+    "claude50_easiest_n": 24
+  },
+  "not_reproduced_from_talk": {
+    "post_training_long_horizon_gain_pct": 15.0,
+    "reason": "Speaker-reported SFT + preference/reward modelling on whole trajectories with task-family holdout. No weights, no pixel/a11y latents, no post-training run in this example.",
+    "pixel_a11y_world_model": false,
+    "jepa_action_conditioned": false
+  },
+  "runtime_s": 5.062,
+  "chart_png": "row22_world_models_computer_use.png"
+}

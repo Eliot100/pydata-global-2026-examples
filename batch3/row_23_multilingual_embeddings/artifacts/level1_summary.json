@@ -1,0 +1,187 @@
+{
+  "n_sentences": 24,
+  "n_flores_full": 1012,
+  "seed": 23,
+  "sample_indices": [
+    35,
+    108,
+    113,
+    119,
+    127,
+    202,
+    218,
+    261,
+    353,
+    418,
+    419,
+    437,
+    474,
+    602,
+    636,
+    652,
+    658,
+    686,
+    689,
+    720,
+    740,
+    767,
+    853,
+    1002
+  ],
+  "languages": {
+    "eng_Latn": "English",
+    "fra_Latn": "French",
+    "hin_Deva": "Hindi",
+    "guj_Gujr": "Gujarati",
+    "san_Deva": "Sanskrit"
+  },
+  "models": {
+    "labse": {
+      "id": "sentence-transformers/LaBSE",
+      "short": "LaBSE",
+      "prefix": null,
+      "year": 2020
+    },
+    "me5": {
+      "id": "intfloat/multilingual-e5-small",
+      "short": "mE5-small",
+      "prefix": "query: ",
+      "year": 2024
+    },
+    "granite": {
+      "id": "ibm-granite/granite-embedding-278m-multilingual",
+      "short": "Granite-278m",
+      "prefix": null,
+      "year": 2025
+    }
+  },
+  "compounding": "not applicable \u2014 this is a ranking / retrieval diagnostic, not a sequential pipeline",
+  "cosine": {
+    "labse": {
+      "true_mean": 0.8114225268363953,
+      "true_std": 0.12316461652517319,
+      "unrelated_mean": 0.1738763004541397,
+      "unrelated_std": 0.0956818014383316,
+      "unrelated_p90": 0.29333898425102234,
+      "true_p10": 0.6343709230422974,
+      "true_mean_by_lang": {
+        "French": 0.8875420689582825,
+        "Hindi": 0.8506603240966797,
+        "Gujarati": 0.8587982058525085,
+        "Sanskrit": 0.6486892104148865
+      },
+      "unrelated_mean_by_lang": {
+        "French": 0.1873401403427124,
+        "Hindi": 0.20193108916282654,
+        "Gujarati": 0.20199307799339294,
+        "Sanskrit": 0.10424090176820755
+      },
+      "naive_0_7_true_below": 0.14583333333333334,
+      "naive_0_7_unrelated_above": 0.0
+    },
+    "me5": {
+      "true_mean": 0.8992539048194885,
+      "true_std": 0.032361697405576706,
+      "unrelated_mean": 0.7546186447143555,
+      "unrelated_std": 0.026334721595048904,
+      "unrelated_p90": 0.787488579750061,
+      "true_p10": 0.8540586233139038,
+      "true_mean_by_lang": {
+        "French": 0.9301074147224426,
+        "Hindi": 0.9162065386772156,
+        "Gujarati": 0.8848857879638672,
+        "Sanskrit": 0.865816056728363
+      },
+      "unrelated_mean_by_lang": {
+        "French": 0.7708500027656555,
+        "Hindi": 0.7529166340827942,
+        "Gujarati": 0.7359259724617004,
+        "Sanskrit": 0.7587819695472717
+      },
+      "naive_0_7_true_below": 0.0,
+      "naive_0_7_unrelated_above": 0.9769021739130435
+    },
+    "granite": {
+      "true_mean": 0.826953113079071,
+      "true_std": 0.08510146290063858,
+      "unrelated_mean": 0.5002830624580383,
+      "unrelated_std": 0.056874729692935944,
+      "unrelated_p90": 0.5722256302833557,
+      "true_p10": 0.7209047079086304,
+      "true_mean_by_lang": {
+        "French": 0.9291822910308838,
+        "Hindi": 0.8226383328437805,
+        "Gujarati": 0.8196837306022644,
+        "Sanskrit": 0.7363078594207764
+      },
+      "unrelated_mean_by_lang": {
+        "French": 0.45995673537254333,
+        "Hindi": 0.509652316570282,
+        "Gujarati": 0.5121099352836609,
+        "Sanskrit": 0.5194133520126343
+      },
+      "naive_0_7_true_below": 0.08333333333333333,
+      "naive_0_7_unrelated_above": 0.0004528985507246377
+    }
+  },
+  "recall_at_1": {
+    "labse": {
+      "by_lang": {
+        "French": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 1.0
+      },
+      "global_mean": 1.0,
+      "worst_lang": "French",
+      "worst_recall": 1.0
+    },
+    "me5": {
+      "by_lang": {
+        "French": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 1.0
+      },
+      "global_mean": 1.0,
+      "worst_lang": "French",
+      "worst_recall": 1.0
+    },
+    "granite": {
+      "by_lang": {
+        "French": 1.0,
+        "Hindi": 1.0,
+        "Gujarati": 1.0,
+        "Sanskrit": 0.875
+      },
+      "global_mean": 0.96875,
+      "worst_lang": "Sanskrit",
+      "worst_recall": 0.875
+    }
+  },
+  "hiding_average_demo": {
+    "description": "A global average can hide a weak language: five languages at 1.00, 0.99, 0.98, 0.97, 0.73 average to 0.934.",
+    "per_language": {
+      "French": 1.0,
+      "German": 0.99,
+      "Spanish": 0.98,
+      "Hindi": 0.97,
+      "Sanskrit": 0.73
+    },
+    "global_mean": 0.9339999999999999,
+    "talk_granite_overall": 0.96,
+    "talk_granite_sanskrit": 0.73
+  },
+  "threshold_trap": {
+    "naive_threshold": 0.7,
+    "me5_unrelated_mean": 0.7546186447143555,
+    "labse_true_mean": 0.8114225268363953,
+    "me5_unrelated_minus_labse_true": -0.056803882122039795,
+    "note": "Unrelated mE5-small pairs sit near the same cosine band as true LaBSE translations; a universal 0.7 cutoff is meaningless."
+  },
+  "talk_numbers_not_from_this_toy": {
+    "embeddinggemma_unrelated_near_0": "gated model, not run",
+    "me5_unrelated_near_0_77": "talk used a larger mE5; this toy uses multilingual-e5-small",
+    "gemma_true_mean_french_0_88_gujarati_0_67": "gated model, not run"
+  }
+}
