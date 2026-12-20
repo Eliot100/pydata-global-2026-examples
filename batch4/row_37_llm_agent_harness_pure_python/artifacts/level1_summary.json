@@ -1,0 +1,222 @@
+{
+  "talk": "Bruno Goncalves — From Loop to Harness — Reliable LLM Agents in Pure Python — PyData Global 2026",
+  "llm_calls": "deterministic offline stand-ins (no live API)",
+  "real": "GeoNames cities15000, Pydantic v2 model_validate, DAG validator, budget controller",
+  "n_geonames_cities": 34298,
+  "n_geonames_countries": 244,
+  "cities": {
+    "Tokyo": {
+      "name": "Tokyo",
+      "country_code": "JP",
+      "population": 9733276,
+      "timezone": "Asia/Tokyo",
+      "lat": 35.6895,
+      "lon": 139.69171,
+      "geonameid": 1850147
+    },
+    "Lisbon": {
+      "name": "Lisbon",
+      "country_code": "PT",
+      "population": 517802,
+      "timezone": "Europe/Lisbon",
+      "lat": 38.72509,
+      "lon": -9.1498,
+      "geonameid": 2267057
+    },
+    "Nairobi": {
+      "name": "Nairobi",
+      "country_code": "KE",
+      "population": 4397073,
+      "timezone": "Africa/Nairobi",
+      "lat": -1.28333,
+      "lon": 36.81667,
+      "geonameid": 184745
+    }
+  },
+  "tool_schema_lookupcity_keys": [
+    "country_code",
+    "name"
+  ],
+  "failures": {
+    "markdown_wrong_field": {
+      "naive_outcome": "crash",
+      "naive_reason": "json: Expecting value",
+      "harness_first_ok": false,
+      "harness_first_stage": "validate",
+      "harness_retry_ok": true,
+      "pydantic_missing_field": "name",
+      "llm_sent_field": "city_name",
+      "fenced": true,
+      "tokyo_population_after_fix": 9733276
+    },
+    "hallucinated_tool": {
+      "naive_outcome": "crash",
+      "naive_reason": "hallucinated_tool:get_weather",
+      "harness_stage": "unknown_tool",
+      "harness_unknown_tool": "get_weather",
+      "plan_rejected": true,
+      "tool_escaped_to_execution": false
+    },
+    "cyclic_dag": {
+      "naive_outcome": "runaway",
+      "naive_steps": 12,
+      "cycle_path": [
+        "B",
+        "A",
+        "B"
+      ],
+      "plan_rejected": true,
+      "acyclic_plan_ok": true
+    },
+    "runaway_retry": {
+      "naive_outcome": "runaway",
+      "naive_steps": 12,
+      "naive_timeouts": 12,
+      "harness_timeouts_retried": 1,
+      "harness_timeout_recovered": true,
+      "budget_pressure_at_halt": 1.0,
+      "budget_action_at_halt": "halt"
+    }
+  },
+  "json_repair": {
+    "n_malformed": 20,
+    "n_recovered": 19,
+    "recovery_rate": 0.95,
+    "talk_claimed_recovery_rate": 0.95,
+    "n_unrecoverable": 1,
+    "cases": [
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_wrong_field",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "fence_ok_fields",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "fence_ok_fields",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "fence_ok_fields",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "fence_ok_fields",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "fence_ok_fields",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "fence_ok_fields",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "trailing_comma",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "single_quotes",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "fence_trailing",
+        "recovered": true,
+        "used_retry": false,
+        "first_ok": true
+      },
+      {
+        "kind": "wrong_type",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "wrong_type_fence",
+        "recovered": true,
+        "used_retry": true,
+        "first_ok": false
+      },
+      {
+        "kind": "garbage",
+        "recovered": false,
+        "used_retry": true,
+        "first_ok": false
+      }
+    ],
+    "note": "Parser + one scripted retry after pydantic error-as-data. 19/20 recovered; the talk quotes ~95% for this path."
+  },
+  "budget_thresholds": {
+    "skip_optional": 0.5,
+    "skip_llm": 0.8,
+    "halt": 1.0,
+    "action_at_0": "full",
+    "action_at_0.5": "skip_optional",
+    "action_at_0.8": "skip_llm",
+    "action_at_1.0": "halt"
+  },
+  "happy_path_report_excerpt": "# Tokyo / Lisbon / Nairobi\n- Tokyo (JP) pop=9,733,276 tz=Asia/Tokyo UTC+9.0\n- Lisbon (PT) pop=517,802 tz=Europe/Lisbon UTC+1.0\n- Nairobi (KE) pop=4,397,073 tz=Africa/Nairobi UTC+3.0\n",
+  "runtime_s": 0.148
+}

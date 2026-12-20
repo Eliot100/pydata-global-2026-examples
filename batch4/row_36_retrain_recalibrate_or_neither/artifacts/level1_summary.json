@@ -1,0 +1,88 @@
+{
+  "simulated": true,
+  "dataset": "synthetic credit-like DGP (bill, limit, delay, pay, age + util/pay_ratio)",
+  "n_total": 16000,
+  "n_train": 6000,
+  "n_cal": 1200,
+  "n_test": 1200,
+  "n_prod": 7600,
+  "n_month": 2000,
+  "threshold": 0.2,
+  "fn_fp": [
+    4.0,
+    1.0
+  ],
+  "train_default_rate": 0.20566666666666666,
+  "baseline_test": {
+    "n": 1200,
+    "n_flag": 492,
+    "fp": 311,
+    "fn": 66,
+    "tp": 181,
+    "cost_raw": 575.0,
+    "cost_per_1k": 479.1666666666667,
+    "auc": 0.7613205262733069,
+    "pred_rate": 0.21078921745781823,
+    "actual_rate": 0.20583333333333334
+  },
+  "bands": {
+    "ks_hi": 0.07225833333333335,
+    "auc_lo": 0.7282987409893902,
+    "cost_hi": 536.3124999999999
+  },
+  "all_diagnoses_correct": true,
+  "scenarios": {
+    "pipeline_bug": {
+      "diagnosis": "fix_pipeline",
+      "expected": "fix_pipeline",
+      "ks_max": 1.0,
+      "bill_mean_ratio_vs_clean": 0.0009999999999999998,
+      "cost_before_per_1k": 812.0,
+      "cost_fix_pipeline_per_1k": 494.5,
+      "cost_retrain_on_bug_then_clean_per_1k": 797.0,
+      "cost_retrain_on_bug_stays_buggy_per_1k": 421.0,
+      "auc_buggy": 0.5868721066066716,
+      "auc_fixed": 0.7594033351669746,
+      "n_flag_buggy": 0,
+      "n_flag_fixed": 825,
+      "cost_reduction_pct": 39.100985221674875
+    },
+    "prior_shift": {
+      "diagnosis": "prior_correct",
+      "expected": "prior_correct",
+      "ks_max": 0.0751666666666666,
+      "actual_rate": 0.42,
+      "pred_rate": 0.24400971372876448,
+      "pred_rate_after_prior": 0.4256434222091237,
+      "auc_before": 0.7349676724137931,
+      "auc_after_prior": 0.7349676724137931,
+      "auc_baseline": 0.7613205262733069,
+      "cost_before_per_1k": 706.5,
+      "cost_prior_correct_per_1k": 574.0,
+      "cost_blind_retrain_mix_per_1k": 712.5,
+      "borderline_10_20": {
+        "test_n": 328,
+        "test_mean_p": 0.16329755391388223,
+        "test_actual": 0.11585365853658537,
+        "shift_n": 445,
+        "shift_mean_p": 0.1701255497666279,
+        "shift_actual": 0.31910112359550563
+      },
+      "cost_reduction_pct": 18.754423213021944
+    },
+    "concept_drift": {
+      "diagnosis": "retrain",
+      "expected": "retrain",
+      "ks_max": 0.02400000000000002,
+      "actual_rate_after_relief": 0.1635,
+      "auc_before": 0.635599401174619,
+      "auc_recalibrate": 0.6215957343745145,
+      "auc_retrain": 0.6811455917056469,
+      "cost_before_per_1k": 581.5,
+      "cost_recalibrate_per_1k": 643.5,
+      "cost_retrain_per_1k": 532.5,
+      "cost_reduction_pct": 8.426483233018056
+    }
+  },
+  "runtime_s": 1.066
+}

@@ -1,0 +1,296 @@
+{
+  "talk": "Pier Paolo La Pastina \u2014 The illusion of sequential execution in PySpark",
+  "spark_version": "4.3.0",
+  "n_rows_table1": 8,
+  "n_rows_table2": 8,
+  "original_values": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+  ],
+  "doubled_values": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160
+  ],
+  "ground_truth_join_value_sum": 360,
+  "naive": {
+    "join_rows": [
+      [
+        1,
+        "a",
+        20
+      ],
+      [
+        2,
+        "b",
+        40
+      ],
+      [
+        3,
+        "c",
+        60
+      ],
+      [
+        4,
+        "d",
+        80
+      ],
+      [
+        5,
+        "e",
+        100
+      ],
+      [
+        6,
+        "f",
+        120
+      ],
+      [
+        7,
+        "g",
+        140
+      ],
+      [
+        8,
+        "h",
+        160
+      ]
+    ],
+    "value_sum": 720,
+    "value_sum_delta": 360,
+    "corrupted": true,
+    "n_corrupted_rows": 8,
+    "plan": {
+      "has_filescan": true,
+      "has_existing_rdd": false,
+      "has_inmemory": false,
+      "n_filescan": 2,
+      "n_existing_rdd": 0,
+      "snippet": "*(2) Project [id#2L, name#3, value#1L]\n+- *(2) BroadcastHashJoin [id#2L], [id#0L], Inner, BuildLeft, false, false\n   :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=39]\n   :  +- *(1) Filter isnotnull(id#2L)\n   :     +- *(1) ColumnarToRow\n   :        +- FileScan parquet [id#2L,name#3] Batched: true, DataFilters: [isnotnull(id#2L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/row35_l1_rym_wvzl/table2], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:bigint,name:string>\n   +- *(2) Filter isnotnull(id#0L)\n      +- *(2) ColumnarToRow\n         +- FileScan parquet [id#0L,value#1L] Batched: true, DataFilters: [isnotnull(id#0L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/row35_l1_rym_wvzl/table1], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:bigint,v"
+    },
+    "explain_has_filescan_table1": true
+  },
+  "cache": {
+    "talk_score": "1/5",
+    "held_join_rows": [
+      [
+        1,
+        "a",
+        10
+      ],
+      [
+        2,
+        "b",
+        20
+      ],
+      [
+        3,
+        "c",
+        30
+      ],
+      [
+        4,
+        "d",
+        40
+      ],
+      [
+        5,
+        "e",
+        50
+      ],
+      [
+        6,
+        "f",
+        60
+      ],
+      [
+        7,
+        "g",
+        70
+      ],
+      [
+        8,
+        "h",
+        80
+      ]
+    ],
+    "held_matches_gt": true,
+    "held_plan_inmemory": true,
+    "evicted_join_rows": [
+      [
+        1,
+        "a",
+        20
+      ],
+      [
+        2,
+        "b",
+        40
+      ],
+      [
+        3,
+        "c",
+        60
+      ],
+      [
+        4,
+        "d",
+        80
+      ],
+      [
+        5,
+        "e",
+        100
+      ],
+      [
+        6,
+        "f",
+        120
+      ],
+      [
+        7,
+        "g",
+        140
+      ],
+      [
+        8,
+        "h",
+        160
+      ]
+    ],
+    "evicted_matches_naive": true,
+    "evicted_plan_filescan": true,
+    "note": "cache() is a hint: MEMORY_ONLY persist held the original snapshot, but unpersist() (simulated eviction / memory pressure) rebuilt the plan as FileScan of the overwritten table1 and silently reintroduced the corruption."
+  },
+  "checkpoint": {
+    "talk_score": "4/5",
+    "join_rows": [
+      [
+        1,
+        "a",
+        10
+      ],
+      [
+        2,
+        "b",
+        20
+      ],
+      [
+        3,
+        "c",
+        30
+      ],
+      [
+        4,
+        "d",
+        40
+      ],
+      [
+        5,
+        "e",
+        50
+      ],
+      [
+        6,
+        "f",
+        60
+      ],
+      [
+        7,
+        "g",
+        70
+      ],
+      [
+        8,
+        "h",
+        80
+      ]
+    ],
+    "matches_gt": true,
+    "plan_before": {
+      "has_filescan": true,
+      "has_existing_rdd": false,
+      "has_inmemory": false,
+      "n_filescan": 1,
+      "n_existing_rdd": 0,
+      "snippet": "*(1) ColumnarToRow\n+- FileScan parquet [id#475L,value#476L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/row35_l1_rym_wvzl/table1], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:bigint,value:bigint>\n"
+    },
+    "plan_after": {
+      "has_filescan": false,
+      "has_existing_rdd": true,
+      "has_inmemory": false,
+      "n_filescan": 0,
+      "n_existing_rdd": 1,
+      "snippet": "*(1) Scan ExistingRDD[id#475L,value#476L]\n"
+    },
+    "optimized_before": "Relation [id#475L,value#476L] parquet",
+    "optimized_after": "LogicalRDD [id#475L, value#476L], false",
+    "logical_after": "LogicalRDD [id#475L, value#476L], false",
+    "rewired_filescan_to_existing_rdd": true
+  },
+  "medallion": {
+    "talk_score": "5/5",
+    "join_rows": [
+      [
+        1,
+        "a",
+        10
+      ],
+      [
+        2,
+        "b",
+        20
+      ],
+      [
+        3,
+        "c",
+        30
+      ],
+      [
+        4,
+        "d",
+        40
+      ],
+      [
+        5,
+        "e",
+        50
+      ],
+      [
+        6,
+        "f",
+        60
+      ],
+      [
+        7,
+        "g",
+        70
+      ],
+      [
+        8,
+        "h",
+        80
+      ]
+    ],
+    "matches_gt": true,
+    "bronze_untouched": true
+  },
+  "spark_sql": {
+    "correct_from_bronze_matches_gt": true,
+    "second_query_joining_silver_t1_matches_naive": true,
+    "note": "Spark 4.3 blocks INSERT OVERWRITE of a table being read (UNSUPPORTED_OVERWRITE.TABLE). Two CREATE TABLE AS statements make the same trap obvious: joining silver_t1 after it was written sees the doubled values."
+  },
+  "self_overwrite_note": "Spark 4.3 deletes source files before reading them when a parquet path is in the same action's FileScan lineage. Each in-place write is materialized (persist + count) so the write reads from cache; the overwrite refreshes FileIndexes on that path and the next action re-scans the new files \u2014 the talk's bug.",
+  "elapsed_s": 11.4088
+}

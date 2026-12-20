@@ -1,0 +1,630 @@
+{
+  "talk": "Pier Paolo La Pastina \u2014 The illusion of sequential execution in PySpark (PyData Global 2026)",
+  "spark_version": "4.3.0",
+  "data": {
+    "trips_path": "/workspace/pydata-hackathon/data/row29_nyc_taxi/yellow_tripdata_2023-01.parquet",
+    "zones_path": "/workspace/pydata-hackathon/data/taxi_zone_lookup.csv",
+    "n_full_trips": 3066766,
+    "n_sample": 400000,
+    "sample_seed": 35,
+    "n_zones": 265,
+    "n_manhattan_location_ids": 69,
+    "surcharge_usd": 2.5,
+    "n_trips_after_clean": 376189,
+    "n_trips_dropped": 23811,
+    "n_manhattan_pickups_sample": 354096,
+    "n_manhattan_pickups_kept": 334029,
+    "gt_n_trips": 400000,
+    "gt_total_fare": 7374167.12,
+    "gt_total_tip": 1349586.15,
+    "gt_boroughs": [
+      "Bronx",
+      "Brooklyn",
+      "EWR",
+      "Manhattan",
+      "Queens",
+      "Staten Island",
+      "Unknown"
+    ]
+  },
+  "strategies": {
+    "naive": {
+      "elapsed_s": 2.4168,
+      "plan": {
+        "n_filescan": 2,
+        "n_existing_rdd": 0,
+        "n_inmemory_scan": 0,
+        "has_filescan": true,
+        "has_existing_rdd": false,
+        "has_inmemory": false,
+        "snippet": "*(4) Sort [Borough#125 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(Borough#125 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=300]\n   +- *(3) HashAggregate(keys=[_groupingexpression#143], functions=[count(1), sum(fare_amount#94), sum(tip_amount#95), avg(trip_distance#96)], output=[Borough#125, n_trips#126L, total_fare#127, total_tip#128, mean_distance#129])\n      +- Exchange hashpartitioning(_groupingexpression#143, 4), ENSURE_REQUIREMENTS, [plan_id=296]\n         +- *(2) HashAggregate(keys=[_groupingexpression#143], functions=[partial_count(1), partial_sum(fare_amount#94), partial_sum(tip_amount#95), partial_avg(trip_distance#96)], output=[_groupingexpression#143, count#149L, sum#150, sum#151, sum#152, count#153L])\n            +- *(2) Project [fare_amount#94, tip_amount#95, trip_distance#96, coalesce(Borough#99, Unknown) AS _groupingexpression#143]\n               +- *(2) BroadcastHashJoin [PULocationID#93L], [cast(LocationID#124 as bigint)], LeftOuter, BuildRight, false, false\n                  :- *(2) ColumnarToRow\n                  :  +- FileScan parquet [PULocationID#93L,fare_amount#94,tip_amount#95,trip_distance#96] Batched: true, DataFilters: [], Format: Parque"
+      },
+      "source1_scan": "FileScan parquet trips_tbl",
+      "compare": {
+        "n_boroughs": 7,
+        "n_corrupted_boroughs": 7,
+        "corrupted_boroughs": [
+          "Bronx",
+          "Brooklyn",
+          "EWR",
+          "Manhattan",
+          "Queens",
+          "Staten Island",
+          "Unknown"
+        ],
+        "trip_count_delta": -23811,
+        "total_fare_delta": 454909.92,
+        "total_tip_delta": -70068.71,
+        "matches_gt": false,
+        "per_borough": {
+          "Bronx": {
+            "n_trips_gt": 552,
+            "n_trips_got": 372,
+            "n_trips_delta": -180,
+            "total_fare_gt": 16598.62,
+            "total_fare_got": 11507.11,
+            "total_fare_delta": -5091.51,
+            "total_tip_gt": 630.19,
+            "total_tip_got": 122.72,
+            "total_tip_delta": -507.47,
+            "corrupted": true
+          },
+          "Brooklyn": {
+            "n_trips_gt": 2426,
+            "n_trips_got": 1766,
+            "n_trips_delta": -660,
+            "total_fare_gt": 64315.43,
+            "total_fare_got": 45113.48,
+            "total_fare_delta": -19201.95,
+            "total_tip_gt": 7164.81,
+            "total_tip_got": 4721.65,
+            "total_tip_delta": -2443.16,
+            "corrupted": true
+          },
+          "EWR": {
+            "n_trips_gt": 56,
+            "n_trips_got": 6,
+            "n_trips_delta": -50,
+            "total_fare_gt": 4876.83,
+            "total_fare_got": 682.7,
+            "total_fare_delta": -4194.13,
+            "total_tip_gt": 784.02,
+            "total_tip_got": 89.54,
+            "total_tip_delta": -694.48,
+            "corrupted": true
+          },
+          "Manhattan": {
+            "n_trips_gt": 354096,
+            "n_trips_got": 334029,
+            "n_trips_delta": -20067,
+            "total_fare_gt": 5250426.36,
+            "total_fare_got": 5796296.6,
+            "total_fare_delta": 545870.24,
+            "total_tip_gt": 1019065.25,
+            "total_tip_got": 962886.72,
+            "total_tip_delta": -56178.53,
+            "corrupted": true
+          },
+          "Queens": {
+            "n_trips_gt": 37358,
+            "n_trips_got": 35011,
+            "n_trips_delta": -2347,
+            "total_fare_gt": 1877215.18,
+            "total_fare_got": 1836705.32,
+            "total_fare_delta": -40509.86,
+            "total_tip_gt": 294928.25,
+            "total_tip_got": 287466.88,
+            "total_tip_delta": -7461.37,
+            "corrupted": true
+          },
+          "Staten Island": {
+            "n_trips_gt": 46,
+            "n_trips_got": 35,
+            "n_trips_delta": -11,
+            "total_fare_gt": 2323.7,
+            "total_fare_got": 1850.0,
+            "total_fare_delta": -473.7,
+            "total_tip_gt": 83.71,
+            "total_tip_got": 24.51,
+            "total_tip_delta": -59.2,
+            "corrupted": true
+          },
+          "Unknown": {
+            "n_trips_gt": 5466,
+            "n_trips_got": 4970,
+            "n_trips_delta": -496,
+            "total_fare_gt": 158411.0,
+            "total_fare_got": 136921.83,
+            "total_fare_delta": -21489.17,
+            "total_tip_gt": 26929.92,
+            "total_tip_got": 24205.42,
+            "total_tip_delta": -2724.5,
+            "corrupted": true
+          }
+        }
+      }
+    },
+    "cache_held": {
+      "elapsed_s": 1.3658,
+      "plan": {
+        "n_filescan": 2,
+        "n_existing_rdd": 0,
+        "n_inmemory_scan": 1,
+        "has_filescan": true,
+        "has_existing_rdd": false,
+        "has_inmemory": true,
+        "snippet": "*(4) Sort [Borough#955 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(Borough#955 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=890]\n   +- *(3) HashAggregate(keys=[_groupingexpression#1257], functions=[count(1), sum(fare_amount#784), sum(tip_amount#785), avg(trip_distance#786)], output=[Borough#955, n_trips#956L, total_fare#957, total_tip#958, mean_distance#959])\n      +- Exchange hashpartitioning(_groupingexpression#1257, 4), ENSURE_REQUIREMENTS, [plan_id=886]\n         +- *(2) HashAggregate(keys=[_groupingexpression#1257], functions=[partial_count(1), partial_sum(fare_amount#784), partial_sum(tip_amount#785), partial_avg(trip_distance#786)], output=[_groupingexpression#1257, count#1288L, sum#1289, sum#1290, sum#1291, count#1292L])\n            +- *(2) Project [fare_amount#784, tip_amount#785, trip_distance#786, coalesce(Borough#789, Unknown) AS _groupingexpression#1257]\n               +- *(2) BroadcastHashJoin [PULocationID#783L], [cast(LocationID#953 as bigint)], LeftOuter, BuildRight, false, false\n                  :- InMemoryTableScan [PULocationID#783L, fare_amount#784, tip_amount#785, trip_distance#786]\n                  :     +- InMemoryRelation [PULocationID#78"
+      },
+      "source1_scan": "InMemoryTableScan",
+      "compare": {
+        "n_boroughs": 7,
+        "n_corrupted_boroughs": 0,
+        "corrupted_boroughs": [],
+        "trip_count_delta": 0,
+        "total_fare_delta": 0.0,
+        "total_tip_delta": 0.0,
+        "matches_gt": true,
+        "per_borough": {
+          "Bronx": {
+            "n_trips_gt": 552,
+            "n_trips_got": 552,
+            "n_trips_delta": 0,
+            "total_fare_gt": 16598.62,
+            "total_fare_got": 16598.62,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 630.19,
+            "total_tip_got": 630.19,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Brooklyn": {
+            "n_trips_gt": 2426,
+            "n_trips_got": 2426,
+            "n_trips_delta": 0,
+            "total_fare_gt": 64315.43,
+            "total_fare_got": 64315.43,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 7164.81,
+            "total_tip_got": 7164.81,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "EWR": {
+            "n_trips_gt": 56,
+            "n_trips_got": 56,
+            "n_trips_delta": 0,
+            "total_fare_gt": 4876.83,
+            "total_fare_got": 4876.83,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 784.02,
+            "total_tip_got": 784.02,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Manhattan": {
+            "n_trips_gt": 354096,
+            "n_trips_got": 354096,
+            "n_trips_delta": 0,
+            "total_fare_gt": 5250426.36,
+            "total_fare_got": 5250426.36,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 1019065.25,
+            "total_tip_got": 1019065.25,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Queens": {
+            "n_trips_gt": 37358,
+            "n_trips_got": 37358,
+            "n_trips_delta": 0,
+            "total_fare_gt": 1877215.18,
+            "total_fare_got": 1877215.18,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 294928.25,
+            "total_tip_got": 294928.25,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Staten Island": {
+            "n_trips_gt": 46,
+            "n_trips_got": 46,
+            "n_trips_delta": 0,
+            "total_fare_gt": 2323.7,
+            "total_fare_got": 2323.7,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 83.71,
+            "total_tip_got": 83.71,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Unknown": {
+            "n_trips_gt": 5466,
+            "n_trips_got": 5466,
+            "n_trips_delta": 0,
+            "total_fare_gt": 158411.0,
+            "total_fare_got": 158411.0,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 26929.92,
+            "total_tip_got": 26929.92,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          }
+        }
+      },
+      "talk_score": "1/5",
+      "note": "Spark 4.3 recacheByPath rebuilds a cached FileScan from the new files if Spark itself overwrites that path. The held case pins MEMORY_AND_DISK and swaps the directory outside Spark so the in-memory snapshot survives; a Spark overwrite of the same path recached 400,000 -> 376189 rows from the mutated table."
+    },
+    "cache_evicted": {
+      "elapsed_s": 1.0689,
+      "plan": {
+        "n_filescan": 2,
+        "n_existing_rdd": 0,
+        "n_inmemory_scan": 0,
+        "has_filescan": true,
+        "has_existing_rdd": false,
+        "has_inmemory": false,
+        "snippet": "*(4) Sort [Borough#1633 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(Borough#1633 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=1045]\n   +- *(3) HashAggregate(keys=[_groupingexpression#1651], functions=[count(1), sum(fare_amount#1626), sum(tip_amount#1627), avg(trip_distance#1628)], output=[Borough#1633, n_trips#1634L, total_fare#1635, total_tip#1636, mean_distance#1637])\n      +- Exchange hashpartitioning(_groupingexpression#1651, 4), ENSURE_REQUIREMENTS, [plan_id=1041]\n         +- *(2) HashAggregate(keys=[_groupingexpression#1651], functions=[partial_count(1), partial_sum(fare_amount#1626), partial_sum(tip_amount#1627), partial_avg(trip_distance#1628)], output=[_groupingexpression#1651, count#1657L, sum#1658, sum#1659, sum#1660, count#1661L])\n            +- *(2) Project [fare_amount#1626, tip_amount#1627, trip_distance#1628, coalesce(Borough#1361, Unknown) AS _groupingexpression#1651]\n               +- *(2) BroadcastHashJoin [PULocationID#1625L], [cast(LocationID#1630 as bigint)], LeftOuter, BuildRight, false, false\n                  :- *(2) ColumnarToRow\n                  :  +- FileScan parquet [PULocationID#1625L,fare_amount#1626,tip_amount#1627,trip_distance#16"
+      },
+      "source1_scan": "FileScan parquet trips_tbl",
+      "compare": {
+        "n_boroughs": 7,
+        "n_corrupted_boroughs": 7,
+        "corrupted_boroughs": [
+          "Bronx",
+          "Brooklyn",
+          "EWR",
+          "Manhattan",
+          "Queens",
+          "Staten Island",
+          "Unknown"
+        ],
+        "trip_count_delta": -23811,
+        "total_fare_delta": 454909.92,
+        "total_tip_delta": -70068.71,
+        "matches_gt": false,
+        "per_borough": {
+          "Bronx": {
+            "n_trips_gt": 552,
+            "n_trips_got": 372,
+            "n_trips_delta": -180,
+            "total_fare_gt": 16598.62,
+            "total_fare_got": 11507.11,
+            "total_fare_delta": -5091.51,
+            "total_tip_gt": 630.19,
+            "total_tip_got": 122.72,
+            "total_tip_delta": -507.47,
+            "corrupted": true
+          },
+          "Brooklyn": {
+            "n_trips_gt": 2426,
+            "n_trips_got": 1766,
+            "n_trips_delta": -660,
+            "total_fare_gt": 64315.43,
+            "total_fare_got": 45113.48,
+            "total_fare_delta": -19201.95,
+            "total_tip_gt": 7164.81,
+            "total_tip_got": 4721.65,
+            "total_tip_delta": -2443.16,
+            "corrupted": true
+          },
+          "EWR": {
+            "n_trips_gt": 56,
+            "n_trips_got": 6,
+            "n_trips_delta": -50,
+            "total_fare_gt": 4876.83,
+            "total_fare_got": 682.7,
+            "total_fare_delta": -4194.13,
+            "total_tip_gt": 784.02,
+            "total_tip_got": 89.54,
+            "total_tip_delta": -694.48,
+            "corrupted": true
+          },
+          "Manhattan": {
+            "n_trips_gt": 354096,
+            "n_trips_got": 334029,
+            "n_trips_delta": -20067,
+            "total_fare_gt": 5250426.36,
+            "total_fare_got": 5796296.6,
+            "total_fare_delta": 545870.24,
+            "total_tip_gt": 1019065.25,
+            "total_tip_got": 962886.72,
+            "total_tip_delta": -56178.53,
+            "corrupted": true
+          },
+          "Queens": {
+            "n_trips_gt": 37358,
+            "n_trips_got": 35011,
+            "n_trips_delta": -2347,
+            "total_fare_gt": 1877215.18,
+            "total_fare_got": 1836705.32,
+            "total_fare_delta": -40509.86,
+            "total_tip_gt": 294928.25,
+            "total_tip_got": 287466.88,
+            "total_tip_delta": -7461.37,
+            "corrupted": true
+          },
+          "Staten Island": {
+            "n_trips_gt": 46,
+            "n_trips_got": 35,
+            "n_trips_delta": -11,
+            "total_fare_gt": 2323.7,
+            "total_fare_got": 1850.0,
+            "total_fare_delta": -473.7,
+            "total_tip_gt": 83.71,
+            "total_tip_got": 24.51,
+            "total_tip_delta": -59.2,
+            "corrupted": true
+          },
+          "Unknown": {
+            "n_trips_gt": 5466,
+            "n_trips_got": 4970,
+            "n_trips_delta": -496,
+            "total_fare_gt": 158411.0,
+            "total_fare_got": 136921.83,
+            "total_fare_delta": -21489.17,
+            "total_tip_gt": 26929.92,
+            "total_tip_got": 24205.42,
+            "total_tip_delta": -2724.5,
+            "corrupted": true
+          }
+        }
+      },
+      "talk_score": "1/5"
+    },
+    "checkpoint": {
+      "elapsed_s": 1.2956,
+      "plan_before": {
+        "n_filescan": 1,
+        "n_existing_rdd": 0,
+        "n_inmemory_scan": 0,
+        "has_filescan": true,
+        "has_existing_rdd": false,
+        "has_inmemory": false,
+        "snippet": "*(1) ColumnarToRow\n+- FileScan parquet [PULocationID#1674L,fare_amount#1675,tip_amount#1676,trip_distance#1677,passenger_count#1678] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/row35_l2_pg_tz8wa/trips_tbl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<PULocationID:bigint,fare_amount:double,tip_amount:double,trip_distance:double,passenger_co...\n"
+      },
+      "plan_after": {
+        "n_filescan": 0,
+        "n_existing_rdd": 1,
+        "n_inmemory_scan": 0,
+        "has_filescan": false,
+        "has_existing_rdd": true,
+        "has_inmemory": false,
+        "snippet": "*(1) Scan ExistingRDD[PULocationID#1674L,fare_amount#1675,tip_amount#1676,trip_distance#1677,passenger_count#1678]\n"
+      },
+      "plan_join": {
+        "n_filescan": 1,
+        "n_existing_rdd": 1,
+        "n_inmemory_scan": 0,
+        "has_filescan": true,
+        "has_existing_rdd": true,
+        "has_inmemory": false,
+        "snippet": "*(4) Sort [Borough#1687 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(Borough#1687 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=1226]\n   +- *(3) HashAggregate(keys=[_groupingexpression#1989], functions=[count(1), sum(fare_amount#1675), sum(tip_amount#1676), avg(trip_distance#1677)], output=[Borough#1687, n_trips#1688L, total_fare#1689, total_tip#1690, mean_distance#1691])\n      +- Exchange hashpartitioning(_groupingexpression#1989, 4), ENSURE_REQUIREMENTS, [plan_id=1222]\n         +- *(2) HashAggregate(keys=[_groupingexpression#1989], functions=[partial_count(1), partial_sum(fare_amount#1675), partial_sum(tip_amount#1676), partial_avg(trip_distance#1677)], output=[_groupingexpression#1989, count#1995L, sum#1996, sum#1997, sum#1998, count#1999L])\n            +- *(2) Project [fare_amount#1675, tip_amount#1676, trip_distance#1677, coalesce(Borough#1680, Unknown) AS _groupingexpression#1989]\n               +- *(2) BroadcastHashJoin [PULocationID#1674L], [cast(LocationID#1685 as bigint)], LeftOuter, BuildRight, false, false\n                  :- *(2) Project [PULocationID#1674L, fare_amount#1675, tip_amount#1676, trip_distance#1677]\n                  :  +- *(2) Scan Existi"
+      },
+      "optimized_before": "Relation [PULocationID#1674L,fare_amount#1675,tip_amount#1676,trip_distance#1677,passenger_count#1678] parquet",
+      "optimized_after": "LogicalRDD [PULocationID#1674L, fare_amount#1675, tip_amount#1676, trip_distance#1677, passenger_count#1678], false",
+      "logical_after": "LogicalRDD [PULocationID#1674L, fare_amount#1675, tip_amount#1676, trip_distance#1677, passenger_count#1678], false",
+      "rewired_filescan_to_existing_rdd": true,
+      "source1_scan": "Scan ExistingRDD",
+      "compare": {
+        "n_boroughs": 7,
+        "n_corrupted_boroughs": 0,
+        "corrupted_boroughs": [],
+        "trip_count_delta": 0,
+        "total_fare_delta": 0.0,
+        "total_tip_delta": 0.0,
+        "matches_gt": true,
+        "per_borough": {
+          "Bronx": {
+            "n_trips_gt": 552,
+            "n_trips_got": 552,
+            "n_trips_delta": 0,
+            "total_fare_gt": 16598.62,
+            "total_fare_got": 16598.62,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 630.19,
+            "total_tip_got": 630.19,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Brooklyn": {
+            "n_trips_gt": 2426,
+            "n_trips_got": 2426,
+            "n_trips_delta": 0,
+            "total_fare_gt": 64315.43,
+            "total_fare_got": 64315.43,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 7164.81,
+            "total_tip_got": 7164.81,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "EWR": {
+            "n_trips_gt": 56,
+            "n_trips_got": 56,
+            "n_trips_delta": 0,
+            "total_fare_gt": 4876.83,
+            "total_fare_got": 4876.83,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 784.02,
+            "total_tip_got": 784.02,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Manhattan": {
+            "n_trips_gt": 354096,
+            "n_trips_got": 354096,
+            "n_trips_delta": 0,
+            "total_fare_gt": 5250426.36,
+            "total_fare_got": 5250426.36,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 1019065.25,
+            "total_tip_got": 1019065.25,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Queens": {
+            "n_trips_gt": 37358,
+            "n_trips_got": 37358,
+            "n_trips_delta": 0,
+            "total_fare_gt": 1877215.18,
+            "total_fare_got": 1877215.18,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 294928.25,
+            "total_tip_got": 294928.25,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Staten Island": {
+            "n_trips_gt": 46,
+            "n_trips_got": 46,
+            "n_trips_delta": 0,
+            "total_fare_gt": 2323.7,
+            "total_fare_got": 2323.7,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 83.71,
+            "total_tip_got": 83.71,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Unknown": {
+            "n_trips_gt": 5466,
+            "n_trips_got": 5466,
+            "n_trips_delta": 0,
+            "total_fare_gt": 158411.0,
+            "total_fare_got": 158411.0,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 26929.92,
+            "total_tip_got": 26929.92,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          }
+        }
+      },
+      "talk_score": "4/5"
+    },
+    "medallion": {
+      "elapsed_s": 0.8747,
+      "plan": {
+        "n_filescan": 2,
+        "n_existing_rdd": 0,
+        "n_inmemory_scan": 0,
+        "has_filescan": true,
+        "has_existing_rdd": false,
+        "has_inmemory": false,
+        "snippet": "*(4) Sort [Borough#2025 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(Borough#2025 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=1330]\n   +- *(3) HashAggregate(keys=[_groupingexpression#2043], functions=[count(1), sum(fare_amount#2013), sum(tip_amount#2014), avg(trip_distance#2015)], output=[Borough#2025, n_trips#2026L, total_fare#2027, total_tip#2028, mean_distance#2029])\n      +- Exchange hashpartitioning(_groupingexpression#2043, 4), ENSURE_REQUIREMENTS, [plan_id=1326]\n         +- *(2) HashAggregate(keys=[_groupingexpression#2043], functions=[partial_count(1), partial_sum(fare_amount#2013), partial_sum(tip_amount#2014), partial_avg(trip_distance#2015)], output=[_groupingexpression#2043, count#2049L, sum#2050, sum#2051, sum#2052, count#2053L])\n            +- *(2) Project [fare_amount#2013, tip_amount#2014, trip_distance#2015, coalesce(Borough#2018, Unknown) AS _groupingexpression#2043]\n               +- *(2) BroadcastHashJoin [PULocationID#2012L], [cast(LocationID#2023 as bigint)], LeftOuter, BuildRight, false, false\n                  :- *(2) ColumnarToRow\n                  :  +- FileScan parquet [PULocationID#2012L,fare_amount#2013,tip_amount#2014,trip_distance#20"
+      },
+      "source1_scan": "FileScan parquet bronze_trips",
+      "compare": {
+        "n_boroughs": 7,
+        "n_corrupted_boroughs": 0,
+        "corrupted_boroughs": [],
+        "trip_count_delta": 0,
+        "total_fare_delta": 0.0,
+        "total_tip_delta": 0.0,
+        "matches_gt": true,
+        "per_borough": {
+          "Bronx": {
+            "n_trips_gt": 552,
+            "n_trips_got": 552,
+            "n_trips_delta": 0,
+            "total_fare_gt": 16598.62,
+            "total_fare_got": 16598.62,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 630.19,
+            "total_tip_got": 630.19,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Brooklyn": {
+            "n_trips_gt": 2426,
+            "n_trips_got": 2426,
+            "n_trips_delta": 0,
+            "total_fare_gt": 64315.43,
+            "total_fare_got": 64315.43,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 7164.81,
+            "total_tip_got": 7164.81,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "EWR": {
+            "n_trips_gt": 56,
+            "n_trips_got": 56,
+            "n_trips_delta": 0,
+            "total_fare_gt": 4876.83,
+            "total_fare_got": 4876.83,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 784.02,
+            "total_tip_got": 784.02,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Manhattan": {
+            "n_trips_gt": 354096,
+            "n_trips_got": 354096,
+            "n_trips_delta": 0,
+            "total_fare_gt": 5250426.36,
+            "total_fare_got": 5250426.36,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 1019065.25,
+            "total_tip_got": 1019065.25,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Queens": {
+            "n_trips_gt": 37358,
+            "n_trips_got": 37358,
+            "n_trips_delta": 0,
+            "total_fare_gt": 1877215.18,
+            "total_fare_got": 1877215.18,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 294928.25,
+            "total_tip_got": 294928.25,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Staten Island": {
+            "n_trips_gt": 46,
+            "n_trips_got": 46,
+            "n_trips_delta": 0,
+            "total_fare_gt": 2323.7,
+            "total_fare_got": 2323.7,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 83.71,
+            "total_tip_got": 83.71,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          },
+          "Unknown": {
+            "n_trips_gt": 5466,
+            "n_trips_got": 5466,
+            "n_trips_delta": 0,
+            "total_fare_gt": 158411.0,
+            "total_fare_got": 158411.0,
+            "total_fare_delta": 0.0,
+            "total_tip_gt": 26929.92,
+            "total_tip_got": 26929.92,
+            "total_tip_delta": 0.0,
+            "corrupted": false
+          }
+        }
+      },
+      "bronze_rowcount_unchanged": true,
+      "talk_score": "5/5"
+    }
+  },
+  "spark_sql": {
+    "correct_from_bronze_matches_gt": true,
+    "second_query_from_silver_trips_matches_naive": true,
+    "naive_sql_fare_delta": 454909.92,
+    "note": "Spark 4.3 raises UNSUPPORTED_OVERWRITE.TABLE on INSERT OVERWRITE of a table being read. Two CREATE TABLE AS statements make the trap obvious: gold_zones_naive_sql joins silver_trips (already cleaned + surcharged) and matches the naive DataFrame corruption exactly."
+  },
+  "airflow": {
+    "executed": false,
+    "reason": "Airflow is not installed in this environment",
+    "recommended_dag": "two SparkSubmitOperator tasks chained with t1 >> t2, each job writes one table (single-responsibility); sequential execution lives in the orchestrator, not inside one lazy DataFrame script."
+  },
+  "self_overwrite_note": "Spark 4.3 deletes source files before reading them when a parquet path is in the same action's FileScan lineage. Each in-place write is materialized (persist + count) so the write reads from cache; the overwrite refreshes FileIndexes on that path and the next action re-scans the new files \u2014 the talk's bug.",
+  "elapsed_s": 17.5238,
+  "chart": "artifacts/row35_pyspark_sequential_illusion.png"
+}

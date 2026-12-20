@@ -1,0 +1,2895 @@
+{
+  "talk": "Bruno Goncalves — From Loop to Harness — Reliable LLM Agents in Pure Python — PyData Global 2026",
+  "llm_calls": "deterministic offline stand-ins (Opus planner / Haiku worker / Sonnet critic cost tiers; no live API)",
+  "real": "GeoNames cities15000 (34,298 rows), Pydantic v2 tools, DAG validator, ThreadPoolExecutor waves, 3-tier memory, budget controller, zoneinfo UTC offsets, haversine distances",
+  "geonames": {
+    "path": "/workspace/pydata-hackathon/data/row37_geonames/cities15000.txt",
+    "n_cities": 34298,
+    "n_countries": 244,
+    "n_timezones": 356,
+    "total_population": 4081885598,
+    "largest_city": "Shanghai",
+    "largest_population": 24874500,
+    "tokyo_population": 9733276,
+    "lisbon_population": 517802,
+    "nairobi_population": 4397073,
+    "new_york_city_population": 8804190,
+    "london_gb_population": 8961989,
+    "sydney_population": 5638830,
+    "tokyo_sydney_km": 7826.5,
+    "tokyo_utc_offset_hours": 9.0,
+    "nairobi_utc_offset_hours": 3.0,
+    "london_gb_utc_offset_hours": 1.0,
+    "snapshot_utc": "2026-06-15T12:00:00+00:00",
+    "jp": {
+      "found": true,
+      "country_code": "JP",
+      "n_cities": 1300,
+      "total_population": 141330654,
+      "largest_city": "Tokyo",
+      "largest_population": 9733276,
+      "largest_timezone": "Asia/Tokyo"
+    },
+    "us_n_cities": 3413,
+    "us_total_population": 217282396,
+    "br_n_cities": 2379,
+    "in_n_cities": 3788,
+    "in_total_population": 365084853,
+    "real_names_that_look_fictional": {
+      "Atlantis": {
+        "country_code": "ZA",
+        "population": 82736
+      },
+      "Shangri-La": {
+        "country_code": "CN",
+        "population": 186400
+      },
+      "El Dorado": {
+        "country_code": "US",
+        "population": 18386
+      }
+    },
+    "missing_city_standins": [
+      "Gondolin",
+      "Rlyeh-on-Sea",
+      "Xyzzyville"
+    ]
+  },
+  "n_tasks": 30,
+  "naive": {
+    "n_completed": 10,
+    "n_crash": 14,
+    "n_runaway": 6,
+    "n_hallucinated_escapes": 3,
+    "completion_rate": 0.3333333333333333,
+    "rows": [
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 3,
+        "result": "ok",
+        "history_tokens": 106,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 3,
+        "result": "ok",
+        "history_tokens": 103,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 3,
+        "result": "ok",
+        "history_tokens": 102,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 2,
+        "result": "ok",
+        "history_tokens": 49,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 4,
+        "result": "ok",
+        "history_tokens": 153,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 3,
+        "result": "ok",
+        "history_tokens": 107,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 3,
+        "result": "ok",
+        "history_tokens": 103,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 3,
+        "result": "ok",
+        "history_tokens": 103,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 2,
+        "result": "ok",
+        "history_tokens": 50,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": true,
+        "outcome": "done",
+        "steps": 4,
+        "result": "ok",
+        "history_tokens": 153,
+        "fault": null,
+        "escaped": false
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "json: Expecting value",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "fence"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "json: Expecting value",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "fence"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "json: Expecting value",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "fence"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "json: Expecting value",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "fence"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "bad_args:build_tools.<locals>.lookup_city() got an unexpected keyword argument 'city_name'",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "wrong_field"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "bad_args:build_tools.<locals>.lookup_city() got an unexpected keyword argument 'city_name'",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "wrong_field"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "bad_args:build_tools.<locals>.lookup_city() got an unexpected keyword argument 'city_name'",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "wrong_field"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "bad_args:build_tools.<locals>.lookup_city() got an unexpected keyword argument 'city_name'",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "wrong_field"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "hallucinated_tool:web_search",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "escaped": true,
+        "fault": "hallucinated_tool"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "hallucinated_tool:web_search",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "escaped": true,
+        "fault": "hallucinated_tool"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "hallucinated_tool:web_search",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "escaped": true,
+        "fault": "hallucinated_tool"
+      },
+      {
+        "ok": false,
+        "outcome": "runaway",
+        "steps": 12,
+        "history_tokens": 32,
+        "n_timeouts": 0,
+        "fault": "cycle"
+      },
+      {
+        "ok": false,
+        "outcome": "runaway",
+        "steps": 12,
+        "history_tokens": 32,
+        "n_timeouts": 0,
+        "fault": "cycle"
+      },
+      {
+        "ok": false,
+        "outcome": "runaway",
+        "steps": 12,
+        "history_tokens": 32,
+        "n_timeouts": 0,
+        "fault": "cycle"
+      },
+      {
+        "ok": false,
+        "outcome": "runaway",
+        "steps": 12,
+        "history_tokens": 23,
+        "n_timeouts": 12,
+        "fault": "timeout"
+      },
+      {
+        "ok": false,
+        "outcome": "runaway",
+        "steps": 12,
+        "history_tokens": 23,
+        "n_timeouts": 12,
+        "fault": "timeout"
+      },
+      {
+        "ok": false,
+        "outcome": "runaway",
+        "steps": 12,
+        "history_tokens": 23,
+        "n_timeouts": 12,
+        "fault": "timeout"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "missing_info:Xyzzyville",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "missing_city"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "missing_info:Rlyeh-on-Sea",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "missing_city"
+      },
+      {
+        "ok": false,
+        "outcome": "crash",
+        "reason": "missing_info:Gondolin",
+        "steps": 1,
+        "history_tokens": 0,
+        "n_timeouts": 0,
+        "fault": "missing_city"
+      }
+    ]
+  },
+  "harness": {
+    "n_completed": 30,
+    "n_crash": 0,
+    "n_hallucinated_escapes": 0,
+    "completion_rate": 1.0,
+    "n_replan": 3,
+    "rows": [
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 1,
+        "fault": null,
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 534,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 15.932,
+        "cost_usd": 0.014536999999999998,
+        "cost_all_opus_usd": 0.03258,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 546,
+            "out": 54,
+            "usd": 0.01224
+          },
+          "worker": {
+            "calls": 1,
+            "in": 589,
+            "out": 11,
+            "usd": 0.000161
+          },
+          "critic": {
+            "calls": 1,
+            "in": 567,
+            "out": 29,
+            "usd": 0.002136
+          }
+        },
+        "facts": [
+          "Tokyo (JP) pop=9,733,276 tz=Asia/Tokyo @ (35.69,139.69)",
+          "New York City (US) pop=8,804,190 tz=America/New_York @ (40.71,-74.01)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 15.673,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 1702,
+        "tokens_out": 94
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 2,
+        "fault": null,
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 654,
+        "n_tools": 3,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 5,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 20.052,
+        "cost_usd": 0.021573,
+        "cost_all_opus_usd": 0.043829999999999994,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 667,
+            "out": 118,
+            "usd": 0.018855
+          },
+          "worker": {
+            "calls": 1,
+            "in": 773,
+            "out": 11,
+            "usd": 0.000207
+          },
+          "critic": {
+            "calls": 1,
+            "in": 692,
+            "out": 29,
+            "usd": 0.002511
+          }
+        },
+        "facts": [
+          "Tokyo (JP) pop=9,733,276 tz=Asia/Tokyo @ (35.69,139.69)",
+          "Sydney (AU) pop=5,638,830 tz=Australia/Sydney @ (-33.87,151.21)",
+          "haversine=7826.5 km"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 8.98,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 1,
+            "ids": [
+              "d"
+            ],
+            "dt_ms": 10.865,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2132,
+        "tokens_out": 158
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 3,
+        "fault": null,
+        "kind": "timezone",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 730,
+        "n_tools": 4,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 6,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 22.522,
+        "cost_usd": 0.024112250000000002,
+        "cost_all_opus_usd": 0.04887,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 745,
+            "out": 132,
+            "usd": 0.021075
+          },
+          "worker": {
+            "calls": 1,
+            "in": 862,
+            "out": 11,
+            "usd": 0.00022925
+          },
+          "critic": {
+            "calls": 1,
+            "in": 791,
+            "out": 29,
+            "usd": 0.002808
+          }
+        },
+        "facts": [
+          "London (GB) pop=8,961,989 tz=Europe/London @ (51.51,-0.13)",
+          "Cairo (EG) pop=9,606,916 tz=Africa/Cairo @ (30.06,31.25)",
+          "Africa/Cairo UTC+3.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Europe/London UTC+1.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 10.484,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 2,
+            "ids": [
+              "tz_c1",
+              "tz_c2"
+            ],
+            "dt_ms": 11.797,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2398,
+        "tokens_out": 172
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 4,
+        "fault": null,
+        "kind": "country_stats",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 919,
+        "n_tools": 1,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 0,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 1,
+        "wall_ms": 9.374,
+        "cost_usd": 0.01975425,
+        "cost_all_opus_usd": 0.04755,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 934,
+            "out": 30,
+            "usd": 0.01626
+          },
+          "worker": {
+            "calls": 1,
+            "in": 950,
+            "out": 11,
+            "usd": 0.00025125
+          },
+          "critic": {
+            "calls": 1,
+            "in": 936,
+            "out": 29,
+            "usd": 0.003243
+          }
+        },
+        "facts": [
+          "JP: 1300 GeoNames cities, total pop=141,330,654, largest=Tokyo"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 1,
+            "ids": [
+              "s"
+            ],
+            "dt_ms": 9.253,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2820,
+        "tokens_out": 70
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 5,
+        "fault": null,
+        "kind": "report",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 991,
+        "n_tools": 7,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 9,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 2,
+        "wall_ms": 29.348,
+        "cost_usd": 0.0363785,
+        "cost_all_opus_usd": 0.07010999999999999,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 1015,
+            "out": 228,
+            "usd": 0.032325
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1219,
+            "out": 11,
+            "usd": 0.0003185
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1100,
+            "out": 29,
+            "usd": 0.003735
+          }
+        },
+        "facts": [
+          "Tokyo (JP) pop=9,733,276 tz=Asia/Tokyo @ (35.69,139.69)",
+          "Lisbon (PT) pop=517,802 tz=Europe/Lisbon @ (38.73,-9.15)",
+          "Nairobi (KE) pop=4,397,073 tz=Africa/Nairobi @ (-1.28,36.82)",
+          "JP: 1300 GeoNames cities, total pop=141,330,654, largest=Tokyo",
+          "Europe/Lisbon UTC+1.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Africa/Nairobi UTC+3.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Asia/Tokyo UTC+9.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 3,
+            "ids": [
+              "c1",
+              "c2",
+              "c3"
+            ],
+            "dt_ms": 14.633,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 4,
+            "ids": [
+              "tz_c1",
+              "opt_stats",
+              "tz_c2",
+              "tz_c3"
+            ],
+            "dt_ms": 14.448,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3334,
+        "tokens_out": 268
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 6,
+        "fault": null,
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 922,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 14.326,
+        "cost_usd": 0.02160875,
+        "cost_all_opus_usd": 0.05004,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 933,
+            "out": 54,
+            "usd": 0.018045
+          },
+          "worker": {
+            "calls": 1,
+            "in": 976,
+            "out": 11,
+            "usd": 0.00025775
+          },
+          "critic": {
+            "calls": 1,
+            "in": 957,
+            "out": 29,
+            "usd": 0.003306
+          }
+        },
+        "facts": [
+          "Mumbai (IN) pop=12,691,836 tz=Asia/Kolkata @ (19.07,72.88)",
+          "São Paulo (BR) pop=12,400,232 tz=America/Sao_Paulo @ (-23.55,-46.64)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 14.133,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2866,
+        "tokens_out": 94
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 7,
+        "fault": null,
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 958,
+        "n_tools": 3,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 5,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 27.296,
+        "cost_usd": 0.02719,
+        "cost_all_opus_usd": 0.057554999999999995,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 971,
+            "out": 119,
+            "usd": 0.02349
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1077,
+            "out": 11,
+            "usd": 0.000283
+          },
+          "critic": {
+            "calls": 1,
+            "in": 994,
+            "out": 29,
+            "usd": 0.003417
+          }
+        },
+        "facts": [
+          "Cairo (EG) pop=9,606,916 tz=Africa/Cairo @ (30.06,31.25)",
+          "Tel Aviv (IL) pop=432,892 tz=Asia/Jerusalem @ (32.08,34.78)",
+          "haversine=404.3 km"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 13.547,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 1,
+            "ids": [
+              "d"
+            ],
+            "dt_ms": 13.532,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3042,
+        "tokens_out": 159
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 8,
+        "fault": null,
+        "kind": "timezone",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 961,
+        "n_tools": 4,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 6,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 25.54,
+        "cost_usd": 0.02788575,
+        "cost_all_opus_usd": 0.058785000000000004,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 976,
+            "out": 126,
+            "usd": 0.02409
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1088,
+            "out": 11,
+            "usd": 0.00028575
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1025,
+            "out": 29,
+            "usd": 0.00351
+          }
+        },
+        "facts": [
+          "Sydney (AU) pop=5,638,830 tz=Australia/Sydney @ (-33.87,151.21)",
+          "Seoul (KR) pop=10,349,312 tz=Asia/Seoul @ (37.57,126.98)",
+          "Asia/Seoul UTC+9.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Australia/Sydney UTC+10.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 9.684,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 2,
+            "ids": [
+              "tz_c1",
+              "tz_c2"
+            ],
+            "dt_ms": 15.637,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3089,
+        "tokens_out": 166
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 9,
+        "fault": null,
+        "kind": "country_stats",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 936,
+        "n_tools": 1,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 0,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 1,
+        "wall_ms": 15.523,
+        "cost_usd": 0.0200645,
+        "cost_all_opus_usd": 0.048315,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 951,
+            "out": 30,
+            "usd": 0.016515
+          },
+          "worker": {
+            "calls": 1,
+            "in": 967,
+            "out": 11,
+            "usd": 0.0002555
+          },
+          "critic": {
+            "calls": 1,
+            "in": 953,
+            "out": 29,
+            "usd": 0.003294
+          }
+        },
+        "facts": [
+          "IN: 3788 GeoNames cities, total pop=365,084,853, largest=Mumbai"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 1,
+            "ids": [
+              "s"
+            ],
+            "dt_ms": 15.377,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2871,
+        "tokens_out": 70
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 10,
+        "fault": null,
+        "kind": "report",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 975,
+        "n_tools": 7,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 9,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 2,
+        "wall_ms": 27.337,
+        "cost_usd": 0.03646,
+        "cost_all_opus_usd": 0.06984000000000001,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 999,
+            "out": 233,
+            "usd": 0.03246
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1209,
+            "out": 11,
+            "usd": 0.000316
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1083,
+            "out": 29,
+            "usd": 0.003684
+          }
+        },
+        "facts": [
+          "London (GB) pop=8,961,989 tz=Europe/London @ (51.51,-0.13)",
+          "Berlin (DE) pop=3,426,354 tz=Europe/Berlin @ (52.52,13.41)",
+          "Paris (FR) pop=2,138,551 tz=Europe/Paris @ (48.85,2.35)",
+          "Europe/London UTC+1.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "FR: 692 GeoNames cities, total pop=33,093,827, largest=Paris",
+          "Europe/Paris UTC+2.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Europe/Berlin UTC+2.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 3,
+            "ids": [
+              "c1",
+              "c2",
+              "c3"
+            ],
+            "dt_ms": 15.381,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 4,
+            "ids": [
+              "tz_c1",
+              "opt_stats",
+              "tz_c2",
+              "tz_c3"
+            ],
+            "dt_ms": 11.694,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3291,
+        "tokens_out": 273
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 11,
+        "fault": "fence",
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 941,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": true,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 13.905,
+        "cost_usd": 0.0219525,
+        "cost_all_opus_usd": 0.050879999999999995,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 952,
+            "out": 54,
+            "usd": 0.01833
+          },
+          "worker": {
+            "calls": 1,
+            "in": 995,
+            "out": 11,
+            "usd": 0.0002625
+          },
+          "critic": {
+            "calls": 1,
+            "in": 975,
+            "out": 29,
+            "usd": 0.00336
+          }
+        },
+        "facts": [
+          "Mexico City (MX) pop=12,294,193 tz=America/Mexico_City @ (19.43,-99.13)",
+          "Lagos (NG) pop=15,388,000 tz=Africa/Lagos @ (6.45,3.39)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 13.7,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2922,
+        "tokens_out": 94
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 12,
+        "fault": "fence",
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 977,
+        "n_tools": 3,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": true,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 5,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 27.248,
+        "cost_usd": 0.02763325,
+        "cost_all_opus_usd": 0.05856,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 991,
+            "out": 120,
+            "usd": 0.023865
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1098,
+            "out": 11,
+            "usd": 0.00028825
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1015,
+            "out": 29,
+            "usd": 0.00348
+          }
+        },
+        "facts": [
+          "Jakarta (ID) pop=8,540,121 tz=Asia/Jakarta @ (-6.21,106.85)",
+          "Singapore (SG) pop=5,638,700 tz=Asia/Singapore @ (1.29,103.85)",
+          "haversine=898.2 km"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 14.788,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 1,
+            "ids": [
+              "d"
+            ],
+            "dt_ms": 12.209,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3104,
+        "tokens_out": 160
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 13,
+        "fault": "fence",
+        "kind": "timezone",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 981,
+        "n_tools": 4,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": true,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 6,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 23.741,
+        "cost_usd": 0.028340999999999998,
+        "cost_all_opus_usd": 0.059789999999999996,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 997,
+            "out": 127,
+            "usd": 0.02448
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1109,
+            "out": 11,
+            "usd": 0.000291
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1045,
+            "out": 29,
+            "usd": 0.00357
+          }
+        },
+        "facts": [
+          "Dubai (AE) pop=3,790,000 tz=Asia/Dubai @ (25.08,55.31)",
+          "Auckland (NZ) pop=1,547,200 tz=Pacific/Auckland @ (-36.85,174.76)",
+          "Pacific/Auckland UTC+12.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Asia/Dubai UTC+4.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 9.352,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 2,
+            "ids": [
+              "tz_c1",
+              "tz_c2"
+            ],
+            "dt_ms": 14.161,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3151,
+        "tokens_out": 167
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 14,
+        "fault": "fence",
+        "kind": "report",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 996,
+        "n_tools": 7,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": true,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 9,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 2,
+        "wall_ms": 29.106,
+        "cost_usd": 0.03660825,
+        "cost_all_opus_usd": 0.070635,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 1022,
+            "out": 229,
+            "usd": 0.032505
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1226,
+            "out": 11,
+            "usd": 0.00032025
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1116,
+            "out": 29,
+            "usd": 0.003783
+          }
+        },
+        "facts": [
+          "Toronto (CA) pop=2,794,356 tz=America/Toronto @ (43.65,-79.38)",
+          "Los Angeles (US) pop=3,820,914 tz=America/Los_Angeles @ (34.05,-118.24)",
+          "Chicago (US) pop=2,664,452 tz=America/Chicago @ (41.85,-87.65)",
+          "America/Los_Angeles UTC-7.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "US: 3413 GeoNames cities, total pop=217,282,396, largest=New York City",
+          "America/Toronto UTC-4.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "America/Chicago UTC-5.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 3,
+            "ids": [
+              "c1",
+              "c2",
+              "c3"
+            ],
+            "dt_ms": 12.336,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 4,
+            "ids": [
+              "tz_c1",
+              "opt_stats",
+              "tz_c2",
+              "tz_c3"
+            ],
+            "dt_ms": 16.487,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3364,
+        "tokens_out": 269
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 15,
+        "fault": "wrong_field",
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 952,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 14.616,
+        "cost_usd": 0.022150250000000003,
+        "cost_all_opus_usd": 0.051359999999999996,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 963,
+            "out": 54,
+            "usd": 0.018495
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1006,
+            "out": 11,
+            "usd": 0.00026525
+          },
+          "critic": {
+            "calls": 1,
+            "in": 985,
+            "out": 29,
+            "usd": 0.00339
+          }
+        },
+        "facts": [
+          "Shanghai (CN) pop=24,874,500 tz=Asia/Shanghai @ (31.22,121.46)",
+          "Beijing (CN) pop=18,960,744 tz=Asia/Shanghai @ (39.91,116.40)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 14.427,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2954,
+        "tokens_out": 94
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 16,
+        "fault": "wrong_field",
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 969,
+        "n_tools": 3,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 5,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 26.047,
+        "cost_usd": 0.027412000000000002,
+        "cost_all_opus_usd": 0.05811000000000001,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 983,
+            "out": 119,
+            "usd": 0.02367
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1089,
+            "out": 11,
+            "usd": 0.000286
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1007,
+            "out": 29,
+            "usd": 0.003456
+          }
+        },
+        "facts": [
+          "Athens (GR) pop=664,046 tz=Europe/Athens @ (37.98,23.73)",
+          "Istanbul (TR) pop=15,701,602 tz=Europe/Istanbul @ (41.01,28.95)",
+          "haversine=560.4 km"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 12.551,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 1,
+            "ids": [
+              "d"
+            ],
+            "dt_ms": 13.277,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3079,
+        "tokens_out": 159
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 17,
+        "fault": "wrong_field",
+        "kind": "timezone",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 972,
+        "n_tools": 4,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 6,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 28.281,
+        "cost_usd": 0.02827275,
+        "cost_all_opus_usd": 0.059505,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 989,
+            "out": 128,
+            "usd": 0.024435
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1100,
+            "out": 11,
+            "usd": 0.00028875
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1038,
+            "out": 29,
+            "usd": 0.003549
+          }
+        },
+        "facts": [
+          "Stockholm (SE) pop=1,515,017 tz=Europe/Stockholm @ (59.33,18.07)",
+          "Helsinki (FI) pop=658,864 tz=Europe/Helsinki @ (60.17,24.94)",
+          "Europe/Helsinki UTC+3.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Europe/Stockholm UTC+2.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 12.681,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 2,
+            "ids": [
+              "tz_c1",
+              "tz_c2"
+            ],
+            "dt_ms": 15.378,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3127,
+        "tokens_out": 168
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 18,
+        "fault": "wrong_field",
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 970,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 15.413,
+        "cost_usd": 0.022400749999999997,
+        "cost_all_opus_usd": 0.05208,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 981,
+            "out": 53,
+            "usd": 0.01869
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1024,
+            "out": 11,
+            "usd": 0.00026975
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1002,
+            "out": 29,
+            "usd": 0.003441
+          }
+        },
+        "facts": [
+          "Vienna (AT) pop=1,691,468 tz=Europe/Vienna @ (48.21,16.37)",
+          "Budapest (HU) pop=1,741,041 tz=Europe/Budapest @ (47.50,19.04)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 15.229,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3007,
+        "tokens_out": 93
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 19,
+        "fault": "hallucinated_tool",
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 967,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 13.405,
+        "cost_usd": 0.02224975,
+        "cost_all_opus_usd": 0.05181,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 977,
+            "out": 52,
+            "usd": 0.018555
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1020,
+            "out": 11,
+            "usd": 0.00026875
+          },
+          "critic": {
+            "calls": 1,
+            "in": 997,
+            "out": 29,
+            "usd": 0.003426
+          }
+        },
+        "facts": [
+          "Rome (IT) pop=2,318,895 tz=Europe/Rome @ (41.89,12.51)",
+          "Madrid (ES) pop=3,255,944 tz=Europe/Madrid @ (40.42,-3.70)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 13.224,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2994,
+        "tokens_out": 92
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 20,
+        "fault": "hallucinated_tool",
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 973,
+        "n_tools": 3,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 5,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 21.483,
+        "cost_usd": 0.0276655,
+        "cost_all_opus_usd": 0.05856,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 988,
+            "out": 121,
+            "usd": 0.023895
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1095,
+            "out": 11,
+            "usd": 0.0002875
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1016,
+            "out": 29,
+            "usd": 0.003483
+          }
+        },
+        "facts": [
+          "Johannesburg (ZA) pop=9,418,183 tz=Africa/Johannesburg @ (-26.20,28.04)",
+          "Cape Town (ZA) pop=4,772,846 tz=Africa/Johannesburg @ (-33.93,18.42)",
+          "haversine=1261.6 km"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 12.178,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 1,
+            "ids": [
+              "d"
+            ],
+            "dt_ms": 9.101,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3099,
+        "tokens_out": 161
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 21,
+        "fault": "hallucinated_tool",
+        "kind": "report",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 990,
+        "n_tools": 7,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 9,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 2,
+        "wall_ms": 26.167,
+        "cost_usd": 0.03628225,
+        "cost_all_opus_usd": 0.069975,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 1014,
+            "out": 227,
+            "usd": 0.032235
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1218,
+            "out": 11,
+            "usd": 0.00031825
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1098,
+            "out": 29,
+            "usd": 0.003729
+          }
+        },
+        "facts": [
+          "Delhi (IN) pop=11,034,555 tz=Asia/Kolkata @ (28.65,77.23)",
+          "Osaka (JP) pop=2,753,862 tz=Asia/Tokyo @ (34.69,135.50)",
+          "Bangkok (TH) pop=5,104,476 tz=Asia/Bangkok @ (13.75,100.50)",
+          "Asia/Tokyo UTC+9.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "Asia/Bangkok UTC+7.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "TH: 330 GeoNames cities, total pop=23,173,896, largest=Bangkok",
+          "Asia/Kolkata UTC+5.5 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 3,
+            "ids": [
+              "c1",
+              "c2",
+              "c3"
+            ],
+            "dt_ms": 12.541,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 4,
+            "ids": [
+              "tz_c1",
+              "opt_stats",
+              "tz_c2",
+              "tz_c3"
+            ],
+            "dt_ms": 13.361,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3330,
+        "tokens_out": 267
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 22,
+        "fault": "cycle",
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 971,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 15.303,
+        "cost_usd": 0.022418999999999998,
+        "cost_all_opus_usd": 0.052125,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 982,
+            "out": 53,
+            "usd": 0.018705
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1025,
+            "out": 11,
+            "usd": 0.00027
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1003,
+            "out": 29,
+            "usd": 0.003444
+          }
+        },
+        "facts": [
+          "Berlin (DE) pop=3,426,354 tz=Europe/Berlin @ (52.52,13.41)",
+          "Moscow (RU) pop=10,381,222 tz=Europe/Moscow @ (55.75,37.62)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 15.136,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3010,
+        "tokens_out": 93
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 23,
+        "fault": "cycle",
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 983,
+        "n_tools": 3,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 5,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 23.766,
+        "cost_usd": 0.02795025,
+        "cost_all_opus_usd": 0.059175000000000005,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 999,
+            "out": 122,
+            "usd": 0.024135
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1106,
+            "out": 11,
+            "usd": 0.00029025
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1030,
+            "out": 29,
+            "usd": 0.003525
+          }
+        },
+        "facts": [
+          "Rio de Janeiro (BR) pop=6,747,815 tz=America/Sao_Paulo @ (-22.91,-43.18)",
+          "Buenos Aires (AR) pop=2,891,082 tz=America/Argentina/Buenos_Aires @ (-34.61,-58.38)",
+          "haversine=1967.4 km"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 15.198,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 1,
+            "ids": [
+              "d"
+            ],
+            "dt_ms": 8.367,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3135,
+        "tokens_out": 162
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 24,
+        "fault": "cycle",
+        "kind": "timezone",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 986,
+        "n_tools": 4,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 6,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 24.19,
+        "cost_usd": 0.0285405,
+        "cost_all_opus_usd": 0.06021,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 1003,
+            "out": 128,
+            "usd": 0.024645
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1115,
+            "out": 11,
+            "usd": 0.0002925
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1056,
+            "out": 29,
+            "usd": 0.003603
+          }
+        },
+        "facts": [
+          "Melbourne (AU) pop=5,435,590 tz=Australia/Melbourne @ (-37.81,144.96)",
+          "Vancouver (CA) pop=662,248 tz=America/Vancouver @ (49.25,-123.12)",
+          "Australia/Melbourne UTC+10.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "America/Vancouver UTC-7.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 13.072,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 2,
+            "ids": [
+              "tz_c1",
+              "tz_c2"
+            ],
+            "dt_ms": 10.889,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3174,
+        "tokens_out": 168
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 25,
+        "fault": "timeout",
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 961,
+        "n_tools": 2,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 4,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 13.014,
+        "cost_usd": 0.022308500000000002,
+        "cost_all_opus_usd": 0.051735,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 972,
+            "out": 54,
+            "usd": 0.01863
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1015,
+            "out": 11,
+            "usd": 0.0002675
+          },
+          "critic": {
+            "calls": 1,
+            "in": 992,
+            "out": 29,
+            "usd": 0.003411
+          }
+        },
+        "facts": [
+          "Dublin (IE) pop=1,024,027 tz=Europe/Dublin @ (53.33,-6.25)",
+          "Edinburgh (GB) pop=514,990 tz=Europe/London @ (55.95,-3.20)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 12.847,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2979,
+        "tokens_out": 94
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 26,
+        "fault": "timeout",
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 983,
+        "n_tools": 3,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 5,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 2,
+        "wall_ms": 24.548,
+        "cost_usd": 0.02764925,
+        "cost_all_opus_usd": 0.058695,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 996,
+            "out": 119,
+            "usd": 0.023865
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1102,
+            "out": 11,
+            "usd": 0.00028925
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1020,
+            "out": 29,
+            "usd": 0.003495
+          }
+        },
+        "facts": [
+          "Warsaw (PL) pop=1,702,139 tz=Europe/Warsaw @ (52.23,21.01)",
+          "Prague (CZ) pop=1,165,581 tz=Europe/Prague @ (50.09,14.42)",
+          "haversine=517.4 km"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 12.354,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 1,
+            "ids": [
+              "d"
+            ],
+            "dt_ms": 11.999,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 3118,
+        "tokens_out": 159
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 27,
+        "fault": "timeout",
+        "kind": "country_stats",
+        "action": "full",
+        "pressure": 0.0375,
+        "prompt_tokens": 979,
+        "n_tools": 1,
+        "n_llm": 3,
+        "replan": false,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 0,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 1,
+        "wall_ms": 0.132,
+        "cost_usd": 0.020836999999999998,
+        "cost_all_opus_usd": 0.050234999999999995,
+        "lm_by_role": {
+          "planner": {
+            "calls": 1,
+            "in": 993,
+            "out": 30,
+            "usd": 0.017145
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1009,
+            "out": 11,
+            "usd": 0.000266
+          },
+          "critic": {
+            "calls": 1,
+            "in": 997,
+            "out": 29,
+            "usd": 0.003426
+          }
+        },
+        "facts": [
+          "US: 3413 GeoNames cities, total pop=217,282,396, largest=New York City"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 1,
+            "ids": [
+              "s"
+            ],
+            "dt_ms": 0.025,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 2999,
+        "tokens_out": 70
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 28,
+        "fault": "missing_city",
+        "kind": "report",
+        "action": "full",
+        "pressure": 0.05,
+        "prompt_tokens": 997,
+        "n_tools": 5,
+        "n_llm": 4,
+        "replan": true,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 6,
+        "critic_ran": true,
+        "optional_ran": true,
+        "n_waves": 2,
+        "wall_ms": 11.595,
+        "cost_usd": 0.06856725,
+        "cost_all_opus_usd": 0.10208999999999999,
+        "lm_by_role": {
+          "planner": {
+            "calls": 2,
+            "in": 2026,
+            "out": 456,
+            "usd": 0.06459000000000001
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1226,
+            "out": 11,
+            "usd": 0.00032025
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1074,
+            "out": 29,
+            "usd": 0.003657
+          }
+        },
+        "facts": [
+          "Tokyo (JP) pop=9,733,276 tz=Asia/Tokyo @ (35.69,139.69)",
+          "Lisbon (PT) pop=517,802 tz=Europe/Lisbon @ (38.73,-9.15)",
+          "Europe/Lisbon UTC+1.0 (snapshot 2026-06-15T12:00:00+00:00)",
+          "JP: 1300 GeoNames cities, total pop=141,330,654, largest=Tokyo",
+          "Asia/Tokyo UTC+9.0 (snapshot 2026-06-15T12:00:00+00:00)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 2,
+            "ids": [
+              "c1",
+              "c2"
+            ],
+            "dt_ms": 0.322,
+            "parallel": true
+          },
+          {
+            "wave": 1,
+            "n": 3,
+            "ids": [
+              "tz_c1",
+              "opt_stats",
+              "tz_c2"
+            ],
+            "dt_ms": 0.418,
+            "parallel": true
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 4326,
+        "tokens_out": 496
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 29,
+        "fault": "missing_city",
+        "kind": "compare_pop",
+        "action": "full",
+        "pressure": 0.05,
+        "prompt_tokens": 984,
+        "n_tools": 1,
+        "n_llm": 4,
+        "replan": true,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 2,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 12.385,
+        "cost_usd": 0.0417635,
+        "cost_all_opus_usd": 0.07164,
+        "lm_by_role": {
+          "planner": {
+            "calls": 2,
+            "in": 1987,
+            "out": 110,
+            "usd": 0.038055
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1039,
+            "out": 11,
+            "usd": 0.0002735
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1000,
+            "out": 29,
+            "usd": 0.003435
+          }
+        },
+        "facts": [
+          "Nairobi (KE) pop=4,397,073 tz=Africa/Nairobi @ (-1.28,36.82)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 1,
+            "ids": [
+              "c1"
+            ],
+            "dt_ms": 0.047,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 4026,
+        "tokens_out": 150
+      },
+      {
+        "ok": true,
+        "outcome": "completed",
+        "task_id": 30,
+        "fault": "missing_city",
+        "kind": "distance",
+        "action": "full",
+        "pressure": 0.05,
+        "prompt_tokens": 985,
+        "n_tools": 1,
+        "n_llm": 4,
+        "replan": true,
+        "json_recovered": false,
+        "hallucinated_escaped": false,
+        "asserts_ok": true,
+        "n_assert_checks": 2,
+        "critic_ran": true,
+        "optional_ran": false,
+        "n_waves": 1,
+        "wall_ms": 15.538,
+        "cost_usd": 0.051446,
+        "cost_all_opus_usd": 0.08232,
+        "lm_by_role": {
+          "planner": {
+            "calls": 2,
+            "in": 1991,
+            "out": 238,
+            "usd": 0.047715
+          },
+          "worker": {
+            "calls": 1,
+            "in": 1105,
+            "out": 11,
+            "usd": 0.00029
+          },
+          "critic": {
+            "calls": 1,
+            "in": 1002,
+            "out": 29,
+            "usd": 0.003441
+          }
+        },
+        "facts": [
+          "Sydney (AU) pop=5,638,830 tz=Australia/Sydney @ (-33.87,151.21)"
+        ],
+        "waves": [
+          {
+            "wave": 0,
+            "n": 1,
+            "ids": [
+              "c1"
+            ],
+            "dt_ms": 0.039,
+            "parallel": false
+          }
+        ],
+        "skipped_optional": [],
+        "tokens_in": 4098,
+        "tokens_out": 278
+      }
+    ]
+  },
+  "json_recovery": {
+    "n_injected": 8,
+    "n_recovered": 8,
+    "n_completed": 8,
+    "rate": 1.0,
+    "talk_claimed_rate": 0.95,
+    "note": "4 markdown-fence plans parsed by fence-strip; 4 wrong-field plans recovered via Pydantic error-as-data retry. Talk quotes ~95% for the JSON-fix retry path (see level 1: 19/20)."
+  },
+  "panel_a": {
+    "categories": [
+      "Clean",
+      "Fence JSON",
+      "Wrong field",
+      "Halluc. tool",
+      "Cycle DAG",
+      "Timeout",
+      "Missing city"
+    ],
+    "fault_keys": [
+      "clean",
+      "fence",
+      "wrong_field",
+      "hallucinated_tool",
+      "cycle",
+      "timeout",
+      "missing_city"
+    ],
+    "n_per_cat": [
+      10,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "naive_rate": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "harness_rate": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "memory": {
+    "unbounded_prompt": [
+      851,
+      1301,
+      1872,
+      2144,
+      3025,
+      3404,
+      3852,
+      4430,
+      4704,
+      5583,
+      5962,
+      6420,
+      6999,
+      7934,
+      8310,
+      8764,
+      9357,
+      9730,
+      10092,
+      10572,
+      11451,
+      11819,
+      12320,
+      12930,
+      13301,
+      13750,
+      14032,
+      14727,
+      14998,
+      15274
+    ],
+    "bounded_prompt": [
+      534,
+      654,
+      730,
+      919,
+      991,
+      922,
+      958,
+      961,
+      936,
+      975,
+      941,
+      977,
+      981,
+      996,
+      952,
+      969,
+      972,
+      970,
+      967,
+      973,
+      990,
+      971,
+      983,
+      986,
+      961,
+      983,
+      979,
+      997,
+      984,
+      985
+    ],
+    "unbounded_cumulative": [
+      851,
+      2152,
+      4024,
+      6168,
+      9193,
+      12597,
+      16449,
+      20879,
+      25583,
+      31166,
+      37128,
+      43548,
+      50547,
+      58481,
+      66791,
+      75555,
+      84912,
+      94642,
+      104734,
+      115306,
+      126757,
+      138576,
+      150896,
+      163826,
+      177127,
+      190877,
+      204909,
+      219636,
+      234634,
+      249908
+    ],
+    "bounded_cumulative": [
+      534,
+      1188,
+      1918,
+      2837,
+      3828,
+      4750,
+      5708,
+      6669,
+      7605,
+      8580,
+      9521,
+      10498,
+      11479,
+      12475,
+      13427,
+      14396,
+      15368,
+      16338,
+      17305,
+      18278,
+      19268,
+      20239,
+      21222,
+      22208,
+      23169,
+      24152,
+      25131,
+      26128,
+      27112,
+      28097
+    ],
+    "unbounded_last_prompt": 15274,
+    "bounded_last_prompt": 985,
+    "unbounded_cumulative_total": 249908,
+    "bounded_cumulative_total": 28097,
+    "cumulative_ratio": 8.89,
+    "semantic_hits": 24,
+    "semantic_misses": 74,
+    "semantic_lookups": 98,
+    "hit_rate": 0.24489795918367346,
+    "n_semantic_facts": 71,
+    "n_episodic": 30
+  },
+  "parallel": {
+    "one_wave_n": 6,
+    "one_wave_n_waves": 1,
+    "one_wave_seq_ms": 68.63,
+    "one_wave_par_ms": 15.184,
+    "one_wave_speedup": 4.52,
+    "multi_wave_n": 10,
+    "multi_wave_n_waves": 2,
+    "multi_wave_wave_sizes": [
+      4,
+      6
+    ],
+    "multi_wave_seq_ms": 120.893,
+    "multi_wave_par_ms": 29.713,
+    "multi_wave_speedup": 4.069,
+    "io_latency_ms_range": [
+      8.0,
+      14.99
+    ]
+  },
+  "waterfall": {
+    "plan_ms": 0.042,
+    "worker_ms": 0.008,
+    "tools_ms": 85.695,
+    "assert_ms": 0.014,
+    "critic_ms": 0.024,
+    "n_spans": 11,
+    "spans": [
+      {
+        "name": "plan",
+        "kind": "lm.complete",
+        "t0": 2452.767817197,
+        "t1": 2452.767859576,
+        "dt_ms": 0.042,
+        "model": "opus",
+        "role": "planner",
+        "tokens_in": 582,
+        "tokens_out": 228,
+        "ok": true,
+        "detail": "",
+        "start_ms": 1.059,
+        "end_ms": 1.101
+      },
+      {
+        "name": "worker",
+        "kind": "lm.complete",
+        "t0": 2452.767950161,
+        "t1": 2452.767958254,
+        "dt_ms": 0.008,
+        "model": "haiku",
+        "role": "worker",
+        "tokens_in": 786,
+        "tokens_out": 11,
+        "ok": true,
+        "detail": "",
+        "start_ms": 1.192,
+        "end_ms": 1.2
+      },
+      {
+        "name": "c1:LookupCity",
+        "kind": "tool",
+        "t0": 2452.768236766,
+        "t1": 2452.781747844,
+        "dt_ms": 13.511,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "io",
+        "start_ms": 1.479,
+        "end_ms": 14.99
+      },
+      {
+        "name": "c2:LookupCity",
+        "kind": "tool",
+        "t0": 2452.768485006,
+        "t1": 2452.782062811,
+        "dt_ms": 13.578,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "io",
+        "start_ms": 1.727,
+        "end_ms": 15.305
+      },
+      {
+        "name": "c3:LookupCity",
+        "kind": "tool",
+        "t0": 2452.768673271,
+        "t1": 2452.782582461,
+        "dt_ms": 13.909,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "io",
+        "start_ms": 1.915,
+        "end_ms": 15.824
+      },
+      {
+        "name": "opt_stats:CountryCityStats",
+        "kind": "tool",
+        "t0": 2452.783116091,
+        "t1": 2452.792396596,
+        "dt_ms": 9.281,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "io",
+        "start_ms": 16.358,
+        "end_ms": 25.639
+      },
+      {
+        "name": "tz_c2:GetTimezoneOffset",
+        "kind": "tool",
+        "t0": 2452.783486779,
+        "t1": 2452.792991161,
+        "dt_ms": 9.504,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "io",
+        "start_ms": 16.729,
+        "end_ms": 26.233
+      },
+      {
+        "name": "tz_c3:GetTimezoneOffset",
+        "kind": "tool",
+        "t0": 2452.783681298,
+        "t1": 2452.795700081,
+        "dt_ms": 12.019,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "io",
+        "start_ms": 16.923,
+        "end_ms": 28.942
+      },
+      {
+        "name": "tz_c1:GetTimezoneOffset",
+        "kind": "tool",
+        "t0": 2452.782942802,
+        "t1": 2452.796836174,
+        "dt_ms": 13.893,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "io",
+        "start_ms": 16.185,
+        "end_ms": 30.078
+      },
+      {
+        "name": "deterministic_assert",
+        "kind": "deterministic_assert",
+        "t0": 2452.797058515,
+        "t1": 2452.797072591,
+        "dt_ms": 0.014,
+        "model": "",
+        "role": "",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "ok": true,
+        "detail": "",
+        "start_ms": 30.3,
+        "end_ms": 30.315
+      },
+      {
+        "name": "critic",
+        "kind": "lm.complete",
+        "t0": 2452.797116462,
+        "t1": 2452.797140857,
+        "dt_ms": 0.024,
+        "model": "sonnet",
+        "role": "critic",
+        "tokens_in": 666,
+        "tokens_out": 29,
+        "ok": true,
+        "detail": "",
+        "start_ms": 30.358,
+        "end_ms": 30.383
+      }
+    ],
+    "facts_sample": [
+      "Tokyo (JP) pop=9,733,276 tz=Asia/Tokyo @ (35.69,139.69)",
+      "Lisbon (PT) pop=517,802 tz=Europe/Lisbon @ (38.73,-9.15)",
+      "Nairobi (KE) pop=4,397,073 tz=Africa/Nairobi @ (-1.28,36.82)",
+      "JP: 1300 GeoNames cities, total pop=141,330,654, largest=Tokyo",
+      "Europe/Lisbon UTC+1.0 (snapshot 2026-06-15T12:00:00+00:00)",
+      "Africa/Nairobi UTC+3.0 (snapshot 2026-06-15T12:00:00+00:00)",
+      "Asia/Tokyo UTC+9.0 (snapshot 2026-06-15T12:00:00+00:00)"
+    ]
+  },
+  "budget": {
+    "thresholds": {
+      "skip_optional": 0.5,
+      "skip_llm": 0.8,
+      "halt": 1.0
+    },
+    "pressures": [
+      0.0,
+      0.5,
+      0.8,
+      1.0
+    ],
+    "actions": [
+      "full",
+      "skip_optional",
+      "skip_llm",
+      "halt"
+    ],
+    "n_tools": [
+      7,
+      6,
+      6,
+      0
+    ],
+    "n_llm": [
+      3,
+      3,
+      1,
+      0
+    ],
+    "critic_ran": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "optional_ran": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "skipped_optional": [
+      [],
+      [
+        "opt_stats"
+      ],
+      [
+        "opt_stats"
+      ],
+      []
+    ],
+    "outcomes": [
+      "completed",
+      "completed",
+      "completed",
+      "halt"
+    ]
+  },
+  "cost": {
+    "tiered_usd": 0.862013,
+    "all_opus_usd": 1.756965,
+    "savings_usd": 0.894951,
+    "savings_pct": 50.94,
+    "opus_usd": 0.751995,
+    "haiku_usd": 0.008271,
+    "sonnet_usd": 0.101748,
+    "prices_usd_per_mtok": {
+      "opus": {
+        "in": 15.0,
+        "out": 75.0
+      },
+      "sonnet": {
+        "in": 3.0,
+        "out": 15.0
+      },
+      "haiku": {
+        "in": 0.25,
+        "out": 1.25
+      }
+    },
+    "note": "USD cost is computed from counted prompt/output tokens of the scripted complete() wrapper at public Anthropic-like list prices. No live billing."
+  },
+  "chart": "/workspace/pydata-hackathon/batch4/row_37_llm_agent_harness_pure_python/artifacts/row37_llm_agent_harness_pure_python.png",
+  "runtime_s": 1.049
+}
