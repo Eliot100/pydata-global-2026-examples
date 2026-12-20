@@ -1,0 +1,295 @@
+{
+  "illustrative": true,
+  "talk": "Angel Alvarez Pascua \u2014 The Graph Is Guilty (PyData Global 2026)",
+  "note": "Toy case file. Speaker did not run Spark GraphFrames or Splink in the game (emulated both). We emulate GraphFrames CCs in NetworkX and run real Splink 5 on DuckDB for comparison vectors; identity clustering uses those vectors plus rapidfuzz, not untrained Splink probabilities.",
+  "n_records": 9,
+  "n_gold_people": 5,
+  "n_transactions": 9,
+  "n_fraud_transactions": 5,
+  "biscuit_costs": {
+    "plain": 1,
+    "graphframes": 2,
+    "splink": 3,
+    "genie": 4
+  },
+  "exact_phone_device": {
+    "n_edges": 3,
+    "n_components": 6,
+    "n_isolates": 5,
+    "largest_size": 4,
+    "largest": [
+      "R1",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "sizes": [
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "most_connected_record": "R1",
+    "most_connected_name": "Alex Rivera",
+    "most_connected_degree": 2,
+    "degrees": {
+      "R1": 2,
+      "R2": 0,
+      "R3": 1,
+      "R4": 2,
+      "R5": 1,
+      "R8": 0,
+      "R6": 0,
+      "R7": 0,
+      "R9": 0
+    },
+    "r2_isolated": true
+  },
+  "exact_including_address": {
+    "n_edges": 9,
+    "n_components": 3,
+    "largest_size": 4,
+    "hub_address": "100 Market Plaza",
+    "hub_component": [
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+    ],
+    "hub_component_size": 4,
+    "hub_includes_mule_drop": true,
+    "hub_includes_innocents": true
+  },
+  "splink_identity": {
+    "n_golden_records": 5,
+    "clusters": [
+      {
+        "label": "Alex Rivera",
+        "records": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "names": [
+          "Alex Rivera",
+          "Alex Riviera",
+          "Alejandro Rivera"
+        ],
+        "size": 3
+      },
+      {
+        "label": "Jordan Lee",
+        "records": [
+          "R4",
+          "R5",
+          "R8"
+        ],
+        "names": [
+          "Jordan Lee",
+          "J. Lee",
+          "Jordan Leigh"
+        ],
+        "size": 3
+      },
+      {
+        "label": "Sam Okonkwo",
+        "records": [
+          "R6"
+        ],
+        "names": [
+          "Sam Okonkwo"
+        ],
+        "size": 1
+      },
+      {
+        "label": "Priya Shah",
+        "records": [
+          "R7"
+        ],
+        "names": [
+          "Priya Shah"
+        ],
+        "size": 1
+      },
+      {
+        "label": "Chris Bell",
+        "records": [
+          "R9"
+        ],
+        "names": [
+          "Chris Bell"
+        ],
+        "size": 1
+      }
+    ],
+    "alex_cluster_size": 3,
+    "jordan_cluster_size": 3,
+    "pairs_merged_that_exact_phone_device_missed": [
+      {
+        "left": "R1",
+        "right": "R2",
+        "name_l": "Alex Rivera",
+        "name_r": "Alex Riviera",
+        "name_score": 95.65217391304348,
+        "addr_score": 91.66666666666667
+      },
+      {
+        "left": "R4",
+        "right": "R8",
+        "name_l": "Jordan Lee",
+        "name_r": "Jordan Leigh",
+        "name_score": 81.81818181818181,
+        "addr_score": 35.71428571428571
+      }
+    ],
+    "n_pairs_exact_missed": 2,
+    "shared_device_not_merged": [
+      {
+        "left": "R1",
+        "right": "R4",
+        "device": true
+      }
+    ]
+  },
+  "overmerge_address_as_identity": {
+    "largest_size": 6,
+    "jordan_component": [
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+    ],
+    "n_innocents_pulled_into_jordan": 3,
+    "innocents_pulled": [
+      "R6",
+      "R7",
+      "R9"
+    ]
+  },
+  "most_connected_suspect": {
+    "person": "Jordan Lee",
+    "person_degree": 2,
+    "person_strength": 6.0,
+    "role": "mule",
+    "account_hub": "ACC-QUICKCASH",
+    "account_hub_unique_degree": 5,
+    "jordan_in_neighbors": 2,
+    "jordan_out_neighbors": 1,
+    "jordan_in_txs": 2,
+    "jordan_out_txs": 2,
+    "quickcash_in_neighbors": 5,
+    "quickcash_in_txs": 6,
+    "reason": "After Splink golden-record collapse, Jordan Lee is the mule: fan-in from Alex's two accounts, fan-out cash-out to QuickCash, and a shared-device investigative edge to Alex. QuickCash is the highest-degree account (merchant hub) and is not a suspect."
+  },
+  "rapidfuzz_examples": [
+    {
+      "a": "Alex Rivera",
+      "b": "Alex Riviera",
+      "token_set_ratio": 95.65217391304348
+    },
+    {
+      "a": "Alex Rivera",
+      "b": "Alejandro Rivera",
+      "token_set_ratio": 74.07407407407408
+    },
+    {
+      "a": "Alex Rivera",
+      "b": "Jordan Lee",
+      "token_set_ratio": 19.04761904761905
+    },
+    {
+      "a": "Jordan Lee",
+      "b": "J. Lee",
+      "token_set_ratio": 66.66666666666666
+    },
+    {
+      "a": "Jordan Lee",
+      "b": "Jordan Leigh",
+      "token_set_ratio": 81.81818181818181
+    },
+    {
+      "a": "14 Birch Lane",
+      "b": "14 Birch Ln",
+      "token_set_ratio": 91.66666666666667
+    },
+    {
+      "a": "Sam Okonkwo",
+      "b": "Priya Shah",
+      "token_set_ratio": 28.57142857142857
+    }
+  ],
+  "splink": {
+    "ran": true,
+    "backend": "DuckDB",
+    "version": "5.0",
+    "n_pairs": 36,
+    "m_u_trained": false,
+    "teaching_pairs": {
+      "alex_typo": {
+        "left": "R1",
+        "right": "R2",
+        "match_probability": 0.0017340114875747962,
+        "gamma_name": 3,
+        "gamma_phone": 0,
+        "gamma_address": 2,
+        "gamma_device": 0
+      },
+      "alex_legal_name": {
+        "left": "R1",
+        "right": "R3",
+        "match_probability": 0.0338315474547532,
+        "gamma_name": 1,
+        "gamma_phone": 1,
+        "gamma_address": 0,
+        "gamma_device": 0
+      },
+      "jordan_initial": {
+        "left": "R4",
+        "right": "R5",
+        "match_probability": 0.9991292314796871,
+        "gamma_name": 1,
+        "gamma_phone": 1,
+        "gamma_address": 4,
+        "gamma_device": 0
+      },
+      "jordan_leigh": {
+        "left": "R4",
+        "right": "R8",
+        "match_probability": 4.3081783585840456e-05,
+        "gamma_name": 3,
+        "gamma_phone": 0,
+        "gamma_address": 0,
+        "gamma_device": 0
+      },
+      "shared_burner": {
+        "left": "R1",
+        "right": "R4",
+        "match_probability": 0.005484460694698361,
+        "gamma_name": 0,
+        "gamma_phone": 0,
+        "gamma_address": 0,
+        "gamma_device": 1
+      },
+      "plaza_innocents": {
+        "left": "R6",
+        "right": "R7",
+        "match_probability": 0.005484460694698354,
+        "gamma_name": 0,
+        "gamma_phone": 0,
+        "gamma_address": 4,
+        "gamma_device": 0
+      }
+    }
+  },
+  "component_size_by_rule": {
+    "exact_phone_device_largest": 4,
+    "exact_plus_address_hub": 4,
+    "splink_alex": 3,
+    "splink_jordan": 3,
+    "overmerge_jordan_plus_plaza": 6
+  }
+}

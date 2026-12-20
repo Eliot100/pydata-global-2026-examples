@@ -1,0 +1,54 @@
+{
+  "image": "skimage.data.human_mitosis",
+  "source": "pooch / scikit-image sample (512x512 uint8 fluorescence nuclei)",
+  "shape": [
+    512,
+    512
+  ],
+  "dtype_raw": "uint8",
+  "pipeline": {
+    "gaussian_sigma": 1.0,
+    "otsu_threshold": 35.9506,
+    "remove_small_objects_max_size": 64,
+    "skimage_api_note": "scikit-image 0.26 remove_small_objects(max_size=...) drops objects with area <= max_size; older min_size dropped strictly smaller objects. Morphology uses footprint= (not selem=).",
+    "peak_local_max_min_distance": 7,
+    "n_peaks": 288
+  },
+  "n_connected_components": 250,
+  "n_watershed": 288,
+  "watershed_minus_cc": 38,
+  "talk_count_on_their_png": 26,
+  "talk_cellpose_count_reported": 28,
+  "talk_png_reproduced": false,
+  "regionprops": {
+    "n_rows": 288,
+    "area_mean": 104.024,
+    "area_median": 90.0,
+    "equivalent_diameter_mean": 11.363,
+    "intensity_mean_of_means": 62.933,
+    "intensity_measured_on": "raw_image",
+    "csv": "level1_regionprops.csv"
+  },
+  "filters": {
+    "salt_pepper_amount": 0.08,
+    "mae_salt_pepper_vs_raw": 10.086,
+    "mae_median_restored_vs_raw": 0.903,
+    "median_mae_reduction": 9.183,
+    "gaussian_std_sigma1": 17.92,
+    "gaussian_std_sigma3": 13.527,
+    "gaussian_std_sigma8": 8.045,
+    "sobel_mean_magnitude": 4.088,
+    "dog_abs_mean": 5.856,
+    "bg_subtract_abs_mean": 9.84,
+    "white_tophat_mean": 8.536,
+    "black_tophat_mean": 19.183
+  },
+  "morphology_foreground_fraction": {
+    "otsu": 0.117,
+    "erosion_disk3": 0.0263,
+    "dilation_disk3": 0.2537,
+    "opening_disk3": 0.108,
+    "closing_disk3": 0.1227
+  },
+  "runtime_s": 1.21
+}

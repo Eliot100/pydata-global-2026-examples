@@ -1,0 +1,130 @@
+{
+  "dataset": "BBBC039v1",
+  "license": "CC0",
+  "url": "https://bbbc.broadinstitute.org/BBBC039",
+  "split": "metadata/test.txt (50 held-out fields)",
+  "n_test_images": 50,
+  "image_shape": [
+    520,
+    696
+  ],
+  "bit_depth": 16,
+  "n_gt_nuclei_test": 5720,
+  "n_gt_nuclei_all_200": 23615,
+  "mask_decode": "png[:,:,0] then skimage.morphology.label (official gist)",
+  "iou_match_threshold": 0.5,
+  "pipeline": {
+    "gaussian_sigma": 1.5,
+    "remove_small_objects_max_size": 64,
+    "peak_min_distance": 8,
+    "white_tophat_disk_radius": 15,
+    "skimage_version_api": "0.26 max_size / footprint"
+  },
+  "variants": {
+    "connected_components": {
+      "n_images": 50,
+      "n_pred_total": 4365,
+      "n_gt_total": 5720,
+      "mae_count": 27.1,
+      "bias_count": -27.1,
+      "median_abs_count_error": 24.5,
+      "mean_per_image_f1": 0.7884,
+      "mean_per_image_precision": 0.9036,
+      "mean_per_image_recall": 0.7045,
+      "micro_tp": 3958,
+      "micro_fp": 407,
+      "micro_fn": 1762,
+      "micro_precision": 0.9068,
+      "micro_recall": 0.692,
+      "micro_f1_iou05": 0.7849,
+      "mean_pixel_iou": 0.8855,
+      "mean_pixel_dice": 0.9391,
+      "pearson_abs_err_vs_n_gt": 0.8286,
+      "pearson_abs_err_vs_touch_frac": 0.6668,
+      "pearson_count_error_vs_touch_frac": -0.6668
+    },
+    "watershed": {
+      "n_images": 50,
+      "n_pred_total": 5330,
+      "n_gt_total": 5720,
+      "mae_count": 8.24,
+      "bias_count": -7.8,
+      "median_abs_count_error": 7.0,
+      "mean_per_image_f1": 0.869,
+      "mean_per_image_precision": 0.9033,
+      "mean_per_image_recall": 0.8418,
+      "micro_tp": 4843,
+      "micro_fp": 487,
+      "micro_fn": 877,
+      "micro_precision": 0.9086,
+      "micro_recall": 0.8467,
+      "micro_f1_iou05": 0.8766,
+      "mean_pixel_iou": 0.8855,
+      "mean_pixel_dice": 0.9391,
+      "pearson_abs_err_vs_n_gt": 0.1966,
+      "pearson_abs_err_vs_touch_frac": 0.7192,
+      "pearson_count_error_vs_touch_frac": -0.7415
+    },
+    "tophat_watershed": {
+      "n_images": 50,
+      "n_pred_total": 5475,
+      "n_gt_total": 5720,
+      "mae_count": 6.34,
+      "bias_count": -4.9,
+      "median_abs_count_error": 5.0,
+      "mean_per_image_f1": 0.8269,
+      "mean_per_image_precision": 0.8471,
+      "mean_per_image_recall": 0.8124,
+      "micro_tp": 4699,
+      "micro_fp": 776,
+      "micro_fn": 1021,
+      "micro_precision": 0.8583,
+      "micro_recall": 0.8215,
+      "micro_f1_iou05": 0.8395,
+      "mean_pixel_iou": 0.8286,
+      "mean_pixel_dice": 0.9056,
+      "pearson_abs_err_vs_n_gt": 0.0094,
+      "pearson_abs_err_vs_touch_frac": 0.6103,
+      "pearson_count_error_vs_touch_frac": -0.6297
+    }
+  },
+  "watershed_over_under": {
+    "n_oversegmented_images": 3,
+    "n_undersegmented_images": 46,
+    "n_exact_count": 1
+  },
+  "touching": {
+    "median_touch_frac": 0.3087,
+    "mean_touch_frac": 0.3231,
+    "mean_n_touching": 39.12,
+    "cc_mae_low_touch": 16.48,
+    "cc_mae_high_touch": 37.72,
+    "ws_mae_low_touch": 5.8,
+    "ws_mae_high_touch": 10.68,
+    "cc_mean_count_error_high_touch": -37.72,
+    "ws_mean_count_error_high_touch": -10.68
+  },
+  "gt_count_stats": {
+    "min": 7,
+    "median": 118.5,
+    "mean": 114.4,
+    "max": 202
+  },
+  "example_image": "IXMtest_C23_s2_w10533E965-3DC3-4556-9C26-EA8DD4F8DE61",
+  "example_n_gt": 119,
+  "example_n_ws": 110,
+  "example_n_cc": 97,
+  "worst_watershed_field": {
+    "image": "IXMtest_A12_s7_w1EAEEA614-51ED-43B3-A4FF-088730911E4C",
+    "n_gt": 69,
+    "n_pred": 20,
+    "count_error": -49,
+    "touch_frac": 0.8986
+  },
+  "cellpose_sam": {
+    "reproduced": false,
+    "talk_reported": "Cellpose/SAM counted ~28 vs classical 26 on the speaker PNG"
+  },
+  "chart": "row24_skimage_segmentation.png",
+  "runtime_s": 39.155
+}

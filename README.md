@@ -50,13 +50,16 @@ Overview: [`batch1/SLIDE_PLAN_BATCH1.md`](batch1/SLIDE_PLAN_BATCH1.md) · manife
 
 Overview: [`batch2/SLIDE_PLAN_BATCH2.md`](batch2/SLIDE_PLAN_BATCH2.md) · manifest: [`batch2/manifest.json`](batch2/manifest.json)
 
-## Batch 3 (Rows 21–30; chunk 1 = Rows 21–23)
+## Batch 3 (Rows 21–30; chunks 1–2 = Rows 21–24, 26–27)
 
 | Row | Topic | Folder | Level 1 | Level 2 | Slide plan |
 |---|---|---|---|---|---|
 | 21 | Paco Nathan — *How to get started in money laundering* (OCCRP Azerbaijani Laundromat graph) | [folder](batch3/row_21_az_laundromat_graph) | [toy](batch3/row_21_az_laundromat_graph/level1_toy.py) | [deep dive](batch3/row_21_az_laundromat_graph/level2_deep_dive.py) | [plan](batch3/row_21_az_laundromat_graph/slide_plan.md) |
 | 22 | Nevasini Sasikumar — *World Models for Long-Horizon Computer Use* (OSWorld-Verified trajectories) | [folder](batch3/row_22_world_models_computer_use) | [toy](batch3/row_22_world_models_computer_use/level1_toy.py) | [deep dive](batch3/row_22_world_models_computer_use/level2_deep_dive.py) | [plan](batch3/row_22_world_models_computer_use/slide_plan.md) |
 | 23 | Kavit Tolia — *Stress-testing multilingual embeddings beyond single words* (FLORES+ / Belebele) | [folder](batch3/row_23_multilingual_embeddings) | [toy](batch3/row_23_multilingual_embeddings/level1_toy.py) | [deep dive](batch3/row_23_multilingual_embeddings/level2_deep_dive.py) | [plan](batch3/row_23_multilingual_embeddings/slide_plan.md) |
+| 24 | Dr. Nisha Arora — *Images Are Data - A scikit-image Segmentation Playbook* (BBBC039 nuclei) | [folder](batch3/row_24_skimage_segmentation) | [toy](batch3/row_24_skimage_segmentation/level1_toy.py) | [deep dive](batch3/row_24_skimage_segmentation/level2_deep_dive.py) | [plan](batch3/row_24_skimage_segmentation/slide_plan.md) |
+| 26 | Eyal Kazin — *Don't Stop 'til You Get Enough - Precision Is the Goal* (Hillstrom RCT) | [folder](batch3/row_26_precision_is_the_goal) | [toy](batch3/row_26_precision_is_the_goal/level1_toy.py) | [deep dive](batch3/row_26_precision_is_the_goal/level2_deep_dive.py) | [plan](batch3/row_26_precision_is_the_goal/slide_plan.md) |
+| 27 | Ángel Álvarez Pascua — *The Graph Is Guilty - Fraud Investigation in Python* (PaySim / Elliptic) | [folder](batch3/row_27_graph_is_guilty) | [toy](batch3/row_27_graph_is_guilty/level1_toy.py) | [deep dive](batch3/row_27_graph_is_guilty/level2_deep_dive.py) | [plan](batch3/row_27_graph_is_guilty/slide_plan.md) |
 
 ## Setup
 
