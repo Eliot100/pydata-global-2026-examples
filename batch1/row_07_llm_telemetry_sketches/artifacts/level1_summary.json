@@ -1,0 +1,180 @@
+{
+  "talk": "Vijay Erramilli \u2014 Counting What You Can't Keep: LLM Telemetry",
+  "privacy": {
+    "method": "HMAC-SHA256",
+    "raw_ids_retained": false
+  },
+  "scale": {
+    "n_days": 3,
+    "n_users": 750,
+    "n_sessions": 1854,
+    "n_runs": 27771,
+    "n_traces": 27771,
+    "returning_users_d1_d2": 250,
+    "returning_users_d2_d3": 250,
+    "returning_users_d1_d3": 100
+  },
+  "hllpp": {
+    "p": 14,
+    "fixed_size_bytes_approx": 16384,
+    "daily": {
+      "2026-04-01": {
+        "users": {
+          "exact": 450,
+          "hll": 451.1549476074519,
+          "rel_error": 0.0025665502387820045
+        },
+        "sessions": {
+          "exact": 669,
+          "hll": 671.5777890348736,
+          "rel_error": 0.003853197361544998
+        },
+        "runs": {
+          "exact": 10050,
+          "hll": 10135.19708995161,
+          "rel_error": 0.008477322383244867
+        }
+      },
+      "2026-04-02": {
+        "users": {
+          "exact": 400,
+          "hll": 401.8889830292263,
+          "rel_error": 0.00472245757306581
+        },
+        "sessions": {
+          "exact": 599,
+          "hll": 599.8479704563522,
+          "rel_error": 0.0014156434997532328
+        },
+        "runs": {
+          "exact": 8962,
+          "hll": 8932.949995195058,
+          "rel_error": 0.003241464495083869
+        }
+      },
+      "2026-04-03": {
+        "users": {
+          "exact": 400,
+          "hll": 403.9387766012719,
+          "rel_error": 0.009846941503179779
+        },
+        "sessions": {
+          "exact": 586,
+          "hll": 588.4417486735562,
+          "rel_error": 0.0041668066101641
+        },
+        "runs": {
+          "exact": 8759,
+          "hll": 8679.619415413837,
+          "rel_error": 0.009062745129142883
+        }
+      }
+    },
+    "merged": {
+      "users": {
+        "exact": 750,
+        "hll": 754.0906973131097,
+        "rel_error": 0.005454263084146229
+      },
+      "sessions": {
+        "exact": 1854,
+        "hll": 1847.339898557031,
+        "rel_error": 0.0035922877254418056
+      },
+      "runs": {
+        "exact": 27771,
+        "hll": 27906.45834219216,
+        "rel_error": 0.0048776904753937474
+      },
+      "note": "Day1+Day2+Day3 merge does not double-count returning users"
+    }
+  },
+  "frequent_items": {
+    "algorithm": "weighted Misra-Gries (decrement-all when full)",
+    "k": 64,
+    "top_n": 10,
+    "coverage": true,
+    "heavy_hitters": [
+      {
+        "rank": 1,
+        "user_hash": "d14b9f55322a0a2e",
+        "exact_tokens": 10536.05701126199,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 2,
+        "user_hash": "1a8497882b0c3e40",
+        "exact_tokens": 10394.323696906871,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 3,
+        "user_hash": "79c3e176e4512fc7",
+        "exact_tokens": 9326.541156251089,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 4,
+        "user_hash": "051c478cfe003ba4",
+        "exact_tokens": 8965.691272280019,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 5,
+        "user_hash": "c78956e3456958f2",
+        "exact_tokens": 8229.750333951231,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 6,
+        "user_hash": "e2f1d138a207479e",
+        "exact_tokens": 7722.950111865284,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 7,
+        "user_hash": "737fc57c004452c9",
+        "exact_tokens": 6998.493399961245,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 8,
+        "user_hash": "c2efda688a43686f",
+        "exact_tokens": 6418.508026351685,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 9,
+        "user_hash": "61d9db0610650156",
+        "exact_tokens": 6071.352726490624,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      },
+      {
+        "rank": 10,
+        "user_hash": "cd3596d633a0089f",
+        "exact_tokens": 5684.941602788787,
+        "lower_bound": 0.0,
+        "upper_bound": 14366.1059435744,
+        "interval_covers_truth": true
+      }
+    ]
+  }
+}

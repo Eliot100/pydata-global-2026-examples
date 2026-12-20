@@ -1,0 +1,763 @@
+{
+  "talk": "Naveen Kumar Puppala - Silent Wrong Results - PyData Global 2026",
+  "video": "https://www.youtube.com/watch?v=bJZQSErRRio",
+  "jira": {
+    "original": "SPARK-54378",
+    "fix": "SPARK-55848"
+  },
+  "versions_affected": [
+    "3.5.0-3.5.8",
+    "4.0.2"
+  ],
+  "versions_fixed": [
+    "3.5.9",
+    "4.0.3",
+    "4.1.2",
+    "master"
+  ],
+  "sources": {
+    "trips": {
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "path": "/workspace/pydata-hackathon/data/yellow_tripdata_2024-01.parquet",
+      "bytes": 49961641,
+      "rows": 2964624
+    },
+    "zones": {
+      "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+      "path": "/workspace/pydata-hackathon/data/taxi_zone_lookup.csv",
+      "bytes": 12331,
+      "rows": 265
+    }
+  },
+  "n_trips": 2964624,
+  "n_zones": 265,
+  "n_distinct_pulocationid": 260,
+  "oracle_full": {
+    "distinct": 260,
+    "join_rows": 2964624,
+    "sum_fare": 53882224.76,
+    "n_groups": 260,
+    "top8": [
+      {
+        "PULocationID": 132,
+        "Zone": "JFK Airport",
+        "n": 145240,
+        "fare": 8627709.24
+      },
+      {
+        "PULocationID": 161,
+        "Zone": "Midtown Center",
+        "n": 143471,
+        "fare": 2181762.54
+      },
+      {
+        "PULocationID": 237,
+        "Zone": "Upper East Side South",
+        "n": 142708,
+        "fare": 1737640.0
+      },
+      {
+        "PULocationID": 236,
+        "Zone": "Upper East Side North",
+        "n": 136465,
+        "fare": 1735009.96
+      },
+      {
+        "PULocationID": 162,
+        "Zone": "Midtown East",
+        "n": 106717,
+        "fare": 1577909.16
+      },
+      {
+        "PULocationID": 230,
+        "Zone": "Times Sq/Theatre District",
+        "n": 106324,
+        "fare": 1865191.93
+      },
+      {
+        "PULocationID": 186,
+        "Zone": "Penn Station/Madison Sq West",
+        "n": 104523,
+        "fare": 1650058.08
+      },
+      {
+        "PULocationID": 142,
+        "Zone": "Lincoln Square East",
+        "n": 104080,
+        "fare": 1397529.98
+      }
+    ]
+  },
+  "split_sweep_full": [
+    {
+      "rows_per_split": 50000,
+      "n_files": 293,
+      "n_tasks_buggy": 293,
+      "n_split_keys": 25,
+      "max_splits": 3,
+      "buggy_distinct": 293,
+      "patched_distinct": 260,
+      "spj_off_distinct": 260,
+      "oracle_distinct": 260,
+      "phantom": 33,
+      "buggy_n_group_rows": 293,
+      "patched_n_group_rows": 260,
+      "exchange_buggy": false,
+      "exchange_patched": true
+    },
+    {
+      "rows_per_split": 25000,
+      "n_files": 349,
+      "n_tasks_buggy": 349,
+      "n_split_keys": 37,
+      "max_splits": 6,
+      "buggy_distinct": 349,
+      "patched_distinct": 260,
+      "spj_off_distinct": 260,
+      "oracle_distinct": 260,
+      "phantom": 89,
+      "buggy_n_group_rows": 349,
+      "patched_n_group_rows": 260,
+      "exchange_buggy": false,
+      "exchange_patched": true
+    },
+    {
+      "rows_per_split": 10000,
+      "n_files": 520,
+      "n_tasks_buggy": 520,
+      "n_split_keys": 49,
+      "max_splits": 15,
+      "buggy_distinct": 520,
+      "patched_distinct": 260,
+      "spj_off_distinct": 260,
+      "oracle_distinct": 260,
+      "phantom": 260,
+      "buggy_n_group_rows": 520,
+      "patched_n_group_rows": 260,
+      "exchange_buggy": false,
+      "exchange_patched": true
+    },
+    {
+      "rows_per_split": 5000,
+      "n_files": 810,
+      "n_tasks_buggy": 810,
+      "n_split_keys": 53,
+      "max_splits": 30,
+      "buggy_distinct": 810,
+      "patched_distinct": 260,
+      "spj_off_distinct": 260,
+      "oracle_distinct": 260,
+      "phantom": 550,
+      "buggy_n_group_rows": 810,
+      "patched_n_group_rows": 260,
+      "exchange_buggy": false,
+      "exchange_patched": true
+    }
+  ],
+  "groupby_full_rps_10000": {
+    "buggy_n_group_rows": 520,
+    "patched_n_group_rows": 260,
+    "oracle_n_groups": 260,
+    "hot_zones": [
+      {
+        "LocationID": 132,
+        "Zone": "JFK Airport",
+        "n_fragments": 15,
+        "patched_rows": 1,
+        "naive_fare_rel_error": 0.9292703946059268,
+        "oracle_fare": 8627709.24,
+        "naive_first_fragment_fare": 610234.47
+      },
+      {
+        "LocationID": 161,
+        "Zone": "Midtown Center",
+        "n_fragments": 15,
+        "patched_rows": 1,
+        "naive_fare_rel_error": 0.92430495208704,
+        "oracle_fare": 2181762.54,
+        "naive_first_fragment_fare": 165148.62
+      },
+      {
+        "LocationID": 237,
+        "Zone": "Upper East Side South",
+        "n_fragments": 15,
+        "patched_rows": 1,
+        "naive_fare_rel_error": 0.9322715925047762,
+        "oracle_fare": 1737640.0,
+        "naive_first_fragment_fare": 117687.59
+      },
+      {
+        "LocationID": 236,
+        "Zone": "Upper East Side North",
+        "n_fragments": 14,
+        "patched_rows": 1,
+        "naive_fare_rel_error": 0.9273423767550009,
+        "oracle_fare": 1735009.96,
+        "naive_first_fragment_fare": 126061.7
+      }
+    ],
+    "buggy_split_keys": {
+      "132": 15,
+      "161": 15,
+      "237": 15,
+      "236": 14,
+      "142": 11,
+      "162": 11,
+      "186": 11,
+      "230": 11,
+      "138": 9,
+      "163": 9,
+      "170": 9,
+      "239": 9
+    },
+    "jfk": {
+      "LocationID": 132,
+      "Zone": "JFK Airport",
+      "n_fragments": 15,
+      "n_splits_in_plan": 15,
+      "fragment_counts": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        5240
+      ],
+      "fragment_fares": [
+        610234.47,
+        598038.24,
+        591409.06,
+        590848.63,
+        589758.38,
+        602391.07,
+        596435.96,
+        601179.44,
+        589694.08,
+        592025.62,
+        595846.08,
+        590111.8,
+        587226.56,
+        589221.38,
+        303288.47
+      ],
+      "sum_counts_over_fragments": 145240,
+      "sum_fares_over_fragments": 8627709.24,
+      "oracle_count": 145240,
+      "oracle_fare": 8627709.24,
+      "naive_first_fragment_fare": 610234.47,
+      "naive_fare_rel_error": 0.9293
+    },
+    "midtown": {
+      "LocationID": 161,
+      "Zone": "Midtown Center",
+      "n_fragments": 15,
+      "n_splits_in_plan": 15,
+      "fragment_counts": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        3471
+      ],
+      "fragment_fares": [
+        165148.62,
+        151675.38,
+        146976.19,
+        146693.04,
+        153773.4,
+        150030.33,
+        152962.5,
+        153513.72,
+        145935.82,
+        146732.19,
+        157495.81,
+        154257.2,
+        145158.82,
+        152557.66,
+        58851.86
+      ],
+      "sum_counts_over_fragments": 143471,
+      "sum_fares_over_fragments": 2181762.54,
+      "oracle_count": 143471,
+      "oracle_fare": 2181762.54,
+      "naive_first_fragment_fare": 165148.62,
+      "naive_fare_rel_error": 0.9243
+    }
+  },
+  "scale_heatmap": {
+    "rows": [
+      "laptop 1%",
+      "10%",
+      "100% full"
+    ],
+    "cols": [
+      50000,
+      25000,
+      10000,
+      5000
+    ],
+    "values": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        8,
+        33
+      ],
+      [
+        33,
+        89,
+        260,
+        550
+      ]
+    ]
+  },
+  "scale_rows": [
+    {
+      "scale": 0.01,
+      "label": "laptop 1%",
+      "rows_per_split": 50000,
+      "n_rows": 29646,
+      "oracle_distinct": 196,
+      "buggy_distinct": 196,
+      "patched_distinct": 196,
+      "phantom": 0,
+      "n_split_keys": 0,
+      "max_splits": 1,
+      "hidden": true
+    },
+    {
+      "scale": 0.01,
+      "label": "laptop 1%",
+      "rows_per_split": 25000,
+      "n_rows": 29646,
+      "oracle_distinct": 196,
+      "buggy_distinct": 196,
+      "patched_distinct": 196,
+      "phantom": 0,
+      "n_split_keys": 0,
+      "max_splits": 1,
+      "hidden": true
+    },
+    {
+      "scale": 0.01,
+      "label": "laptop 1%",
+      "rows_per_split": 10000,
+      "n_rows": 29646,
+      "oracle_distinct": 196,
+      "buggy_distinct": 196,
+      "patched_distinct": 196,
+      "phantom": 0,
+      "n_split_keys": 0,
+      "max_splits": 1,
+      "hidden": true
+    },
+    {
+      "scale": 0.01,
+      "label": "laptop 1%",
+      "rows_per_split": 5000,
+      "n_rows": 29646,
+      "oracle_distinct": 196,
+      "buggy_distinct": 196,
+      "patched_distinct": 196,
+      "phantom": 0,
+      "n_split_keys": 0,
+      "max_splits": 1,
+      "hidden": true
+    },
+    {
+      "scale": 0.1,
+      "label": "10%",
+      "rows_per_split": 50000,
+      "n_rows": 296462,
+      "oracle_distinct": 239,
+      "buggy_distinct": 239,
+      "patched_distinct": 239,
+      "phantom": 0,
+      "n_split_keys": 0,
+      "max_splits": 1,
+      "hidden": true
+    },
+    {
+      "scale": 0.1,
+      "label": "10%",
+      "rows_per_split": 25000,
+      "n_rows": 296462,
+      "oracle_distinct": 239,
+      "buggy_distinct": 239,
+      "patched_distinct": 239,
+      "phantom": 0,
+      "n_split_keys": 0,
+      "max_splits": 1,
+      "hidden": true
+    },
+    {
+      "scale": 0.1,
+      "label": "10%",
+      "rows_per_split": 10000,
+      "n_rows": 296462,
+      "oracle_distinct": 239,
+      "buggy_distinct": 247,
+      "patched_distinct": 239,
+      "phantom": 8,
+      "n_split_keys": 8,
+      "max_splits": 2,
+      "hidden": false
+    },
+    {
+      "scale": 0.1,
+      "label": "10%",
+      "rows_per_split": 5000,
+      "n_rows": 296462,
+      "oracle_distinct": 239,
+      "buggy_distinct": 272,
+      "patched_distinct": 239,
+      "phantom": 33,
+      "n_split_keys": 25,
+      "max_splits": 3,
+      "hidden": false
+    },
+    {
+      "scale": 1.0,
+      "label": "100% full",
+      "rows_per_split": 50000,
+      "n_rows": 2964624,
+      "oracle_distinct": 260,
+      "buggy_distinct": 293,
+      "patched_distinct": 260,
+      "phantom": 33,
+      "n_split_keys": 25,
+      "max_splits": 3,
+      "hidden": false
+    },
+    {
+      "scale": 1.0,
+      "label": "100% full",
+      "rows_per_split": 25000,
+      "n_rows": 2964624,
+      "oracle_distinct": 260,
+      "buggy_distinct": 349,
+      "patched_distinct": 260,
+      "phantom": 89,
+      "n_split_keys": 37,
+      "max_splits": 6,
+      "hidden": false
+    },
+    {
+      "scale": 1.0,
+      "label": "100% full",
+      "rows_per_split": 10000,
+      "n_rows": 2964624,
+      "oracle_distinct": 260,
+      "buggy_distinct": 520,
+      "patched_distinct": 260,
+      "phantom": 260,
+      "n_split_keys": 49,
+      "max_splits": 15,
+      "hidden": false
+    },
+    {
+      "scale": 1.0,
+      "label": "100% full",
+      "rows_per_split": 5000,
+      "n_rows": 2964624,
+      "oracle_distinct": 260,
+      "buggy_distinct": 810,
+      "patched_distinct": 260,
+      "phantom": 550,
+      "n_split_keys": 53,
+      "max_splits": 30,
+      "hidden": false
+    }
+  ],
+  "laptop_1pct_hides_bug": true,
+  "injector": {
+    "sample": "1%",
+    "inject_key": 161,
+    "inject_zone": "Midtown Center",
+    "n_files": 20,
+    "n_tasks": 6,
+    "buggy_distinct": 201,
+    "patched_distinct": 196,
+    "golden": 196,
+    "phantom": 5
+  },
+  "harness": {
+    "n_cases": 27,
+    "n_caught_or_clean": 27,
+    "catch_rate": 1.0,
+    "injector_buggy": 201,
+    "injector_golden": 196,
+    "cases": [
+      {
+        "name": "toy_talk_500",
+        "got": 505,
+        "golden": 500,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_50000_buggy",
+        "got": 293,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_50000_patched",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_50000_spj_off",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_25000_buggy",
+        "got": 349,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_25000_patched",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_25000_spj_off",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_10000_buggy",
+        "got": 520,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_10000_patched",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_10000_spj_off",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_5000_buggy",
+        "got": 810,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_5000_patched",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "full_rps_5000_spj_off",
+        "got": 260,
+        "golden": 260,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "laptop_50000_buggy",
+        "got": 196,
+        "golden": 196,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "laptop_25000_buggy",
+        "got": 196,
+        "golden": 196,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "laptop_10000_buggy",
+        "got": 196,
+        "golden": 196,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "laptop_5000_buggy",
+        "got": 196,
+        "golden": 196,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "scale0.1_rps10000_buggy",
+        "got": 247,
+        "golden": 239,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "scale0.1_rps5000_buggy",
+        "got": 272,
+        "golden": 239,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "scale1.0_rps50000_buggy",
+        "got": 293,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "scale1.0_rps25000_buggy",
+        "got": 349,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "scale1.0_rps10000_buggy",
+        "got": 520,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "scale1.0_rps5000_buggy",
+        "got": 810,
+        "golden": 260,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "injector_1pct_buggy",
+        "got": 201,
+        "golden": 196,
+        "silent_wrong": true,
+        "expect_silent_wrong": true,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "injector_1pct_patched",
+        "got": 196,
+        "golden": 196,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "plain_join_rows_buggy",
+        "got": 2964624,
+        "golden": 2964624,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      },
+      {
+        "name": "plain_join_rows_patched",
+        "got": 2964624,
+        "golden": 2964624,
+        "silent_wrong": false,
+        "expect_silent_wrong": false,
+        "caught_or_clean": true,
+        "job_succeeded": true
+      }
+    ]
+  },
+  "assertions_passed": true,
+  "elapsed_s": 1.207
+}

@@ -1,0 +1,50 @@
+{
+  "talk": "Dmitry Orlyakov \u2014 Turning a Python Bottleneck into a Rust Module",
+  "flow_vs_loan": 3,
+  "edge_cases_passed": true,
+  "rust_available": true,
+  "parity_ok": true,
+  "shadow_frac": 0.01,
+  "shadow_mismatches": 0,
+  "import_fallback": null,
+  "python_s_per_call": 2.8749714983860032e-06,
+  "rust_pair_s_per_call": 1.0722300066845492e-07,
+  "python_matrix": [
+    [
+      3,
+      7,
+      3,
+      6,
+      1
+    ],
+    [
+      0,
+      6,
+      2,
+      5,
+      3
+    ],
+    [
+      5,
+      3,
+      5,
+      6,
+      6
+    ],
+    [
+      3,
+      7,
+      2,
+      5,
+      2
+    ],
+    [
+      5,
+      7,
+      5,
+      2,
+      6
+    ]
+  ],
+  "note": "Every Python DP cell boxes an int and runs through the interpreter."
+}

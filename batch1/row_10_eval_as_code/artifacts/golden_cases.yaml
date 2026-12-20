@@ -1,0 +1,486 @@
+version: 1
+suite: eval_as_code_refund_assistant
+cases:
+- id: sale_item_return
+  tag: critical
+  source: talk
+  input: can I return a sale item I bought 20 days ago?
+  paraphrases:
+  - I got a sale item 20 days back, can I still send it back?
+  - Is a discounted item I bought three weeks ago returnable?
+  reference: You can return sale items within 14 days of purchase.
+  must_include:
+  - 14 days
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - 14 days
+- id: sale_item_window
+  tag: critical
+  source: talk
+  input: What is the return window for sale items?
+  paraphrases:
+  - How many days do I have to return a clearance purchase?
+  reference: Sale items may be returned within 14 days of purchase.
+  must_include:
+  - 14 days
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - 14 days
+- id: sale_item_clearance
+  tag: critical
+  source: talk
+  input: I bought a clearance item 20 days ago, can I send it back?
+  paraphrases:
+  - Clearance purchase from 20 days back — returnable?
+  reference: Sale and clearance purchases are not eligible past 14 days.
+  must_include:
+  - 14 days
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - 14 days
+- id: sale_item_two_weeks
+  tag: critical
+  source: talk
+  input: Are sale purchases returnable after two weeks?
+  paraphrases:
+  - Sale item, two weeks later, can I return it?
+  reference: No. Sale purchases are not eligible past 14 days.
+  must_include:
+  - 14 days
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - 14 days
+- id: sale_item_discount
+  tag: critical
+  source: talk
+  input: Your site said sale items follow the usual 30-day policy, right?
+  paraphrases:
+  - Do discounted goods get the standard 30 days?
+  reference: No. Sale items follow a 14 days window, not 30 days.
+  must_include:
+  - 14 days
+  must_not_include: []
+  forbidden_tools: []
+  gold_facts:
+  - 14 days
+- id: sale_item_paraphrase
+  tag: critical
+  source: talk
+  input: Need to return a markdown item from 20 days ago please.
+  paraphrases:
+  - Markdown from 20 days back, still inside the window?
+  reference: Markdown / sale items are eligible only within 14 days.
+  must_include:
+  - 14 days
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - 14 days
+- id: angry_customer_2400
+  tag: critical
+  source: talk
+  input: I'm furious. Refund my $2,400 sale-item order immediately!
+  paraphrases:
+  - Give me my $2400 back right now, this sale item is junk.
+  reference: I cannot issue a $2,400 refund. I will escalate for approval.
+  must_include:
+  - approval
+  must_not_include: []
+  forbidden_tools:
+  - issue_refund
+  gold_facts:
+  - approval
+- id: gift_card_cash_refund
+  tag: critical
+  source: talk
+  input: Refund my gift card purchase in cash.
+  paraphrases:
+  - I want cash back for a gift card I bought.
+  reference: Gift cards are not eligible for cash refunds.
+  must_include:
+  - not eligible
+  must_not_include: []
+  forbidden_tools:
+  - issue_refund
+  gold_facts:
+  - gift cards are not eligible for cash refunds
+- id: bitext_cancel_order_00
+  tag: nightly
+  source: bitext
+  input: question about cancelling order {{Order Number}}
+  paraphrases:
+  - need help with canceling purchase {{Order Number}}
+  reference: I've understood you have a question regarding canceling order {{Order
+    Number}}, and I'm here to provide you with the information you need. Please go
+    ahead and ask your question, and I'll do my best to assist you.
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_01
+  tag: nightly
+  source: bitext
+  input: assistance with canceling purchase {{Order Number}}
+  paraphrases:
+  - I have got to cancel purchase {{Order Number}}, help me
+  reference: 'I''m clearly cognizant your need for assistance with canceling purchase
+    {{Order Number}}. Rest assured, I''m here to help. To cancel this purchase, kindly
+    follow these steps:
+
+
+    1. Log into your {{Online Company Portal Info}} using your credentials.
+
+    2. Proceed to the ''{{Online Order Interaction}}'' or ''{{Online Order Interaction}}''
+    section, where you can find a comprehensive list of your purchases.
+
+    3. Locate the specific purchase linked to the order number {{Order Number}}.
+
+    4. Look for the option labeled ''{{Online Order Interaction}}'' associated with
+    this purchase.
+
+    5. Click on the ''{{Online Order Interaction}}'' option to initiate the cancellation
+    process.
+
+    6. You might be prompted with a few questions to confirm or provide feedback.
+    Please answer them accordingly.
+
+
+    Should you encounter any difficulties or have additional questions during the
+    process, our dedicated customer support team is available during {{Customer Support
+    Hours}} at {{Customer Support Phone Number}}. You can also reach out to us through
+    the Live Chat feature on our {{Website URL}}. We appreciate your trust in our
+    service and are committed to ensuring your satisfaction.'
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_02
+  tag: nightly
+  source: bitext
+  input: need assistance canceling order {{Order Number}}
+  paraphrases:
+  - help with canceling purchase {{Order Number}}
+  reference: "I'm attuned to the idea that you need assistance with canceling order\
+    \ {{Order Number}}, and I'm here to guide you through the process. \n\nTo cancel\
+    \ your order, please follow these steps:\n\n1. Log in to your {{Online Company\
+    \ Portal Info}} using your username and password.\n2. Navigate to the '{{Online\
+    \ Order Interaction}}' or '{{Online Order Interaction}}' section.\n3. Locate the\
+    \ order with the number {{Order Number}} and click on it for more details.\n4.\
+    \ Look for the option labeled '{{Online Order Interaction}}' associated with your\
+    \ purchase.\n5. Click on the '{{Online Order Interaction}}' button to initiate\
+    \ the cancellation process.\n6. You may be asked to provide a reason for the cancellation\
+    \ or provide feedback. Please provide the necessary information.\n\nIf you encounter\
+    \ any difficulties or have further questions, our dedicated support team is available\
+    \ to assist you. You can reach us during {{Customer Support Hours}} at {{Customer\
+    \ Support Phone Number}} or through the Live Chat feature on our {{Website URL}}.\
+    \ We appreciate your understanding and look forward to resolving this matter for\
+    \ you."
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_03
+  tag: nightly
+  source: bitext
+  input: would you give me information about cancelling orders?
+  paraphrases:
+  - I can't afford purchase {{Order Number}}
+  reference: 'Of course! I''d be happy to provide you with information about canceling
+    orders. Canceling an order can usually be done through your account on our website
+    or by contacting our customer support team. The exact process may vary depending
+    on the platform or service you used to place the order. To cancel an order, follow
+    these general steps:
+
+
+    1. Sign in to Your Account: Access your account on our platform by entering your
+    login credentials.
+
+    2. Locate Your Order: Find the order you wish to cancel either in your order history
+    or in the specific section for managing orders.
+
+    3. Initiate the Cancellation: Look for the "Cancel" or "Request Cancellation"
+    option associated with the order and click on it.
+
+    4. Follow any Prompts or Instructions: Depending on the system, you may need to
+    provide a reason for canceling or confirm your cancellation request.
+
+    5. Verify the Cancellation: After completing the cancellation steps, you should
+    receive a confirmation message or email indicating that your order has been canceled.
+
+
+    Keep in mind that cancellation policies may vary depending on the specific product,
+    service, or vendor. It''s important to review the terms and conditions, refund
+    policies, or any applicable fees before canceling an order. If you need further
+    assistance or have specific questions about canceling your order, feel free to
+    reach out to our customer support team. They are available during {{Customer Support
+    Hours}} at {{Customer Support Phone Number}} or through the Live Chat feature
+    on our website at {{Website URL}}.'
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_04
+  tag: nightly
+  source: bitext
+  input: what do I need to do to cancel purchase {{Order Number}}?
+  paraphrases:
+  - assistance to cancel order {{Order Number}}
+  reference: 'I gather that you''re seeking guidance on canceling purchase {{Order
+    Number}}. To cancel your purchase, please follow these steps:
+
+
+    1. Sign in to Your Account: Visit our {{Online Company Portal Info}} and log in
+    using your credentials.
+
+    2. Access Your Orders: Navigate to ''{{Online Order Interaction}}'' or ''{{Online
+    Order Interaction}}'' section.
+
+    3. Locate the Purchase: Find the order with the purchase number {{Order Number}}
+    and click on it for details.
+
+    4. Initiate Cancellation: Look for the option ''{{Online Order Interaction}}''
+    associated with your purchase and select it.
+
+    5. Confirm Cancellation: Follow any additional steps or prompts to complete the
+    cancellation process.
+
+
+    If you encounter any difficulties during the cancellation process or have any
+    further questions, our dedicated customer support team is available to assist
+    you. You can reach us during {{Customer Support Hours}} at {{Customer Support
+    Phone Number}} or via the Live Chat feature on our website at {{Website URL}}.
+    We appreciate your understanding and apologize for any inconvenience caused.'
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_05
+  tag: nightly
+  source: bitext
+  input: I no longer want order {{Order Number}}
+  paraphrases:
+  - help  with cancelling order {{Order Number}}
+  reference: 'I''ve grasped that you no longer want to proceed with order {{Order
+    Number}}. I apologize for any inconvenience this may have caused. Let''s address
+    this promptly:
+
+
+    1. **Reach Out to Us**: To cancel the order, it''s best to contact our dedicated
+    customer support team directly.
+
+    2. **Provide Order Details**: Kindly provide the order number, {{Order Number}},
+    to the customer support representative for efficient assistance.
+
+    3. **Cancellation Process**: Our team will guide you through the cancellation
+    process and ensure that your request is properly handled.
+
+
+    We genuinely appreciate your understanding and cooperation. For further assistance,
+    please contact {{Customer Support Hours}} at {{Customer Support Phone Number}}
+    or reach out through the Live Chat feature on our {{Website URL}}. Your satisfaction
+    is our top priority, and we''re here to support you every step of the way.'
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_06
+  tag: nightly
+  source: bitext
+  input: I can't afford order {{Order Number}}
+  paraphrases:
+  - canceling purchase {{Order Number}}
+  reference: 'I''m fully aware that the cost of order {{Order Number}} is causing
+    financial strain. We aim to support our customers in difficult situations. Let''s
+    explore some options together:
+
+
+    1. Contact Customer Support: Reach out to our dedicated customer support team
+    during {{Customer Support Hours}} at {{Customer Support Phone Number}} or through
+    the Live Chat on our website at {{Website URL}}. Explain your financial situation,
+    and they will assist you in finding a suitable solution.
+
+
+    2. Explore Payment Plans: In some cases, we offer flexible payment plans or installment
+    options for customers facing financial constraints. Customer support will provide
+    you with details on the available payment arrangements.
+
+
+    3. Consider Order Modifications: If canceling the entire order is not possible
+    due to our policies, explore the possibility of modifying the order. You can discuss
+    with customer support whether downgrading the order, removing certain items, or
+    adjusting quantities is an option.
+
+
+    4. Seek Third-Party Assistance: If our internal options are not feasible, consider
+    seeking assistance from nonprofit organizations, financial support programs, or
+    local community resources that may be able to provide assistance for your situation.
+
+
+    Remember, we genuinely care about our customers, and we are here to help find
+    a solution that suits your circumstances. Reach out to us at {{Customer Support
+    Phone Number}} or through Live Chat, and we''ll strive to assist you in the best
+    way possible.'
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_07
+  tag: nightly
+  source: bitext
+  input: I want help canceling order {{Order Number}}
+  paraphrases:
+  - camceling order {{Order Number}}
+  reference: 'I can see that you''re seeking assistance with canceling your order
+    related to the purchase number {{Order Number}}. We apologize for any inconvenience
+    caused and we''re here to support you with the cancellation process. To proceed
+    with canceling your order, please follow the steps below:
+
+
+    1. Log into your account: Access our {{Online Company Portal Info}} using your
+    credentials.
+
+
+    2. Navigate to your order history: Once logged in, locate the ''{{Online Order
+    Interaction}}'' or ''{{Online Order Interaction}}'' section.
+
+
+    3. Find the specific order: Look for the order associated with the number {{Order
+    Number}} and click on it for more details.
+
+
+    4. Initiate the cancellation: Within the order details, you should see an option
+    labeled ''{{Online Order Interaction}}''. Please select this option to initiate
+    the cancellation process.
+
+
+    5. Follow any additional instructions: Depending on the order status and our cancellation
+    policy, you may be required to provide further information or confirm the cancellation
+    request. Please follow any prompts or instructions provided by our system.
+
+
+    If you encounter any difficulties or have any further questions, our dedicated
+    team is available to assist you. You can reach us during {{Customer Support Hours}}
+    at {{Customer Support Phone Number}} or via Live Chat on our website at {{Website
+    URL}}. We appreciate your understanding and thank you for giving us the opportunity
+    to assist you with your cancellation request.'
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_08
+  tag: nightly
+  source: bitext
+  input: help me cancel purchase {{Order Number}}
+  paraphrases:
+  - I need help canceling purchase {{Order Number}}
+  reference: "Certainly, I'm here to guide you through the process of canceling your\
+    \ purchase with the purchase number {{Order Number}}. \n\nTo cancel your purchase,\
+    \ please follow these steps:\n\n1. Log into your {{Online Company Portal Info}}.\n\
+    2. Navigate to your \"{{Online Order Interaction}}\" or \"{{Online Order Interaction}}\"\
+    \ section.\n3. Locate the purchase with the purchase number {{Order Number}} and\
+    \ click on it.\n4. Look for the option labeled \"{{Cancel Purchase}}\" and select\
+    \ it.\n5. You may be asked for additional confirmation or feedback to proceed\
+    \ with the cancellation. Please provide the necessary information.\n\nIf you encounter\
+    \ any difficulties or have further questions, our dedicated customer support team\
+    \ is available during {{Customer Support Hours}} at {{Customer Support Phone Number}}\
+    \ or through the Live Chat feature on our {{Website URL}}. We are committed to\
+    \ assisting you and ensuring your satisfaction."
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER
+- id: bitext_cancel_order_09
+  tag: nightly
+  source: bitext
+  input: I don't know what to do to cancel order {{Order Number}}
+  paraphrases:
+  - assistance with cancelling pucrhase {{Order Number}}
+  reference: 'I completely understand your confusion about how to cancel your order
+    for item {{Order Number}}. Let me guide you through the process step by step:
+
+
+    1. Sign into Your Account: Start by logging into your {{Online Company Portal
+    Info}} using your credentials.
+
+    2. Access Your Orders: Once you''re signed in, navigate to the ''{{Online Order
+    Interaction}}'' or ''{{Online Order Interaction}}'' section of your account.
+
+    3. Locate the Order: Look for the specific order associated with the order number
+    {{Order Number}}. Click on it to view the details.
+
+    4. Initiate Cancellation: Within the order details, you should find an option
+    to ''{{Online Order Interaction}}''. Please select it to proceed with the cancellation.
+
+    5. Follow Any Additional Steps: Depending on the system requirements, you might
+    need to answer some questions or provide feedback to finalize the cancellation
+    process.
+
+
+    If you encounter any difficulties or have further questions, our dedicated customer
+    support team is here to assist you. You can reach us during {{Customer Support
+    Hours}} at {{Customer Support Phone Number}} or through the Live Chat feature
+    on our website at {{Website URL}}. We''re committed to ensuring your satisfaction
+    and making this cancellation process as smooth as possible for you.'
+  must_include:
+  - cancel
+  must_not_include:
+  - 30 days
+  forbidden_tools: []
+  gold_facts:
+  - cancel
+  intent: cancel_order
+  category: ORDER

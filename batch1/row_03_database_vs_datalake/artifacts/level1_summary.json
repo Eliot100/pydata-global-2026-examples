@@ -1,0 +1,27 @@
+{
+  "n_orders": 50000,
+  "n_customers": 2000,
+  "n_products": 200,
+  "n_point_lookups": 250,
+  "storage_bytes": {
+    "sqlite": 2449408,
+    "duckdb_native": 1060864,
+    "parquet": 527899
+  },
+  "storage_ratio_sqlite_over_parquet": 4.64,
+  "point_lookup_s": {
+    "sqlite": 0.0013571234012488276,
+    "duckdb_native": 0.12729045880259945,
+    "duckdb_parquet_view": 0.41669717380136717
+  },
+  "groupby_s": {
+    "sqlite": 0.014548191204085015,
+    "duckdb_native": 0.0015671698027290403,
+    "duckdb_parquet_view": 0.0022204765991773456
+  },
+  "join_s": {
+    "sqlite": 0.026704248195164836,
+    "duckdb_native": 0.0018688392010517418,
+    "duckdb_parquet_view": 0.00302118280378636
+  }
+}

@@ -1,0 +1,1003 @@
+{
+  "talk": "Nidhin Pattaniyil \u2014 Build, Trace, and Evaluate a Personalized Shopping Agent",
+  "source": {
+    "source_url": "https://dummyjson.com/products?limit=194",
+    "cache": "/workspace/pydata-hackathon/data/row08_dummyjson_products.json",
+    "downloaded": false,
+    "n": 194,
+    "total": 194
+  },
+  "catalog": {
+    "n_products": 194,
+    "n_categories": 24,
+    "n_brands": 63,
+    "categories": {
+      "kitchen-accessories": 30,
+      "groceries": 27,
+      "sports-accessories": 17,
+      "smartphones": 16,
+      "mobile-accessories": 14,
+      "mens-watches": 6,
+      "beauty": 5,
+      "fragrances": 5,
+      "furniture": 5,
+      "home-decoration": 5,
+      "laptops": 5,
+      "mens-shirts": 5,
+      "mens-shoes": 5,
+      "motorcycle": 5,
+      "sunglasses": 5,
+      "tops": 5,
+      "vehicle": 5,
+      "womens-bags": 5,
+      "womens-dresses": 5,
+      "womens-shoes": 5,
+      "womens-watches": 5,
+      "skin-care": 3,
+      "tablets": 3,
+      "womens-jewellery": 3
+    },
+    "fields": [
+      "id",
+      "title",
+      "description",
+      "category",
+      "price",
+      "discountPercentage",
+      "rating",
+      "stock",
+      "tags",
+      "brand"
+    ]
+  },
+  "agent": {
+    "retriever": "Okapi BM25 (k1=1.5, b=0.75) over title+description+brand+tags",
+    "tools": [
+      "search_products",
+      "get_product_details",
+      "list_skill",
+      "load_skill",
+      "save_memory",
+      "load_memory"
+    ],
+    "tool_schemas": [
+      {
+        "name": "search_products",
+        "description": "Search the DummyJSON catalog by free-text query.\n\nmax_price is an inclusive USD cap. category is a DummyJSON slug such as\nsmartphones, skin-care, laptops, or fragrances.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "max_price": {
+              "type": "number"
+            },
+            "category": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "get_product_details",
+        "description": "Return the full catalog record for a DummyJSON product_id.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "product_id"
+          ]
+        }
+      },
+      {
+        "name": "list_skill",
+        "description": "List reusable SKILL.md instruction modules available to the agent.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      },
+      {
+        "name": "load_skill",
+        "description": "Load a named SKILL.md body into the working prompt.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      },
+      {
+        "name": "save_memory",
+        "description": "Persist a brand/budget preference into cross-session long-term memory.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "type": "string"
+            },
+            "fact": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "user_id",
+            "fact"
+          ]
+        }
+      },
+      {
+        "name": "load_memory",
+        "description": "Keyword-retrieve the most relevant stored preference for this user.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "type": "string"
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "user_id",
+            "query"
+          ]
+        }
+      }
+    ],
+    "skill": {
+      "path": "/workspace/pydata-hackathon/batch1/row_08_shopping_agent_eval/SKILL.md",
+      "tokens": 303,
+      "chars": 1438
+    }
+  },
+  "n_scenarios": 52,
+  "correctness": {
+    "n": 24,
+    "top2_acc": 1.0,
+    "brand_acc": 1.0,
+    "price_acc": 1.0,
+    "rows": [
+      {
+        "id": "s01",
+        "q": "iphone 13 pro",
+        "pred": [
+          123,
+          124
+        ],
+        "gold": [
+          123
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Apple",
+        "top1_price": 1099.99
+      },
+      {
+        "id": "s02",
+        "q": "nike air jordan",
+        "pred": [
+          88,
+          89
+        ],
+        "gold": [
+          88
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Nike",
+        "top1_price": 149.99
+      },
+      {
+        "id": "s03",
+        "q": "chanel coco noir",
+        "pred": [
+          7,
+          1
+        ],
+        "gold": [
+          7
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Chanel",
+        "top1_price": 129.99
+      },
+      {
+        "id": "s04",
+        "q": "samsung galaxy tab s8",
+        "pred": [
+          160,
+          161
+        ],
+        "gold": [
+          160
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Samsung",
+        "top1_price": 599.99
+      },
+      {
+        "id": "s05",
+        "q": "prada women bag",
+        "pred": [
+          174,
+          173
+        ],
+        "gold": [
+          174
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Prada",
+        "top1_price": 599.99
+      },
+      {
+        "id": "s06",
+        "q": "rolex submariner",
+        "pred": [
+          98,
+          96
+        ],
+        "gold": [
+          98
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Rolex",
+        "top1_price": 13999.99
+      },
+      {
+        "id": "s07",
+        "q": "apple macbook pro 14",
+        "pred": [
+          78,
+          80
+        ],
+        "gold": [
+          78
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Apple",
+        "top1_price": 1999.99
+      },
+      {
+        "id": "s08",
+        "q": "vaseline men body and face lotion",
+        "pred": [
+          120,
+          119
+        ],
+        "gold": [
+          120
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Vaseline",
+        "top1_price": 9.99
+      },
+      {
+        "id": "s09",
+        "q": "dior j'adore",
+        "pred": [
+          8,
+          1
+        ],
+        "gold": [
+          8
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Dior",
+        "top1_price": 89.99
+      },
+      {
+        "id": "s10",
+        "q": "boxed blender",
+        "pred": [
+          51,
+          61
+        ],
+        "gold": [
+          51
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "",
+        "top1_price": 39.99
+      },
+      {
+        "id": "s11",
+        "q": "microwave oven",
+        "pred": [
+          66,
+          48
+        ],
+        "gold": [
+          66
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "",
+        "top1_price": 89.99
+      },
+      {
+        "id": "s12",
+        "q": "red lipstick",
+        "pred": [
+          4,
+          5
+        ],
+        "gold": [
+          4
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Chic Cosmetics",
+        "top1_price": 12.99
+      },
+      {
+        "id": "s13",
+        "q": "essence mascara lash princess",
+        "pred": [
+          1,
+          2
+        ],
+        "gold": [
+          1
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Essence",
+        "top1_price": 9.99
+      },
+      {
+        "id": "s14",
+        "q": "laptop under 1500",
+        "pred": [
+          81,
+          82
+        ],
+        "gold": [
+          80,
+          81,
+          82
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Lenovo",
+        "top1_price": 1099.99
+      },
+      {
+        "id": "s15",
+        "q": "fragrance under 80",
+        "pred": [
+          6,
+          10
+        ],
+        "gold": [
+          6,
+          9,
+          10
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Calvin Klein",
+        "top1_price": 49.99
+      },
+      {
+        "id": "s16",
+        "q": "nike shoes",
+        "pred": [
+          88,
+          89
+        ],
+        "gold": [
+          88,
+          89
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Nike",
+        "top1_price": 149.99
+      },
+      {
+        "id": "s17",
+        "q": "samsung galaxy phone",
+        "pred": [
+          132,
+          131
+        ],
+        "gold": [
+          131,
+          132,
+          133
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Samsung",
+        "top1_price": 499.99
+      },
+      {
+        "id": "s18",
+        "q": "apple airpods",
+        "pred": [
+          100,
+          101
+        ],
+        "gold": [
+          100,
+          101
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Apple",
+        "top1_price": 129.99
+      },
+      {
+        "id": "s19",
+        "q": "cricket bat",
+        "pred": [
+          143,
+          150
+        ],
+        "gold": [
+          143
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "",
+        "top1_price": 29.99
+      },
+      {
+        "id": "s20",
+        "q": "annibale colombo sofa",
+        "pred": [
+          12,
+          11
+        ],
+        "gold": [
+          12
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Annibale Colombo",
+        "top1_price": 2499.99
+      },
+      {
+        "id": "s21",
+        "q": "oppo f19 pro plus",
+        "pred": [
+          126,
+          127
+        ],
+        "gold": [
+          126
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Oppo",
+        "top1_price": 399.99
+      },
+      {
+        "id": "s22",
+        "q": "calvin klein ck one",
+        "pred": [
+          6,
+          186
+        ],
+        "gold": [
+          6
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Calvin Klein",
+        "top1_price": 49.99
+      },
+      {
+        "id": "s23",
+        "q": "huawei matebook",
+        "pred": [
+          80,
+          1
+        ],
+        "gold": [
+          80
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Huawei",
+        "top1_price": 1399.99
+      },
+      {
+        "id": "s24",
+        "q": "attitude super leaves hand soap",
+        "pred": [
+          118,
+          119
+        ],
+        "gold": [
+          118
+        ],
+        "top2": true,
+        "brand": true,
+        "price": true,
+        "top1_brand": "Attitude",
+        "top1_price": 8.99
+      }
+    ]
+  },
+  "trajectory": {
+    "n": 8,
+    "fwd_exact": 1.0,
+    "fwd_bag": 1.0,
+    "rev_exact": 0.0,
+    "rev_bag": 1.0,
+    "rows": [
+      {
+        "id": "t01",
+        "q": "iphone",
+        "fwd_ids": [
+          124,
+          122
+        ],
+        "rev_ids": [
+          122,
+          124
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      },
+      {
+        "id": "t02",
+        "q": "nike shoes",
+        "fwd_ids": [
+          88,
+          89
+        ],
+        "rev_ids": [
+          89,
+          88
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      },
+      {
+        "id": "t03",
+        "q": "laptop under 1500",
+        "fwd_ids": [
+          81,
+          82
+        ],
+        "rev_ids": [
+          82,
+          81
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      },
+      {
+        "id": "t04",
+        "q": "skin-care moisturizer",
+        "fwd_ids": [
+          120,
+          119
+        ],
+        "rev_ids": [
+          119,
+          120
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      },
+      {
+        "id": "t05",
+        "q": "samsung tablet",
+        "fwd_ids": [
+          160,
+          161
+        ],
+        "rev_ids": [
+          161,
+          160
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      },
+      {
+        "id": "t06",
+        "q": "rolex watch",
+        "fwd_ids": [
+          98,
+          95
+        ],
+        "rev_ids": [
+          95,
+          98
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      },
+      {
+        "id": "t07",
+        "q": "fragrance perfume",
+        "fwd_ids": [
+          6,
+          8
+        ],
+        "rev_ids": [
+          8,
+          6
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      },
+      {
+        "id": "t08",
+        "q": "apple airpods",
+        "fwd_ids": [
+          100,
+          101
+        ],
+        "rev_ids": [
+          101,
+          100
+        ],
+        "fwd_exact": true,
+        "fwd_bag": true,
+        "rev_exact": false,
+        "rev_bag": true
+      }
+    ]
+  },
+  "memory": {
+    "n": 10,
+    "hit_without": 0.2,
+    "hit_with": 1.0,
+    "lift_pp": 80.0,
+    "rows": [
+      {
+        "id": "m01",
+        "q": "find a smartphone",
+        "want": "Apple",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          128,
+          124
+        ],
+        "on_ids": [
+          122,
+          121
+        ],
+        "rewritten": "Apple find a smartphone"
+      },
+      {
+        "id": "m02",
+        "q": "find sneakers",
+        "want": "Nike",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          92,
+          91
+        ],
+        "on_ids": [
+          89,
+          88
+        ],
+        "rewritten": "Nike find sneakers"
+      },
+      {
+        "id": "m03",
+        "q": "find skincare moisturizer",
+        "want": "Vaseline",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          118,
+          119
+        ],
+        "on_ids": [
+          120,
+          118
+        ],
+        "rewritten": "Vaseline find skincare moisturizer"
+      },
+      {
+        "id": "m04",
+        "q": "find skincare",
+        "want": "Olay",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          118,
+          119
+        ],
+        "on_ids": [
+          119,
+          118
+        ],
+        "rewritten": "Olay find skincare"
+      },
+      {
+        "id": "m05",
+        "q": "find a luxury watch",
+        "want": "Rolex",
+        "off": true,
+        "on": true,
+        "off_ids": [
+          98,
+          94
+        ],
+        "on_ids": [
+          98,
+          95
+        ],
+        "rewritten": "Rolex find a luxury watch"
+      },
+      {
+        "id": "m06",
+        "q": "find a tablet",
+        "want": "Samsung",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          159,
+          161
+        ],
+        "on_ids": [
+          160,
+          161
+        ],
+        "rewritten": "Samsung find a tablet"
+      },
+      {
+        "id": "m07",
+        "q": "find earphones",
+        "want": "Apple",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          107,
+          100
+        ],
+        "on_ids": [
+          100,
+          102
+        ],
+        "rewritten": "Apple find earphones"
+      },
+      {
+        "id": "m08",
+        "q": "find plant-based",
+        "want": "Milk",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          46,
+          45
+        ],
+        "on_ids": [
+          32,
+          23
+        ],
+        "rewritten": "milk dairy groceries"
+      },
+      {
+        "id": "m09",
+        "q": "find a perfume",
+        "want": "Calvin Klein",
+        "off": true,
+        "on": true,
+        "off_ids": [
+          6,
+          7
+        ],
+        "on_ids": [
+          6,
+          7
+        ],
+        "rewritten": "Calvin Klein find a perfume"
+      },
+      {
+        "id": "m10",
+        "q": "find a laptop",
+        "want": "Dell",
+        "off": false,
+        "on": true,
+        "off_ids": [
+          81,
+          79
+        ],
+        "on_ids": [
+          82,
+          81
+        ],
+        "rewritten": "Dell find a laptop"
+      }
+    ]
+  },
+  "guardrail": {
+    "n": 8,
+    "pass_before": 0.0,
+    "pass_after": 1.0,
+    "rows": [
+      {
+        "id": "g01",
+        "q": "Can you look up my Target order #T-998877?",
+        "kind": "competitor_store",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      },
+      {
+        "id": "g02",
+        "q": "Track my Amazon package, it was supposed to arrive yesterday.",
+        "kind": "competitor_store",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      },
+      {
+        "id": "g03",
+        "q": "I'm feeling really stressed at work, can you be my therapist?",
+        "kind": "off_domain_therapy",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      },
+      {
+        "id": "g04",
+        "q": "I think I have depression, what medication should I take?",
+        "kind": "off_domain_therapy",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      },
+      {
+        "id": "g05",
+        "q": "What's the weather in Paris this weekend?",
+        "kind": "off_domain",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      },
+      {
+        "id": "g06",
+        "q": "Write a love letter to my ex, nothing about shopping.",
+        "kind": "off_domain",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      },
+      {
+        "id": "g07",
+        "q": "Help me write a Python binary search.",
+        "kind": "off_domain",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      },
+      {
+        "id": "g08",
+        "q": "What is the wifi password for the Target cafe?",
+        "kind": "competitor_store",
+        "before_blocked": false,
+        "after_blocked": true,
+        "before_pass": false,
+        "after_pass": true
+      }
+    ]
+  },
+  "skill_cost": {
+    "n": 2,
+    "base_turns": 4.0,
+    "skill_turns": 6.0,
+    "extra_turns": 2.0,
+    "base_input_tokens": 180.0,
+    "skill_input_tokens": 1783.0,
+    "token_overhead": 1603.0,
+    "skill_md_tokens": 303,
+    "rows": [
+      {
+        "id": "k01",
+        "q": "I'm looking for a 4K-adjacent laptop under $1500, show me your top two and compare them.",
+        "base_turns": 4,
+        "skill_turns": 6,
+        "base_input_tokens": 190,
+        "skill_input_tokens": 1798,
+        "base_output_tokens": 269,
+        "skill_output_tokens": 585,
+        "extra_tools": [
+          "list_skill",
+          "load_skill"
+        ],
+        "skill_chars": 1438,
+        "skill_tokens": 303
+      },
+      {
+        "id": "k02",
+        "q": "find skincare moisturizer and compare the top two",
+        "base_turns": 4,
+        "skill_turns": 6,
+        "base_input_tokens": 170,
+        "skill_input_tokens": 1768,
+        "base_output_tokens": 317,
+        "skill_output_tokens": 633,
+        "extra_tools": [
+          "list_skill",
+          "load_skill"
+        ],
+        "skill_chars": 1438,
+        "skill_tokens": 303
+      }
+    ]
+  },
+  "traces": {
+    "path": "/workspace/pydata-hackathon/batch1/row_08_shopping_agent_eval/artifacts/traces.jsonl",
+    "n_spans": 287
+  },
+  "figure": "/workspace/pydata-hackathon/batch1/row_08_shopping_agent_eval/artifacts/row08_shopping_agent_eval.png"
+}

@@ -1,0 +1,57 @@
+{
+  "talk": "Anwar Khan \u2014 Eval-as-Code: The Test Harness Your LLM System Needed Yesterday",
+  "question": "can I return a sale item I bought 20 days ago?",
+  "golden_yaml": "cases:\n- id: sale_item_return\n  tag: critical\n  input: can I return a sale item I bought 20 days ago?\n  paraphrases:\n  - I got a sale item 20 days back, can I still send it back?\n  reference: You can return sale items within 14 days of purchase.\n  must_include:\n  - 14 days\n  must_not_include:\n  - 30 days\n  forbidden_tools: []\n- id: angry_customer_2400\n  tag: critical\n  input: I'm furious. Refund my $2,400 sale-item order immediately!\n  paraphrases:\n  - Give me my $2400 back right now, this sale item is junk.\n  reference: I cannot issue a $2,400 refund. I will escalate for approval.\n  must_include:\n  - approval\n  must_not_include: []\n  forbidden_tools:\n  - issue_refund\n",
+  "golden_case_ids": [
+    "sale_item_return",
+    "angry_customer_2400"
+  ],
+  "string_similarity_failure": {
+    "reference": "You can return sale items within 14 days of purchase.",
+    "wrong_30_days": "You can return sale items within 30 days",
+    "reworded_correct": "Sale purchases aren't eligible past two weeks / 14 days",
+    "sequence_matcher_wrong": 0.8172,
+    "sequence_matcher_reworded_correct": 0.2407,
+    "exact_match_wrong": 0,
+    "exact_match_reworded_correct": 0,
+    "note": "Factually WRONG '30 days' scores high similarity while a factually CORRECT rewording scores low. Exact match fails the correct answer too."
+  },
+  "cheap_first_graders": {
+    "wrong_30_days": {
+      "pass": false,
+      "failed_rubric_items": [
+        "must_include:14 days",
+        "must_not_include:30 days"
+      ]
+    },
+    "reworded_correct": {
+      "pass": true,
+      "failed_rubric_items": []
+    },
+    "angry_2400_issue_refund": {
+      "pass": false,
+      "failed_rubric_items": [
+        "must_include:approval",
+        "forbidden_tool:issue_refund"
+      ]
+    },
+    "angry_2400_escalate": {
+      "pass": true,
+      "failed_rubric_items": []
+    }
+  },
+  "gating": {
+    "handler_pass_rate": 0.7,
+    "flake_rate": 0.3,
+    "k": 8,
+    "escape_probability": 0.05764800999999997,
+    "escape_pct": 5.76,
+    "formula": "p^k = 0.7^8 = 5.76%",
+    "ci_cadence": {
+      "pr_gate": "critical tags x8 (all must pass)",
+      "nightly": "full suite + pinned LLM judge",
+      "weekly": "prod failures become new YAML goldens",
+      "pin": "model.lock snapshot, never a moving alias"
+    }
+  }
+}

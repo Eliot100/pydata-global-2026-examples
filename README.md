@@ -1,0 +1,79 @@
+# PyData Global 2026 — Verified DS & NLP Hackathon Examples
+
+Runnable, **verified** two-level examples inspired by PyData Global 2026 talks:
+
+- **Level 1 — Toy** (`level1_toy.py`): a small, self-contained demonstration of the core idea.
+- **Level 2 — Deep Dive** (`level2_deep_dive.py`): the same idea applied to real open-source data
+  (GSM8K, NYC TLC taxi trips, AG News, GSS, Hillstrom RCT, IBM Telco churn, …).
+
+Each row folder contains the two scripts, an `artifacts/` folder with the verified outputs
+(`level1_summary.json`, `level2_metrics.json`, and a chart PNG), and a `slide_plan.md`
+describing the slides built from those results.
+
+The talk index is in [`pydata_videos.csv`](pydata_videos.csv) / [`pydata_videos.xlsx`](pydata_videos.xlsx),
+and the slide deck is [`pydata-nlp-deck.html`](pydata-nlp-deck.html) (single offline HTML file — download and open in a browser).
+
+## Batch 1 (Rows 1–10)
+
+Overview: [`batch1/SLIDE_PLAN_BATCH1.md`](batch1/SLIDE_PLAN_BATCH1.md) · manifest: [`batch1/manifest.json`](batch1/manifest.json)
+
+| Row | Topic | Folder | Level 1 | Level 2 | Slide plan |
+|---|---|---|---|---|---|
+| 1 | Silent measurement bugs in LLM eval & telemetry | [row_01_silent_measurement_bugs](batch1/row_01_silent_measurement_bugs) | [level1_toy.py](batch1/row_01_silent_measurement_bugs/level1_toy.py) | [level2_deep_dive.py](batch1/row_01_silent_measurement_bugs/level2_deep_dive.py) | [slide_plan.md](batch1/row_01_silent_measurement_bugs/slide_plan.md) |
+| 2 | Turning a Python bottleneck into a Rust module (Levenshtein) | [row_02_python_to_rust_levenshtein](batch1/row_02_python_to_rust_levenshtein) | [level1_toy.py](batch1/row_02_python_to_rust_levenshtein/level1_toy.py) | [level2_deep_dive.py](batch1/row_02_python_to_rust_levenshtein/level2_deep_dive.py) | [slide_plan.md](batch1/row_02_python_to_rust_levenshtein/slide_plan.md) |
+| 3 | The database is not your data lake | [row_03_database_vs_datalake](batch1/row_03_database_vs_datalake) | [level1_toy.py](batch1/row_03_database_vs_datalake/level1_toy.py) | [level2_deep_dive.py](batch1/row_03_database_vs_datalake/level2_deep_dive.py) | [slide_plan.md](batch1/row_03_database_vs_datalake/slide_plan.md) |
+| 4 | Lightweight provenance for large-scale ML experiments | [row_04_lightweight_ml_provenance](batch1/row_04_lightweight_ml_provenance) | [level1_toy.py](batch1/row_04_lightweight_ml_provenance/level1_toy.py) | [level2_deep_dive.py](batch1/row_04_lightweight_ml_provenance/level2_deep_dive.py) | [slide_plan.md](batch1/row_04_lightweight_ml_provenance/slide_plan.md) |
+| 5 | Accurate predictions, wrong decisions | [row_05_causal_vs_observational](batch1/row_05_causal_vs_observational) | [level1_toy.py](batch1/row_05_causal_vs_observational/level1_toy.py) | [level2_deep_dive.py](batch1/row_05_causal_vs_observational/level2_deep_dive.py) | [slide_plan.md](batch1/row_05_causal_vs_observational/slide_plan.md) |
+| 6 | Beyond trend lines — Bayesian period–cohort models with PyMC | [row_06_bayesian_period_cohort](batch1/row_06_bayesian_period_cohort) | [level1_toy.py](batch1/row_06_bayesian_period_cohort/level1_toy.py) | [level2_deep_dive.py](batch1/row_06_bayesian_period_cohort/level2_deep_dive.py) | [slide_plan.md](batch1/row_06_bayesian_period_cohort/slide_plan.md) |
+| 7 | Counting what you can't keep — LLM telemetry sketches | [row_07_llm_telemetry_sketches](batch1/row_07_llm_telemetry_sketches) | [level1_toy.py](batch1/row_07_llm_telemetry_sketches/level1_toy.py) | [level2_deep_dive.py](batch1/row_07_llm_telemetry_sketches/level2_deep_dive.py) | [slide_plan.md](batch1/row_07_llm_telemetry_sketches/slide_plan.md) |
+| 8 | Build, trace, and evaluate a personalized shopping agent | [row_08_shopping_agent_eval](batch1/row_08_shopping_agent_eval) | [level1_toy.py](batch1/row_08_shopping_agent_eval/level1_toy.py) | [level2_deep_dive.py](batch1/row_08_shopping_agent_eval/level2_deep_dive.py) | [slide_plan.md](batch1/row_08_shopping_agent_eval/slide_plan.md) |
+| 9 | What your uplift curve isn't telling you | [row_09_uplift_diagnostics](batch1/row_09_uplift_diagnostics) | [level1_toy.py](batch1/row_09_uplift_diagnostics/level1_toy.py) | [level2_deep_dive.py](batch1/row_09_uplift_diagnostics/level2_deep_dive.py) | [slide_plan.md](batch1/row_09_uplift_diagnostics/slide_plan.md) |
+| 10 | Eval-as-code — the test harness your LLM system needed yesterday | [row_10_eval_as_code](batch1/row_10_eval_as_code) | [level1_toy.py](batch1/row_10_eval_as_code/level1_toy.py) | [level2_deep_dive.py](batch1/row_10_eval_as_code/level2_deep_dive.py) | [slide_plan.md](batch1/row_10_eval_as_code/slide_plan.md) |
+
+`batch1/row_09_uplift_curve/` is an earlier run of Row 9 (same scripts, slightly different artifact numbers); `row_09_uplift_diagnostics/` is the canonical one used by the slides.
+
+## Batch 2 (Rows 11–13 so far)
+
+| Row | Topic | Folder | Level 1 | Level 2 | Slide plan |
+|---|---|---|---|---|---|
+| 11 | Beyond hello world — gRPC in Python for real systems | [row_11_grpc_real_systems](batch2/row_11_grpc_real_systems) | [level1_toy.py](batch2/row_11_grpc_real_systems/level1_toy.py) | [level2_deep_dive.py](batch2/row_11_grpc_real_systems/level2_deep_dive.py) | [slide_plan.md](batch2/row_11_grpc_real_systems/slide_plan.md) |
+| 12 | Silent wrong results — a Spark storage-partitioned join bug | [row_12_spark_spj_bug](batch2/row_12_spark_spj_bug) | [level1_toy.py](batch2/row_12_spark_spj_bug/level1_toy.py) | [level2_deep_dive.py](batch2/row_12_spark_spj_bug/level2_deep_dive.py) | [slide_plan.md](batch2/row_12_spark_spj_bug/slide_plan.md) |
+| 13 | How AI agents work in a data scientist's workflow | [row_13_ai_agents_ds_workflow](batch2/row_13_ai_agents_ds_workflow) | [level1_toy.py](batch2/row_13_ai_agents_ds_workflow/level1_toy.py) | [level2_deep_dive.py](batch2/row_13_ai_agents_ds_workflow/level2_deep_dive.py) | [slide_plan.md](batch2/row_13_ai_agents_ds_workflow/slide_plan.md) |
+
+Rows 14–16 will be added when they are finished and verified.
+
+## Setup
+
+```bash
+git clone https://github.com/Eliot100/pydata-global-2026-examples.git
+cd pydata-global-2026-examples
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Verified with Python 3.12.
+
+## Run
+
+```bash
+cd batch1/row_01_silent_measurement_bugs
+python level1_toy.py
+python level2_deep_dive.py
+```
+
+Outputs are written to the row's `artifacts/` folder.
+
+### Notes
+
+- **Data cache path.** The Level 2 scripts cache downloaded datasets in `/workspace/pydata-hackathon/data`
+  (hard-coded). Either create that folder (`mkdir -p /workspace/pydata-hackathon/data`) or change the
+  `DATA` / `CACHE` path near the top of the script to a folder of your choice.
+  Cached raw datasets, generated `.parquet` / `.sqlite` / `.duckdb` files and build outputs are not committed; the scripts download or regenerate them.
+- **Row 2 (Rust).** Build the extension first:
+  ```bash
+  pip install maturin
+  cd batch1/row_02_python_to_rust_levenshtein/rust_lev && maturin develop --release
+  ```
+- **Row 12 (Spark).** Needs a local Java runtime (Java 17+).
+- **Optional GPU / local-LLM scripts** (`gpu_local_llm_eval.py`, `gpu_local_judge_eval.py` in Rows 8 and 10) expect a local OpenAI-compatible server such as Ollama.

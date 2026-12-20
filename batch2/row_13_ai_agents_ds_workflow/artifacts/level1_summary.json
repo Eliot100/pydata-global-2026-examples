@@ -1,0 +1,143 @@
+{
+  "talk": "Maksym Bilychenko \u2014 How AI Agents Work in a Data Scientist's Workflow",
+  "video": "https://www.youtube.com/watch?v=h9dCOvHOv8A",
+  "seed": 2026,
+  "why_ds_is_harder_for_agents": [
+    "ambiguous \u2014 one question, several correct answers",
+    "hard to verify \u2014 the query runs, the number is clean, the meaning is wrong",
+    "messy \u2014 three definitions of the same word in three tables"
+  ],
+  "verification_tax": {
+    "before_ai": {
+      "analysis": 0.7,
+      "verification": 0.3
+    },
+    "with_agents": {
+      "analysis": 0.2,
+      "verification": 0.8
+    }
+  },
+  "trap1_semantic_ambiguity_text_to_sql": {
+    "question": "Show me the churn rate for first quarter 2026.",
+    "icl_schema_semantic_error_share": 0.82,
+    "sql_errors": 0,
+    "agent_returned": {
+      "definition": "strict_logo_counting_reactivations",
+      "churn_rate": 0.063,
+      "churn_rate_pct": 6.3,
+      "talk_example_pct": 6.3,
+      "assumptions_stated": false
+    },
+    "three_legal_definitions": {
+      "strict_logo_counting_reactivations": {
+        "churn_rate": 0.063,
+        "churn_rate_pct": 6.3
+      },
+      "reactivation_90d_excluded": {
+        "churn_rate": 0.045,
+        "churn_rate_pct": 4.5
+      },
+      "trial_included": {
+        "churn_rate": 0.0884,
+        "churn_rate_pct": 8.84
+      }
+    },
+    "spread_pp": 4.34,
+    "mdl_contract": {
+      "path": "/workspace/pydata-hackathon/batch2/row_13_ai_agents_ds_workflow/artifacts/saas_churn.mdl.yaml",
+      "engine": "wren_ai",
+      "pinned_metric": "q1_2026_logo_churn_rate",
+      "assumptions": {
+        "include_trials": false,
+        "count_90d_reactivation_as_churn": false,
+        "revenue_weighted": false
+      },
+      "pinned_churn_rate": 0.045,
+      "pinned_churn_rate_pct": 4.5,
+      "agent_matches_pin": false
+    }
+  },
+  "trap2_reverse_causation_notebook_agent": {
+    "n_customers": 4000,
+    "n_contacted_support": 1000,
+    "n_cancel_path_tickets": 280,
+    "notebook_agent": {
+      "finding": "Customers who contacted support are 3.5\u00d7 more likely to churn. Recommend investing in support quality and response time.",
+      "churn_rate_contacted": 0.352,
+      "churn_rate_not_contacted": 0.1,
+      "risk_ratio": 3.5199999999999996,
+      "talk_example_rr": 3.5
+    },
+    "causal_audit": {
+      "mechanism": "The only way to cancel is to contact support; cancel-path tickets are reverse causation, not a support-quality effect.",
+      "churn_rate_product_tickets": 0.1,
+      "churn_rate_no_ticket": 0.1,
+      "risk_ratio_excluding_cancel_path": 1.0,
+      "spurious_effect_removed": true
+    }
+  },
+  "trap3_target_leakage_automl": {
+    "n": 3500,
+    "churn_rate": 0.42742857142857144,
+    "holdout": 0.3,
+    "unsupervised_agent_automl": {
+      "features": [
+        "tenure_months",
+        "mrr",
+        "n_product_tickets",
+        "usage_drop",
+        "plan_monthly",
+        "post_churn_winback_flag",
+        "exit_survey_nps"
+      ],
+      "holdout_roc_auc": 0.9919769945413917,
+      "prompt": "Optimize churn prediction. Maximize AUC.",
+      "minutes_claimed": 5
+    },
+    "human_plus_ai_leakage_free": {
+      "features": [
+        "tenure_months",
+        "mrr",
+        "n_product_tickets",
+        "usage_drop",
+        "plan_monthly"
+      ],
+      "holdout_roc_auc": 0.8346056498263843
+    },
+    "leakage_validator": {
+      "snapshot": "2026-01-01",
+      "n_flags": 2,
+      "caught": true,
+      "flags": [
+        {
+          "feature": "post_churn_winback_flag",
+          "univariate_auc": 0.9302,
+          "feature_as_of": "2026-04-15",
+          "snapshot": "2026-01-01",
+          "temporal_leak": true,
+          "single_feature_auc_ge_0.90": true
+        },
+        {
+          "feature": "exit_survey_nps",
+          "univariate_auc": 0.8606,
+          "feature_as_of": "2026-04-20",
+          "snapshot": "2026-01-01",
+          "temporal_leak": true,
+          "single_feature_auc_ge_0.90": false
+        }
+      ],
+      "rule": "Flag a column if feature_as_of > snapshot (temporal leak) OR univariate ROC-AUC >= 0.90 (single-feature leakage screen)."
+    },
+    "production_safe": true
+  },
+  "mitigations": [
+    "Wren AI MDL semantic layer in front of the LLM",
+    "plan mode + forced assumption lists",
+    "deterministic validators beside the LLM",
+    "separate verifier agent",
+    "golden-set checks",
+    "pull-based knowledge index (unwritten Slack rules)",
+    "versioned skills re-evaluated when the frontier model changes"
+  ],
+  "speaker_token_cost_usd": 20
+}

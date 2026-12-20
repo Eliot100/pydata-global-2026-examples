@@ -1,0 +1,1 @@
+{"attempt": "1", "git_commit": "abc1234", "image_digest": "sha256:toy", "inputs": ["s3://run-data/run_retry/train/2/train.parquet"], "metrics": {}, "outputs": ["s3://run-data/run_retry/register/1/model.bin"], "run_id": "run_retry", "status": "success", "task": "register", "timestamp": "2026-05-10T12:00:00Z"}

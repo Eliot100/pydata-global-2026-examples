@@ -1,0 +1,33 @@
+{
+  "pinned_at": "2026-12-20",
+  "system_under_test": {
+    "provider": "openai",
+    "model": "gpt-4.1-2025-04-14",
+    "temperature": 0,
+    "note": "Temperature 0 is a mood, not a guarantee. Pin a dated snapshot, never an alias."
+  },
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "note": "Different model family than the system under test; name the failed rubric item."
+  },
+  "eval_libraries": {
+    "deepeval": "0.21.0",
+    "ragas": "0.2.0",
+    "lm_eval": "0.4.8"
+  },
+  "retirements_watched": [
+    {
+      "date": "2025-10-23",
+      "what": "OpenAI older-model batch shutdown"
+    },
+    {
+      "date": "2025-11-30",
+      "what": "OpenAI Evals dashboard API and grader shutdown"
+    },
+    {
+      "date": "2025-12-11",
+      "what": "GPT-5 / mini / nano / pro / o3 / o3-pro retire"
+    }
+  ]
+}

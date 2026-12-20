@@ -1,0 +1,175 @@
+{
+  "talk": "Palak Jain & Stuti Jain \u2014 Beyond Hello World: gRPC in Python for Real Systems",
+  "video": "https://www.youtube.com/watch?v=Z50D11DbpPI",
+  "libraries": {
+    "grpcio": "1.86.1",
+    "protobuf": "7.37.1"
+  },
+  "pitfall1_schema_evolution": {
+    "rule": "Field numbers are forever",
+    "visitor_count_v1": 42000,
+    "v1_wire_hex": "0890c802",
+    "v1_wire_bytes": 4,
+    "broken_v2_reused_field_1_as": "string",
+    "broken_v2_value": "",
+    "broken_v2_exception": null,
+    "silent_data_loss": true,
+    "safe_v2_kept_field_1": 42000,
+    "safe_v2_new_field_2": "",
+    "reserved_field_numbers": [
+      1
+    ],
+    "reserved_names": [
+      "visitor_count"
+    ],
+    "reserved_parse_exception": null
+  },
+  "pitfall2_deadlines": {
+    "rule": "Bound the wait",
+    "grpc_default_deadline": null,
+    "server_sleep_s": 2.5,
+    "client_timeout_s": 0.25,
+    "status": "DEADLINE_EXCEEDED",
+    "details": "Deadline Exceeded",
+    "client_waited_s": 0.2527,
+    "failed_fast": true,
+    "retry": {
+      "budget_s": 0.45,
+      "attempt_timeout_s": 0.12,
+      "n_attempts": 4,
+      "exhausted": true,
+      "attempts": [
+        {
+          "timeout_s": 0.12,
+          "dt_s": 0.12241726998763625,
+          "status": "DEADLINE_EXCEEDED"
+        },
+        {
+          "timeout_s": 0.12,
+          "dt_s": 0.12306165299378335,
+          "status": "DEADLINE_EXCEEDED"
+        },
+        {
+          "timeout_s": 0.12,
+          "dt_s": 0.12238872100715525,
+          "status": "DEADLINE_EXCEEDED"
+        },
+        {
+          "timeout_s": 0.08210252899443732,
+          "dt_s": 0.08407640400400851,
+          "status": "DEADLINE_EXCEEDED"
+        }
+      ]
+    },
+    "note": "DEADLINE_EXCEEDED returns control to Python so we can fail fast or degrade; it is not proof the server failed."
+  },
+  "pitfall3_streaming_memory": {
+    "rule": "Every buffer needs a bound",
+    "chunk_bytes": 98304,
+    "n_chunks": 16,
+    "payload_bytes": 1572864,
+    "unbounded_peak_bytes": 1685664,
+    "bounded_peak_bytes": 510774,
+    "bounded_maxsize": 4,
+    "unbounded_curve_bytes": [
+      411034,
+      509363,
+      608364,
+      706733,
+      803636,
+      902036,
+      1000405,
+      1098807,
+      1197176,
+      1295640,
+      1394009,
+      1492411,
+      1590780,
+      1590780,
+      1590780,
+      1685664
+    ],
+    "bounded_curve_bytes": [
+      412246,
+      510614,
+      510679,
+      510679,
+      510743,
+      510774,
+      510774,
+      510774,
+      510774,
+      510774,
+      510774,
+      510774,
+      510774,
+      510774,
+      510774,
+      510774
+    ],
+    "unbounded_grows_linearly": true,
+    "bounded_process_and_release": true,
+    "http2_flow_control_bounds_app_queue": false
+  },
+  "pitfall4_fork": {
+    "rule": "A channel belongs to its process",
+    "inherited_channel": {
+      "outcome": "error",
+      "returncode": 0,
+      "payload": {
+        "parent_rpc_ok": true,
+        "first_stream_token": "tok-0",
+        "parent_threads": 14,
+        "outcome": "error",
+        "child_exited": true,
+        "child_msg": "child_threads=10\nINHERITED_STREAM_FAIL _MultiThreadedRendezvous code=CANCELLED <_MultiThreadedRendezvous of RPC that terminated with:\n\tstatus = StatusCode.CANCELLED\n\tdetails = \"Stream removed (Closed on fork)\"\n\tdebug_error_string = \"CANCELLED:Stream removed\nINHERITED_ECHO_OK b'\\x08\\x01\\x10\\x08'"
+      },
+      "stderr_tail": "I1220 01:53:23.655723 1251497 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers\n/workspace/pydata-hackathon/batch2/row_11_grpc_real_systems/level1_toy.py:430: DeprecationWarning: This process (pid=1251497) is multi-threaded, use of fork() may lead to deadlocks in the child.\n  pid = os.fork()\n"
+    },
+    "inherited_is_unsafe": true,
+    "inherited_failed_or_hung": true,
+    "fork_first": {
+      "outcome": "ok",
+      "returncode": 0,
+      "payload": {
+        "workers": [
+          {
+            "n": 11,
+            "ok": true,
+            "pid": 1251555
+          },
+          {
+            "n": 12,
+            "ok": true,
+            "pid": 1251574
+          },
+          {
+            "n": 13,
+            "ok": true,
+            "pid": 1251593
+          },
+          {
+            "n": 14,
+            "ok": true,
+            "pid": 1251555
+          },
+          {
+            "n": 15,
+            "ok": true,
+            "pid": 1251574
+          },
+          {
+            "n": 16,
+            "ok": true,
+            "pid": 1251555
+          }
+        ],
+        "all_ok": true
+      },
+      "stderr_tail": "I1220 01:53:23.975350 1251543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers\nI1220 01:53:23.977064 1251543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers\nI1220 01:53:23.978533 1251543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers\n"
+    },
+    "fork_first_all_ok": true,
+    "note": "The child inherits the Python channel object but not gRPC-core C threads. Fork support may skip handlers when those threads are busy, so an inherited channel can hang or error. Fork first, then create a fresh channel per worker."
+  },
+  "runtime_s": 2.317
+}

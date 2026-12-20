@@ -1,0 +1,62 @@
+# Wren AI–compatible Modeling Definition Language (MDL) contract.
+# Transcript said "Rain AI"; the open-source project is Wren AI
+# (https://github.com/Canner/WrenAI) — text-to-SQL over a semantic layer.
+name: saas_q1_2026_churn
+engine: wren_ai
+catalog: memory
+schema: main
+version: "1.0"
+models:
+  - name: accounts
+    table_reference: {catalog: memory, schema: main, table: accounts}
+    primary_key: account_id
+    columns:
+      - {name: account_id, type: INTEGER, is_primary_key: true}
+      - {name: is_paid, type: BOOLEAN}
+      - {name: active_on_2026_01_01, type: BOOLEAN}
+      - {name: plan, type: VARCHAR}
+  - name: churn_events
+    table_reference: {catalog: memory, schema: main, table: churn_events}
+    primary_key: account_id
+    columns:
+      - {name: account_id, type: INTEGER, is_primary_key: true}
+      - {name: cancelled_at, type: DATE}
+      - {name: reactivated_at, type: DATE}
+      - {name: was_trial, type: BOOLEAN}
+relationships:
+  - name: accounts_churn_events
+    models: [accounts, churn_events]
+    join_type: LEFT
+    condition: accounts.account_id = churn_events.account_id
+metrics:
+  - name: q1_2026_logo_churn_rate
+    pinned: true
+    unit: logo
+    grain: account
+    window: Q1-2026
+    base_object: accounts
+    description: >
+      Paid logo churn for Q1 2026. A paid account active on 2026-01-01 that
+      cancelled in [2026-01-01, 2026-04-01) AND did not reactivate within 90
+      days, divided by paid accounts active on 2026-01-01. Trials excluded.
+      Reactivation within 90 days is NOT counted as churn.
+    assumptions:
+      include_trials: false
+      count_90d_reactivation_as_churn: false
+      revenue_weighted: false
+    sql: |
+      SELECT
+        COUNT(*) FILTER (
+          WHERE a.is_paid
+            AND a.active_on_2026_01_01
+            AND c.cancelled_at >= DATE '2026-01-01'
+            AND c.cancelled_at <  DATE '2026-04-01'
+            AND (c.reactivated_at IS NULL
+                 OR c.reactivated_at > c.cancelled_at + INTERVAL 90 DAY)
+        )::DOUBLE
+        / NULLIF(COUNT(*) FILTER (
+            WHERE a.is_paid AND a.active_on_2026_01_01
+          ), 0)
+        AS churn_rate
+      FROM accounts a
+      LEFT JOIN churn_events c USING (account_id)

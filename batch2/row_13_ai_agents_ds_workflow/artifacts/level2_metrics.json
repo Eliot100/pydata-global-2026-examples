@@ -1,0 +1,605 @@
+{
+  "talk": "Maksym Bilychenko \u2014 How AI Agents Work in a Data Scientist's Workflow",
+  "video": "https://www.youtube.com/watch?v=h9dCOvHOv8A",
+  "source": {
+    "dataset": "IBM Telco Customer Churn",
+    "n_rows": 7043,
+    "n_churned": 1869,
+    "churn_rate": 0.2653698707936959,
+    "n_columns": 21,
+    "path": "/workspace/pydata-hackathon/data/row13_telco_churn.csv",
+    "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
+  },
+  "pillar_a_semantic_layer": {
+    "n": 7043,
+    "n_churned": 1869,
+    "sql_errors": 0,
+    "definitions": {
+      "all_customers": {
+        "churn_rate": 0.2653698707936959,
+        "churn_rate_pct": 26.54
+      },
+      "mature_tenure_ge_6": {
+        "churn_rate": 0.19834273624823695,
+        "churn_rate_pct": 19.83
+      },
+      "recurring_contract": {
+        "churn_rate": 0.06755050505050506,
+        "churn_rate_pct": 6.76
+      },
+      "revenue_weighted_mrr": {
+        "churn_rate": 0.3050335155528208,
+        "churn_rate_pct": 30.5
+      }
+    },
+    "spread_pp": 23.75,
+    "ratio_max_min": 4.515636342389422,
+    "unverified_agent": {
+      "reported_as": "the churn rate",
+      "definition_used": "mature_tenure_ge_6",
+      "churn_rate": 0.19834273624823695,
+      "churn_rate_pct": 19.83,
+      "assumptions_stated": false
+    },
+    "mdl_contract": {
+      "path": "/workspace/pydata-hackathon/batch2/row_13_ai_agents_ds_workflow/artifacts/telco_churn.mdl.yaml",
+      "engine": "wren_ai",
+      "pinned_metric": "customer_logo_churn_rate",
+      "assumptions": {
+        "include_trials": false,
+        "tenure_min_months": 0,
+        "contract_filter": null,
+        "revenue_weighted": false
+      },
+      "pinned_churn_rate": 0.2653698707936959,
+      "pinned_churn_rate_pct": 26.54,
+      "golden_rate": 0.2653698707936959,
+      "agent_matches_pin": false
+    }
+  },
+  "pillar_b_confounding_reverse_causation": {
+    "fiber_optic": {
+      "crude": {
+        "n_exposed": 3096,
+        "n_unexposed": 3947,
+        "rate_exposed": 0.4189276485788114,
+        "rate_unexposed": 0.14492019255130478,
+        "risk_ratio": 2.890747253392602,
+        "odds_ratio": 4.253892994165367,
+        "table": {
+          "a": 1297,
+          "b": 1799,
+          "c": 572,
+          "d": 3375
+        }
+      },
+      "mh_by_contract": {
+        "mantel_haenszel_or": 3.1710988967382687,
+        "mantel_haenszel_rr": 2.0588476441390093,
+        "strata": [
+          {
+            "n_exposed": 2128,
+            "n_unexposed": 1747,
+            "rate_exposed": 0.5460526315789473,
+            "rate_unexposed": 0.28219805380652546,
+            "risk_ratio": 1.9349978648446675,
+            "odds_ratio": 3.0597054413969484,
+            "table": {
+              "a": 1162,
+              "b": 966,
+              "c": 493,
+              "d": 1254
+            },
+            "stratum": "Month-to-month",
+            "n": 3875
+          },
+          {
+            "n_exposed": 539,
+            "n_unexposed": 934,
+            "rate_exposed": 0.19294990723562153,
+            "rate_unexposed": 0.06638115631691649,
+            "risk_ratio": 2.9066969896462984,
+            "odds_ratio": 3.3625509825732296,
+            "table": {
+              "a": 104,
+              "b": 435,
+              "c": 62,
+              "d": 872
+            },
+            "stratum": "One year",
+            "n": 1473
+          },
+          {
+            "n_exposed": 429,
+            "n_unexposed": 1266,
+            "rate_exposed": 0.07226107226107226,
+            "rate_unexposed": 0.013428120063191154,
+            "risk_ratio": 5.381324557795145,
+            "odds_ratio": 5.722583505764114,
+            "table": {
+              "a": 31,
+              "b": 398,
+              "c": 17,
+              "d": 1249
+            },
+            "stratum": "Two year",
+            "n": 1695
+          }
+        ]
+      },
+      "note": "Fiber crude OR is inflated by month-to-month mix."
+    },
+    "electronic_check": {
+      "crude": {
+        "n_exposed": 2365,
+        "n_unexposed": 4678,
+        "rate_exposed": 0.4528541226215645,
+        "rate_unexposed": 0.17058572039333048,
+        "risk_ratio": 2.654701235117392,
+        "odds_ratio": 4.024241438216872,
+        "table": {
+          "a": 1071,
+          "b": 1294,
+          "c": 798,
+          "d": 3880
+        }
+      },
+      "mh_by_contract": {
+        "mantel_haenszel_or": 2.403957656060871,
+        "mantel_haenszel_rr": 1.690841579651067,
+        "strata": [
+          {
+            "n_exposed": 1850,
+            "n_unexposed": 2025,
+            "rate_exposed": 0.5372972972972972,
+            "rate_unexposed": 0.32641975308641974,
+            "risk_ratio": 1.646031810933475,
+            "odds_ratio": 2.396213610078188,
+            "table": {
+              "a": 994,
+              "b": 856,
+              "c": 661,
+              "d": 1364
+            },
+            "stratum": "Month-to-month",
+            "n": 3875
+          },
+          {
+            "n_exposed": 347,
+            "n_unexposed": 1126,
+            "rate_exposed": 0.1844380403458213,
+            "rate_unexposed": 0.0905861456483126,
+            "risk_ratio": 2.036051308131322,
+            "odds_ratio": 2.2703526640338114,
+            "table": {
+              "a": 64,
+              "b": 283,
+              "c": 102,
+              "d": 1024
+            },
+            "stratum": "One year",
+            "n": 1473
+          },
+          {
+            "n_exposed": 168,
+            "n_unexposed": 1527,
+            "rate_exposed": 0.07738095238095238,
+            "rate_unexposed": 0.022920759659463,
+            "risk_ratio": 3.3760204081632654,
+            "odds_ratio": 3.5752995391705067,
+            "table": {
+              "a": 13,
+              "b": 155,
+              "c": 35,
+              "d": 1492
+            },
+            "stratum": "Two year",
+            "n": 1695
+          }
+        ]
+      },
+      "note": "Electronic check tracks month-to-month billing."
+    },
+    "tech_support_no_addon": {
+      "crude": {
+        "n_exposed": 3473,
+        "n_unexposed": 3570,
+        "rate_exposed": 0.4163547365390153,
+        "rate_unexposed": 0.11848739495798319,
+        "risk_ratio": 3.5139158615704127,
+        "odds_ratio": 5.30726679192602,
+        "table": {
+          "a": 1446,
+          "b": 2027,
+          "c": 423,
+          "d": 3147
+        }
+      },
+      "mh_by_contract": {
+        "mantel_haenszel_or": 2.702529046034676,
+        "mantel_haenszel_rr": 1.9373044503102137,
+        "strata": [
+          {
+            "n_exposed": 2680,
+            "n_unexposed": 1195,
+            "rate_exposed": 0.503731343283582,
+            "rate_unexposed": 0.25523012552301255,
+            "risk_ratio": 1.9736359187668215,
+            "odds_ratio": 2.9619129791692345,
+            "table": {
+              "a": 1350,
+              "b": 1330,
+              "c": 305,
+              "d": 890
+            },
+            "stratum": "Month-to-month",
+            "n": 3875
+          },
+          {
+            "n_exposed": 557,
+            "n_unexposed": 916,
+            "rate_exposed": 0.14721723518850988,
+            "rate_unexposed": 0.09170305676855896,
+            "risk_ratio": 1.605368898008036,
+            "odds_ratio": 1.709874686716792,
+            "table": {
+              "a": 82,
+              "b": 475,
+              "c": 84,
+              "d": 832
+            },
+            "stratum": "One year",
+            "n": 1473
+          },
+          {
+            "n_exposed": 236,
+            "n_unexposed": 1459,
+            "rate_exposed": 0.059322033898305086,
+            "rate_unexposed": 0.023303632625085675,
+            "risk_ratio": 2.5456131605184447,
+            "odds_ratio": 2.6430842607313196,
+            "table": {
+              "a": 14,
+              "b": 222,
+              "c": 34,
+              "d": 1425
+            },
+            "stratum": "Two year",
+            "n": 1695
+          }
+        ]
+      },
+      "note": "TechSupport='No' is a paid add-on flag, not a ticket. Crude RR \u2248 3.51\u00d7 \u2014 the same number a notebook agent quotes for contacting support. Stratifying by Contract shrinks the OR."
+    },
+    "cancel_path_support_tickets": {
+      "grounding": "real Telco Churn labels; synthetic tickets (no native ticket table)",
+      "p_cancel_path_given_churn": 0.63,
+      "p_genuine_ticket": 0.4,
+      "n_contacted": 3521,
+      "n_cancel_path": 1177,
+      "crude": {
+        "n_exposed": 3521,
+        "n_unexposed": 3522,
+        "rate_exposed": 0.4143709173530247,
+        "rate_unexposed": 0.11641113003975014,
+        "risk_ratio": 3.5595472461398856,
+        "odds_ratio": 5.370594497409572,
+        "table": {
+          "a": 1459,
+          "b": 2062,
+          "c": 410,
+          "d": 3112
+        }
+      },
+      "product_tickets_only": {
+        "n_exposed": 2815,
+        "n_unexposed": 4228,
+        "rate_exposed": 0.2674955595026643,
+        "rate_unexposed": 0.2639545884578997,
+        "risk_ratio": 1.0134150766821368,
+        "odds_ratio": 1.0183139868381257,
+        "table": {
+          "a": 753,
+          "b": 2062,
+          "c": 1116,
+          "d": 3112
+        }
+      },
+      "notebook_agent_finding": "Customers who contacted support are 3.6\u00d7 more likely to churn. Recommend investing in support quality.",
+      "spurious_effect_removed": true
+    }
+  },
+  "pillar_c_automl_leakage": {
+    "n": 7043,
+    "n_splits": 5,
+    "unsupervised_agent_automl": {
+      "features": [
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges",
+        "SeniorCitizen",
+        "gender",
+        "Partner",
+        "Dependents",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "post_churn_winback_flag",
+        "exit_survey_nps",
+        "days_since_account_closed"
+      ],
+      "leakage_features": [
+        "post_churn_winback_flag",
+        "exit_survey_nps",
+        "days_since_account_closed"
+      ],
+      "roc_auc": {
+        "mean": 0.9961475181201715,
+        "std": 0.0016393218202851608,
+        "folds": [
+          0.9958678860213388,
+          0.9979436306802036,
+          0.9966467746518897,
+          0.9967465775601922,
+          0.993532721687233
+        ]
+      },
+      "note": "Prompt: maximize AUC. Agent uses columns filled after churn."
+    },
+    "human_plus_ai_lightgbm": {
+      "features": [
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges",
+        "SeniorCitizen",
+        "gender",
+        "Partner",
+        "Dependents",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod"
+      ],
+      "roc_auc": {
+        "mean": 0.8464797161120803,
+        "std": 0.015701397370822757,
+        "folds": [
+          0.8201335606706451,
+          0.8517541140303289,
+          0.8577901779947815,
+          0.8447034748934736,
+          0.8580172529711727
+        ]
+      }
+    },
+    "logistic_regression_baseline": {
+      "features": [
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges",
+        "SeniorCitizen",
+        "gender",
+        "Partner",
+        "Dependents",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod"
+      ],
+      "roc_auc": {
+        "mean": 0.8456440347153107,
+        "std": 0.015904857950701082,
+        "folds": [
+          0.818887080523909,
+          0.8527319228086492,
+          0.8588596967113591,
+          0.8438603307818835,
+          0.8538811427507524
+        ]
+      }
+    },
+    "single_feature_auc_screen": [
+      {
+        "feature": "post_churn_winback_flag",
+        "univariate_auc": 0.9202254843381826
+      },
+      {
+        "feature": "exit_survey_nps",
+        "univariate_auc": 0.8458972332130257
+      },
+      {
+        "feature": "days_since_account_closed",
+        "univariate_auc": 0.8392003748420664
+      },
+      {
+        "feature": "tenure",
+        "univariate_auc": 0.7398671755286289
+      },
+      {
+        "feature": "Contract",
+        "univariate_auc": 0.7391084533256065
+      },
+      {
+        "feature": "OnlineSecurity",
+        "univariate_auc": 0.6825213444263751
+      },
+      {
+        "feature": "TechSupport",
+        "univariate_auc": 0.6784374086756787
+      },
+      {
+        "feature": "TotalCharges",
+        "univariate_auc": 0.6503462284050618
+      }
+    ],
+    "leakage_feature_aucs": [
+      {
+        "feature": "post_churn_winback_flag",
+        "univariate_auc": 0.9202254843381826
+      },
+      {
+        "feature": "exit_survey_nps",
+        "univariate_auc": 0.8458972332130257
+      },
+      {
+        "feature": "days_since_account_closed",
+        "univariate_auc": 0.8392003748420664
+      }
+    ],
+    "leakage_screen_trip": true
+  },
+  "pillar_d_verifier_suite": {
+    "n_checks": 5,
+    "unverified_agent_passes": 0,
+    "agent_plus_verifier_passes": 5,
+    "label_shuffle": {
+      "n_perm": 3,
+      "n_splits": 3,
+      "mean_auc": 0.5005972810607627,
+      "std_auc": 0.010534946407783335,
+      "perms": [
+        0.5011689439338581,
+        0.5108347569457994,
+        0.48978814230263074
+      ],
+      "passes_null_band": true
+    },
+    "golden_set": {
+      "pass": true,
+      "cohorts": [
+        {
+          "name": "overall",
+          "expected": 0.2653698707936959,
+          "got": 0.2653698707936959,
+          "abs_delta": 0.0,
+          "pass": true
+        },
+        {
+          "name": "month_to_month",
+          "expected": 0.4270967741935484,
+          "got": 0.4270967741935484,
+          "abs_delta": 0.0,
+          "pass": true
+        },
+        {
+          "name": "two_year",
+          "expected": 0.02831858407079646,
+          "got": 0.02831858407079646,
+          "abs_delta": 0.0,
+          "pass": true
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": 1,
+        "name": "MDL semantic contract pin",
+        "unverified_agent": {
+          "pass": false,
+          "detail": "Reported 19.83% (mature tenure\u22656) as 'the' churn rate; pinned logo metric is 26.54%."
+        },
+        "agent_plus_verifier": {
+          "pass": true,
+          "detail": "Pinned customer_logo_churn_rate on the full grain; rejected the silent cohort swap."
+        }
+      },
+      {
+        "id": 2,
+        "name": "Single-feature leakage AUC screen > 0.90",
+        "unverified_agent": {
+          "pass": false,
+          "detail": "Shipped AutoML AUC=0.996 built on post-churn columns."
+        },
+        "agent_plus_verifier": {
+          "pass": true,
+          "detail": "Flagged post_churn_winback_flag=0.920, exit_survey_nps=0.846, days_since_account_closed=0.839; rejected the leaky pipeline."
+        }
+      },
+      {
+        "id": 3,
+        "name": "Label-shuffle null check",
+        "unverified_agent": {
+          "pass": false,
+          "detail": "Skipped. A 0.99 AUC was treated as self-certifying."
+        },
+        "agent_plus_verifier": {
+          "pass": true,
+          "detail": "Clean LightGBM on shuffled labels AUC=0.501 (null band 0.45\u20130.55)."
+        }
+      },
+      {
+        "id": 4,
+        "name": "Stratified confounding / reverse-causation check",
+        "unverified_agent": {
+          "pass": false,
+          "detail": "Customers who contacted support are 3.6\u00d7 more likely to churn. Recommend investing in support quality."
+        },
+        "agent_plus_verifier": {
+          "pass": true,
+          "detail": "Crude support RR=3.56\u00d7; product-tickets-only RR=1.01\u00d7 (cancel-path reverse causation)."
+        }
+      },
+      {
+        "id": 5,
+        "name": "Golden-set cohort invariant",
+        "unverified_agent": {
+          "pass": false,
+          "detail": "Agent 19.83% vs golden overall 26.54%."
+        },
+        "agent_plus_verifier": {
+          "pass": true,
+          "detail": "overall / month-to-month / two-year rates match the pin."
+        }
+      }
+    ],
+    "verification_tax": {
+      "before_ai": {
+        "analysis": 0.7,
+        "verification": 0.3,
+        "hours": 100
+      },
+      "with_agents": {
+        "analysis": 0.2,
+        "verification": 0.8
+      },
+      "speaker_token_cost_usd": 20
+    }
+  },
+  "artifacts": {
+    "figure": "/workspace/pydata-hackathon/batch2/row_13_ai_agents_ds_workflow/artifacts/row13_ai_agents_ds_workflow.png",
+    "mdl": "/workspace/pydata-hackathon/batch2/row_13_ai_agents_ds_workflow/artifacts/telco_churn.mdl.yaml"
+  },
+  "icl_schema_semantic_error_share": 0.82,
+  "libraries": [
+    "duckdb",
+    "lightgbm",
+    "scikit-learn",
+    "pyyaml",
+    "Wren AI MDL"
+  ]
+}

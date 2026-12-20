@@ -1,0 +1,1 @@
+{"attempt": "1", "git_commit": "7f3a1c0", "image_digest": "sha256:c1ea0001", "inputs": ["s3://run-data/run_07/combine/1/combined.json"], "metrics": {"n_test": "80", "n_train": "320"}, "outputs": ["s3://run-data/run_07/split/1/train.parquet", "s3://run-data/run_07/split/1/test.parquet"], "run_id": "run_07", "status": "success", "task": "split", "timestamp": "2026-05-11T11:08:00Z"}

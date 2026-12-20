@@ -1,0 +1,45 @@
+{
+  "token_accounting": {
+    "openai_naive": 2150,
+    "anthropic_naive": 150,
+    "billed_total": 2150,
+    "undercount": 2000,
+    "invariant": "billed_total == fresh + cache_read + output"
+  },
+  "silent_zero": {
+    "naive": 0.0,
+    "true": 0.3333333333333333,
+    "safe_on_float": "nan"
+  },
+  "truncated_cot_mnar": {
+    "naive_acc": 0.6666666666666666,
+    "fixed_acc": 0.3333333333333333,
+    "n_denom": 6
+  },
+  "bfcl_optional": {
+    "cm_before": [
+      [
+        4,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "cm_after": [
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "fn_before": 2,
+    "fn_after": 0,
+    "fp_before": 0,
+    "fp_after": 2
+  }
+}

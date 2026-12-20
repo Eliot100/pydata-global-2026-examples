@@ -1,0 +1,68 @@
+{
+  "talk": "Dmitry Orlyakov \u2014 Turning a Python Bottleneck into a Rust Module",
+  "n_queries": 500,
+  "n_candidates": 800,
+  "n_pairs": 400000,
+  "mean_len": 7.21076923076923,
+  "n_threads": 4,
+  "n_cpus": 8,
+  "rust_available": true,
+  "data": {
+    "cache_path": "/workspace/pydata-hackathon/data/row02_real_entities.json",
+    "urls": [
+      "https://raw.githubusercontent.com/first20hours/google-10000-english/master/google-10000-english-usa.txt"
+    ],
+    "count": 8895,
+    "n_used": 1300,
+    "sources": [
+      {
+        "url": "https://datasets-server.huggingface.co/rows?dataset=eriktks/conll2003&config=conll2003&split=test&offset=0&length=100",
+        "kind": "conll2003-ner",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://datasets-server.huggingface.co/rows?dataset=ag_news&config=default&split=test&offset=0&length=100",
+        "kind": "ag_news-title",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/first20hours/google-10000-english/master/google-10000-english-usa.txt",
+        "kind": "google-10000-english",
+        "n_added": 8895
+      }
+    ]
+  },
+  "timings_s": {
+    "python_two_row": 3.171825652010739,
+    "rust_pair_ffi": 0.10285724300774746,
+    "rust_batch_gil_detached": 0.08548675900965463,
+    "rust_batch_rayon": 0.023903043009340763,
+    "python_4threads": 3.235861983994255,
+    "rust_batch_4threads": 0.034159674993134104
+  },
+  "speedup_vs_python": {
+    "python_two_row": 1.0,
+    "rust_pair_ffi": 30.83716381326524,
+    "rust_batch_gil_detached": 37.103122036156755,
+    "rust_batch_rayon": 132.69547524853894,
+    "python_4threads": 0.9802104254445143,
+    "rust_batch_4threads": 92.85292241943922
+  },
+  "pairs_per_s": {
+    "python_two_row": 126110.33640718085,
+    "rust_pair_ffi": 3888885.1023342228,
+    "rust_batch_gil_detached": 4679087.201736413,
+    "rust_batch_rayon": 16734271.023303984,
+    "python_4threads": 123614.66650263357,
+    "rust_batch_4threads": 11709713.282705344
+  },
+  "parity": {
+    "full_checked": 1200000,
+    "full_mismatches": 0,
+    "shadow_frac": 0.01,
+    "shadow_checked": 4000,
+    "shadow_mismatches": 0
+  },
+  "flow_vs_loan": 3,
+  "import_fallback": null
+}

@@ -1,0 +1,37 @@
+name: ibm_telco_churn
+engine: wren_ai
+catalog: memory
+schema: main
+version: "1.0"
+models:
+  - name: telco
+    table_reference: {catalog: memory, schema: main, table: telco}
+    primary_key: customerID
+    columns:
+      - {name: customerID, type: VARCHAR, is_primary_key: true}
+      - {name: tenure, type: INTEGER}
+      - {name: Contract, type: VARCHAR}
+      - {name: MonthlyCharges, type: DOUBLE}
+      - {name: Churn, type: VARCHAR}
+metrics:
+  - name: customer_logo_churn_rate
+    pinned: true
+    unit: logo
+    grain: customer
+    description: >
+      Canonical customer-logo churn: COUNT(Churn='Yes') / COUNT(*) on the
+      FULL 7,043-row customer grain. Unweighted. No tenure filter, no
+      contract filter, not revenue-weighted.
+    assumptions:
+      include_trials: false
+      tenure_min_months: 0
+      contract_filter: null
+      revenue_weighted: false
+    golden_rate: 0.2653698707936959
+    sql: |
+      SELECT SUM(CASE WHEN Churn = 'Yes' THEN 1.0 ELSE 0.0 END) / COUNT(*)
+      FROM telco
+golden_cohorts:
+  - {name: overall, sql: "SELECT SUM(CASE WHEN Churn='Yes' THEN 1.0 ELSE 0.0 END)/COUNT(*) FROM telco", rate: 0.2653698707936959}
+  - {name: month_to_month, sql: "SELECT SUM(CASE WHEN Churn='Yes' THEN 1.0 ELSE 0.0 END)/COUNT(*) FROM telco WHERE Contract = 'Month-to-month'", rate: 0.4270967741935484}
+  - {name: two_year, sql: "SELECT SUM(CASE WHEN Churn='Yes' THEN 1.0 ELSE 0.0 END)/COUNT(*) FROM telco WHERE Contract = 'Two year'", rate: 0.02831858407079646}

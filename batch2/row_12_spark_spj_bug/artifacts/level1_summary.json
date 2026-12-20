@@ -1,0 +1,97 @@
+{
+  "talk": "Naveen Kumar Puppala - Silent Wrong Results - A Spark Join Correctness Bug - PyData Global 2026",
+  "video": "https://www.youtube.com/watch?v=bJZQSErRRio",
+  "jira": {
+    "original_report": "SPARK-54378",
+    "fix": "SPARK-55848",
+    "partial_clustering": "SPARK-42038",
+    "pre_join_fix": "SPARK-53074",
+    "nvidia_rapids": "P0 (cudf-spark #15329)",
+    "stackable": "shipped the patch in release notes"
+  },
+  "versions": {
+    "affected": [
+      "3.5.0-3.5.8",
+      "4.0.2"
+    ],
+    "affected_also_jira": [
+      "3.4.4",
+      "4.1.1"
+    ],
+    "fixed": [
+      "3.5.9",
+      "4.0.3",
+      "4.1.2",
+      "master/4.2.0"
+    ]
+  },
+  "configs": {
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.sources.v2.bucketing.partiallyClusteredDistribution.enabled": true
+  },
+  "toy": {
+    "n_distinct_order_ids": 500,
+    "n_buckets": 2,
+    "hot_order_id": 123,
+    "n_files_hot": 20,
+    "n_tasks_hot": 6,
+    "expected_distinct": 500,
+    "buggy_spj_distinct": 505,
+    "patched_spj_distinct": 500,
+    "spj_off_distinct": 500,
+    "duckdb_oracle_distinct": 500,
+    "phantom_duplicates": 5,
+    "error": null,
+    "warning": null,
+    "job_succeeded": true
+  },
+  "planner": {
+    "buggy": {
+      "spark_mode": "3.5.0-3.5.8 / 4.0.2 SPARK-54378",
+      "isPartiallyClustered_on_join_output": false,
+      "satisfies_ClusteredDistribution": true,
+      "exchange_before_distinct": false,
+      "plan": "HashAggregate DISTINCT order_id\n+- StoragePartitionedJoin(order_id)\n   :- BatchScan(orders, KeyGroupedPartitioning, partially clustered)\n   +- BatchScan(order_items, KeyGroupedPartitioning, partially clustered)"
+    },
+    "patched": {
+      "spark_mode": "3.5.9 / 4.0.3 / 4.1.2 SPARK-55848",
+      "isPartiallyClustered_on_join_output": true,
+      "satisfies_ClusteredDistribution": false,
+      "exchange_before_distinct": true,
+      "exchange_expr": "Exchange hashpartitioning(order_id, 200)",
+      "plan": "HashAggregate DISTINCT order_id\n+- Exchange hashpartitioning(order_id, 200)\n   +- StoragePartitionedJoin(order_id)\n      :- BatchScan(orders, KeyGroupedPartitioning, partially clustered)\n      +- BatchScan(order_items, KeyGroupedPartitioning, partially clustered)"
+    },
+    "plain_spj_no_dedup": {
+      "exchange_for_join_buggy": false,
+      "exchange_for_join_patched": false,
+      "join_rows_buggy": 1557,
+      "join_rows_patched": 1557,
+      "join_rows_duckdb": 1557,
+      "match": true,
+      "note": "Plain SPJ without downstream dedup still skips Exchange after SPARK-55848."
+    }
+  },
+  "groupby": {
+    "buggy_n_group_rows": 505,
+    "patched_n_group_rows": 500,
+    "oracle_n_group_rows": 500,
+    "buggy_hot_key_fragments": 6,
+    "patched_hot_key_fragments": 1,
+    "buggy_hot_fragment_counts": [
+      12.0,
+      12.0,
+      9.0,
+      9.0,
+      9.0,
+      9.0
+    ]
+  },
+  "differential": {
+    "optimization_on_vs_off_disagree": true,
+    "golden_assertion": "assert distinct == 500, never assert job.succeeded",
+    "version_bisect_flip": "count moves 500 -> 505 with no user code change on 3.5.0-3.5.8 / 4.0.2",
+    "laptop_scale_hides_bug": "if the hot key does not split, DISTINCT is accidentally correct"
+  },
+  "assertions_passed": true,
+  "pyspark_reproducer_path": "/workspace/pydata-hackathon/batch2/row_12_spark_spj_bug/artifacts/pyspark_4.0.2_vs_4.0.3_reproducer.py"
+}

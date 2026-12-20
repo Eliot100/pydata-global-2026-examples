@@ -1,0 +1,41 @@
+{
+  "n_weeks": 156,
+  "holdout_weeks": 52,
+  "seed": 42,
+  "true_ate_sales_per_dollar": -3.0,
+  "model1": {
+    "formula": "sales ~ price",
+    "holdout_r2": 0.4970263902553238,
+    "price_slope": 8.989573574140385,
+    "holdout_rmse": 24.64404352973871,
+    "decision": "raise prices (Veblen-like, WRONG)"
+  },
+  "model2": {
+    "formula": "sales ~ price + demand + cart_adds",
+    "holdout_r2": 0.9977969844512689,
+    "price_coef": 0.0486832515320328,
+    "holdout_price_coef": 0.09598312770529478,
+    "holdout_rmse": 1.6375010413578728,
+    "decision": "price barely matters (WRONG; mediator cart_adds blocks the indirect path)"
+  },
+  "scm": {
+    "equations": [
+      "demand ~ seasonality",
+      "discount ~ demand",
+      "price ~ base - discount",
+      "cart ~ price + demand",
+      "sales ~ cart + price + demand"
+    ],
+    "do_price_21_minus_20": -3.020313074964503,
+    "analytic_ate": -3.020313074964506,
+    "recovered": true
+  },
+  "structural_coefs": {
+    "demand_on_season": 22.06381983575951,
+    "discount_on_demand": -0.13983893222919408,
+    "price_on_discount": -1.027459213668281,
+    "cart_on_price": -2.018158386103077,
+    "sales_on_cart": 1.5206915114440298,
+    "sales_on_price_direct": 0.048683251532026274
+  }
+}

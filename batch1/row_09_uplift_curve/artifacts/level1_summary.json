@@ -1,0 +1,55 @@
+{
+  "talk": "Avik Basu & Beata Luczywek \u2014 What Your Uplift Curve Isn't Telling You",
+  "n_customers": 20000,
+  "n_holdout": 8000,
+  "seed": 42,
+  "arms": [
+    "control",
+    "discount",
+    "shipping",
+    "loyalty"
+  ],
+  "contact_cost_usd": 1.5,
+  "offer_costs": {
+    "discount": "20% of order",
+    "shipping": "$5 per order",
+    "loyalty": "5% of order"
+  },
+  "quadrants": {
+    "persuadable": "buy only with the offer \u2014 the only group worth contacting",
+    "sure_thing": "buy anyway \u2014 propensity models waste budget targeting them",
+    "lost_cause": "never buy \u2014 contact cost is pure waste",
+    "sleeping_dog": "buy unless contacted \u2014 outreach destroys revenue"
+  },
+  "holdout_type_share": {
+    "persuadable": 0.298,
+    "sure_thing": 0.2535,
+    "lost_cause": 0.28275,
+    "sleeping_dog": 0.16575
+  },
+  "propensity_top40_discount": {
+    "n_targeted": 3202,
+    "net_incremental_usd_per_customer": -0.587568216978473,
+    "share_persuadable": 0.34790755777638976,
+    "share_sure_thing": 0.6333541536539663,
+    "share_lost_cause": 0.0003123048094940662,
+    "share_sleeping_dog": 0.018425983760149905
+  },
+  "tlearner": {
+    "n_targeted": 2542,
+    "net_incremental_usd_per_customer": 6.614521231015951,
+    "share_persuadable": 0.937844217151849,
+    "share_sure_thing": 0.02753737214791503,
+    "share_lost_cause": 0.03461841070023604,
+    "share_sleeping_dog": 0.0,
+    "mean_predicted_tau_targeted": 20.646985060068875
+  },
+  "always_offer_net_incremental_usd_per_customer": {
+    "discount": -3.4378417121126796,
+    "shipping": -2.213313475999659,
+    "loyalty": -1.2929975536219465
+  },
+  "tlearner_beats_propensity": true,
+  "propensity_sure_thing_share_gt_tlearner": true,
+  "lesson": "Propensity ranks high-baseline sure-things and some sleeping dogs; the T-learner takes argmax_a tau_a(x) only if max tau > $1.50, else no_offer."
+}

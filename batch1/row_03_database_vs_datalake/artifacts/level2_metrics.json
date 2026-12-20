@@ -1,0 +1,203 @@
+{
+  "talk": "Sooraj TS - The Database Is Not Your Data Lake",
+  "sources": {
+    "trips": {
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "path": "/workspace/pydata-hackathon/data/yellow_tripdata_2024-01.parquet",
+      "bytes": 49961641,
+      "rows": 2964624
+    },
+    "zones": {
+      "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+      "path": "/workspace/pydata-hackathon/data/taxi_zone_lookup.csv",
+      "bytes": 12331,
+      "rows": 265
+    }
+  },
+  "sqlite_slice_rows": 800000,
+  "storage": {
+    "n_rows": 800000,
+    "parquet_bytes": 9591365,
+    "duckdb_native_bytes": 14168064,
+    "sqlite_bytes": 86728704,
+    "ratio_sqlite_over_parquet": 9.042,
+    "full_parquet_bytes": 49961641
+  },
+  "ingestion": {
+    "n_rows": 800000,
+    "csv_bytes": 47977617,
+    "parquet_bytes": 9591365,
+    "csv_load_s": 0.12791819850099273,
+    "parquet_load_s": 0.020716468490718398,
+    "csv_scan_s": 0.0775914159991468,
+    "parquet_scan_s": 0.0037542886663383492,
+    "load_speedup": 6.2,
+    "scan_speedup": 20.7,
+    "speedup": 20.7
+  },
+  "workloads": {
+    "point_lookup": {
+      "sqlite": {
+        "mean_s": 8.072000734197596e-06,
+        "min_s": 6.203001248650253e-06,
+        "runs": 3
+      },
+      "duckdb_native": {
+        "mean_s": 0.000893982665729709,
+        "min_s": 0.0008555259992135689,
+        "runs": 3
+      },
+      "duckdb_parquet_view": {
+        "mean_s": 0.00800293633074034,
+        "min_s": 0.007243636006023735,
+        "runs": 3
+      },
+      "pandas": {
+        "mean_s": 0.0008957730024121702,
+        "min_s": 0.0006964359927223995,
+        "runs": 3
+      }
+    },
+    "range_agg": {
+      "sqlite": {
+        "mean_s": 0.043091684667160735,
+        "min_s": 0.04252075600379612,
+        "runs": 3
+      },
+      "duckdb_native": {
+        "mean_s": 0.0014611336616023134,
+        "min_s": 0.0014132469950709492,
+        "runs": 3
+      },
+      "duckdb_parquet_view": {
+        "mean_s": 0.004859436332480982,
+        "min_s": 0.0044421680067898706,
+        "runs": 3
+      },
+      "pandas": {
+        "mean_s": 0.005822015004620577,
+        "min_s": 0.005715506005799398,
+        "runs": 3
+      }
+    },
+    "groupby": {
+      "sqlite": {
+        "mean_s": 0.2629897973432283,
+        "min_s": 0.26202992400794756,
+        "runs": 3
+      },
+      "duckdb_native": {
+        "mean_s": 0.0024769133306108415,
+        "min_s": 0.0022245729924179614,
+        "runs": 3
+      },
+      "duckdb_parquet_view": {
+        "mean_s": 0.005973972331654902,
+        "min_s": 0.005215836994466372,
+        "runs": 3
+      },
+      "pandas": {
+        "mean_s": 0.01464229500561487,
+        "min_s": 0.014357719002873637,
+        "runs": 3
+      }
+    },
+    "join": {
+      "sqlite": {
+        "mean_s": 0.35741122098988853,
+        "min_s": 0.35704817398800515,
+        "runs": 2
+      },
+      "duckdb_native": {
+        "mean_s": 0.0031611756664157533,
+        "min_s": 0.003080239999690093,
+        "runs": 3
+      },
+      "duckdb_parquet_view": {
+        "mean_s": 0.010261467997527992,
+        "min_s": 0.008851987004163675,
+        "runs": 3
+      },
+      "pandas": {
+        "mean_s": 0.06046677600534167,
+        "min_s": 0.05919689100119285,
+        "runs": 3
+      }
+    },
+    "window": {
+      "sqlite": {
+        "mean_s": 0.3567735124961473,
+        "min_s": 0.35572521199355833,
+        "runs": 2
+      },
+      "duckdb_native": {
+        "mean_s": 0.0038559133293650425,
+        "min_s": 0.003768541995668784,
+        "runs": 3
+      },
+      "duckdb_parquet_view": {
+        "mean_s": 0.009657327997653434,
+        "min_s": 0.009448693992453627,
+        "runs": 3
+      },
+      "pandas": {
+        "mean_s": 0.05209621733714206,
+        "min_s": 0.050954310994711705,
+        "runs": 3
+      }
+    }
+  },
+  "scaling": [
+    {
+      "n": 50000,
+      "sqlite_s": 0.018846861014026217,
+      "duckdb_s": 0.002669820503797382
+    },
+    {
+      "n": 150000,
+      "sqlite_s": 0.06253290300082881,
+      "duckdb_s": 0.003187691494531464
+    },
+    {
+      "n": 400000,
+      "sqlite_s": 0.17631604200869333,
+      "duckdb_s": 0.003592538501834497
+    },
+    {
+      "n": 800000,
+      "sqlite_s": 0.3624840109987417,
+      "duckdb_s": 0.003991202502220403
+    },
+    {
+      "n": 1500000,
+      "sqlite_s": null,
+      "duckdb_s": 0.004615283505700063
+    },
+    {
+      "n": 2964624,
+      "sqlite_s": null,
+      "duckdb_s": 0.0058467330018174835
+    }
+  ],
+  "full_parquet_duckdb": {
+    "n_rows": 2964624,
+    "point_lookup_s": 0.030350510503922123,
+    "range_agg_s": 0.019393535993003752,
+    "groupby_s": 0.01498157050809823,
+    "join_s": 0.026222649998089764,
+    "window_s": 0.026920099000562914
+  },
+  "pandas_read_parquet": {
+    "seconds": 0.09802759499871172,
+    "n_rows": 800000,
+    "peak_tracemalloc_mb": 1.256948,
+    "rss_delta_mb": 199.609375
+  },
+  "zero_copy": {
+    "duckdb_native_join_s": 0.0031611756664157533,
+    "duckdb_parquet_join_s": 0.010261467997527992,
+    "pandas_join_s": 0.06046677600534167,
+    "pandas_peak_rss_delta_mb": 199.609375
+  },
+  "elapsed_s": 6.517200073998538
+}

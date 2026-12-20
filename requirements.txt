@@ -1,0 +1,22 @@
+# Core (most rows)
+numpy
+pandas
+matplotlib
+scikit-learn
+scipy
+requests
+pyarrow
+
+# Row-specific
+duckdb            # Row 3
+lightgbm          # Row 9
+pymc              # Rows 5, 6
+arviz             # Rows 5, 6
+pyyaml            # Rows 10, 13
+datasketch        # Row 7
+grpcio            # Row 11
+grpcio-tools      # Row 11
+protobuf          # Row 11
+pyspark           # Row 12 (needs Java 17+)
+openai            # optional local-LLM eval scripts (Rows 8, 10), e.g. against Ollama
+maturin           # Row 2: build the Rust extension

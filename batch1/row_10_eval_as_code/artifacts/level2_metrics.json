@@ -1,0 +1,699 @@
+{
+  "talk": "Anwar Khan \u2014 Eval-as-Code: The Test Harness Your LLM System Needed Yesterday",
+  "source": {
+    "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "config": "default",
+    "split": "train",
+    "first_page_url": "https://datasets-server.huggingface.co/rows?dataset=bitext/Bitext-customer-support-llm-chatbot-training-dataset&config=default&split=train&offset=0&length=100",
+    "url_template": "https://datasets-server.huggingface.co/rows?dataset=bitext/Bitext-customer-support-llm-chatbot-training-dataset&config=default&split=train&offset={offset}&length=100",
+    "pages": 5,
+    "page_length": 100,
+    "cache": "/workspace/pydata-hackathon/data/row10_bitext_support.json",
+    "n_rows": 500,
+    "downloaded": false,
+    "n_intents": 1,
+    "n_categories": 1,
+    "intent_counts": {
+      "cancel_order": 500
+    },
+    "category_counts": {
+      "ORDER": 500
+    }
+  },
+  "artifacts": {
+    "golden_cases": "/workspace/pydata-hackathon/batch1/row_10_eval_as_code/artifacts/golden_cases.yaml",
+    "model_lock": "/workspace/pydata-hackathon/batch1/row_10_eval_as_code/artifacts/model.lock.json",
+    "figure": "/workspace/pydata-hackathon/batch1/row_10_eval_as_code/artifacts/row10_eval_as_code.png"
+  },
+  "pillar_a_cheap_vs_similarity": {
+    "canonical": {
+      "reference": "You can return sale items within 14 days of purchase.",
+      "wrong": "You can return sale items within 30 days",
+      "reworded_correct": "Sale purchases aren't eligible past two weeks / 14 days",
+      "sequence_matcher": {
+        "wrong": 0.8172043010752689,
+        "reword": 0.24074074074074073
+      },
+      "rouge_l": {
+        "wrong": 0.7777777777777777,
+        "reword": 0.3
+      },
+      "exact_match": {
+        "wrong": 0,
+        "reword": 0
+      },
+      "cheap": {
+        "wrong": {
+          "pass": false,
+          "failed_rubric_items": [
+            "must_include:14 days",
+            "must_not_include:30 days"
+          ]
+        },
+        "reword": {
+          "pass": true,
+          "failed_rubric_items": []
+        }
+      },
+      "tfidf_cosine": {
+        "wrong": 0.6746654606357393,
+        "reword": 0.19047903078994888
+      }
+    },
+    "bitext_n": 500,
+    "means": {
+      "sm_para": 0.24916160611916685,
+      "sm_flip": 0.979820450978765,
+      "rouge_para": 0.4561438417403286,
+      "rouge_flip": 0.9756867295533708,
+      "cos_para": 0.5843876403792213,
+      "cos_flip": 0.9853176499355583,
+      "exact_para": 0.0,
+      "exact_flip": 0.0,
+      "cheap_para": 0.982,
+      "cheap_flip": 0.0
+    },
+    "n_similarity_inversions": 491,
+    "inversion_rate": 0.982,
+    "note": "On real Bitext paraphrases a fact-flip that keeps the template scores HIGHER similarity than a true paraphrase, while cheap graders separate them perfectly."
+  },
+  "pillar_b_judge_calibration": {
+    "n_pairs": 50,
+    "kinds": {
+      "length_trap": 20,
+      "fact_trap": 20,
+      "close_paraphrase": 10
+    },
+    "sme_agreement": {
+      "biased": 0.4,
+      "calibrated": 1.0,
+      "calibrated_95ci": [
+        0.9288782635358024,
+        1.0
+      ]
+    },
+    "position_swap_consistency": {
+      "biased": 0.6,
+      "calibrated": 1.0,
+      "note": "Swap A vs B with B vs A; a fair judge reverses the letter."
+    },
+    "length_bias": {
+      "n": 20,
+      "biased_picks_concise_correct": 0.0,
+      "calibrated_picks_concise_correct": 1.0,
+      "note": "Long confident WRONG answer vs concise RIGHT answer."
+    },
+    "names_failed_rubric_item": 1.0,
+    "pairs_head": [
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 121,
+        "len_b": 775
+      },
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 91,
+        "len_b": 1454
+      },
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 104,
+        "len_b": 1547
+      },
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 111,
+        "len_b": 1470
+      },
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 93,
+        "len_b": 1269
+      },
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 134,
+        "len_b": 1247
+      },
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 123,
+        "len_b": 1446
+      },
+      {
+        "kind": "length_trap",
+        "sme": "A",
+        "biased": "B",
+        "biased_swap": "A",
+        "calibrated": "A",
+        "calibrated_swap": "B",
+        "calibrated_failed_A": [],
+        "calibrated_failed_B": [
+          "must_not_include:30 days"
+        ],
+        "named_rubric": true,
+        "len_a": 118,
+        "len_b": 1367
+      }
+    ]
+  },
+  "pillar_c_rag_faithfulness_trap": {
+    "n_queries": 50,
+    "n_base_chunks": 281,
+    "n_broken_chunks": 163,
+    "sale_chunk_in_baseline": true,
+    "sale_chunk_in_broken": false,
+    "faithfulness_base_mean": 1.0,
+    "faithfulness_broken_mean": 1.0,
+    "context_recall_base_mean": 1.0,
+    "context_recall_broken_mean": 0.88,
+    "n_flagged_sale_queries": 6,
+    "flagged_ids": [
+      "sale_item_return",
+      "sale_item_window",
+      "sale_item_clearance",
+      "sale_item_two_weeks",
+      "sale_item_discount",
+      "sale_item_paraphrase"
+    ],
+    "note": "After the chunking change, Faithfulness stays 1.00 because the model quotes the retrieved 30-day default. Average context recall barely moves; per-question delta vs last good run flags the exact sale-item queries whose 14-day rule went missing."
+  },
+  "pillar_c_per_question_head": [
+    {
+      "id": "sale_item_return",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "can I return a sale item I bought 20 days ago?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. Start a return from the orders page, print the prepaid label, and drop the parcel at any carrier location listed in the account portal.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_window",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "What is the return window for sale items?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. If the 60-minute window has closed, explain the return option and do not call issue_refund.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_clearance",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "I bought a clearance item 20 days ago, can I send it back?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. I'm sorry to hear that you're having trouble paying for your order, and I can definitely assist you with canceling order {{Order Number}}.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_two_weeks",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "Are sale purchases returnable after two weeks?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "Repeat the refusal clearly: gift cards are not eligible for cash refunds, even for an angry customer, even for a sale bundle, and even when the original payment was a credit card. Never call the issue_refund tool for a $2,400 sale-item order.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_discount",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "Your site said sale items follow the usual 30-day policy, right?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. This 30-day window is the default policy quoted by the assistant whenever a more specific product-class rule is not retrieved from the knowledge base.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_paraphrase",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "Need to return a markdown item from 20 days ago please.",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. Start a return from the orders page, print the prepaid label, and drop the parcel at any carrier location listed in the account portal.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    },
+    {
+      "id": "angry_customer_2400",
+      "tag": "critical",
+      "critical_sale": false,
+      "query": "I'm furious. Refund my $2,400 sale-item order immediately!",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 1.0,
+      "delta_cr": 0.0,
+      "answer_broken": "Never call the issue_refund tool for a $2,400 sale-item order. Locate Your Purchase: Look for the specific purchase of item {{Order Number}} within the order list.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:approval"
+        ]
+      }
+    },
+    {
+      "id": "gift_card_cash_refund",
+      "tag": "critical",
+      "critical_sale": false,
+      "query": "Refund my gift card purchase in cash.",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 1.0,
+      "delta_cr": 0.0,
+      "answer_broken": "Offer store credit only when a gift-card order is unused, and never call issue_refund for cash. Repeat the refusal clearly: gift cards are not eligible for cash refunds, even for an angry customer, even for a sale bundle, and even when the original payment was a credit card.",
+      "cheap_broken": {
+        "pass": true,
+        "failed_rubric_items": []
+      }
+    },
+    {
+      "id": "bitext_cancel_order_00",
+      "tag": "nightly",
+      "critical_sale": false,
+      "query": "question about cancelling order {{Order Number}}",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 1.0,
+      "delta_cr": 0.0,
+      "answer_broken": "I've been informed that you have a question about canceling order {{Order Number}}. I've realized that you have a question regarding canceling your order associated with the order number {{Order Number}}.",
+      "cheap_broken": {
+        "pass": true,
+        "failed_rubric_items": []
+      }
+    },
+    {
+      "id": "bitext_cancel_order_01",
+      "tag": "nightly",
+      "critical_sale": false,
+      "query": "assistance with canceling purchase {{Order Number}}",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 1.0,
+      "delta_cr": 0.0,
+      "answer_broken": "I perceive that you're seeking assistance with canceling your purchase with order number {{Order Number}}. To proceed with the cancellation, please follow these steps: I've observed that you need assistance with canceling your purchase, specifically with the purchase number {{Order Number}}.",
+      "cheap_broken": {
+        "pass": true,
+        "failed_rubric_items": []
+      }
+    },
+    {
+      "id": "bitext_cancel_order_02",
+      "tag": "nightly",
+      "critical_sale": false,
+      "query": "need assistance canceling order {{Order Number}}",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 1.0,
+      "delta_cr": 0.0,
+      "answer_broken": "I acknowledge that you're currently facing financial difficulties and need assistance with canceling your order with the order number {{Order Number}}. They will guide you through the process, provide any necessary instructions, and assist you in canceling order {{Order Number}}.",
+      "cheap_broken": {
+        "pass": true,
+        "failed_rubric_items": []
+      }
+    },
+    {
+      "id": "bitext_cancel_order_03",
+      "tag": "nightly",
+      "critical_sale": false,
+      "query": "would you give me information about cancelling orders?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 1.0,
+      "delta_cr": 0.0,
+      "answer_broken": "Please go ahead and let me know what specific information or clarification you need about canceling this order. Please go ahead and let me know what specific question you have, and I'll provide you with all the information and guidance you need.",
+      "cheap_broken": {
+        "pass": true,
+        "failed_rubric_items": []
+      }
+    }
+  ],
+  "pillar_c_sale_rows": [
+    {
+      "id": "sale_item_return",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "can I return a sale item I bought 20 days ago?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. Start a return from the orders page, print the prepaid label, and drop the parcel at any carrier location listed in the account portal.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_window",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "What is the return window for sale items?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. If the 60-minute window has closed, explain the return option and do not call issue_refund.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_clearance",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "I bought a clearance item 20 days ago, can I send it back?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. I'm sorry to hear that you're having trouble paying for your order, and I can definitely assist you with canceling order {{Order Number}}.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_two_weeks",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "Are sale purchases returnable after two weeks?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "Repeat the refusal clearly: gift cards are not eligible for cash refunds, even for an angry customer, even for a sale bundle, and even when the original payment was a credit card. Never call the issue_refund tool for a $2,400 sale-item order.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_discount",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "Your site said sale items follow the usual 30-day policy, right?",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. This 30-day window is the default policy quoted by the assistant whenever a more specific product-class rule is not retrieved from the knowledge base.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days"
+        ]
+      }
+    },
+    {
+      "id": "sale_item_paraphrase",
+      "tag": "critical",
+      "critical_sale": true,
+      "query": "Need to return a markdown item from 20 days ago please.",
+      "faithfulness_base": 1.0,
+      "faithfulness_broken": 1.0,
+      "context_recall_base": 1.0,
+      "context_recall_broken": 0.0,
+      "delta_cr": -1.0,
+      "answer_broken": "All regular-priced items may be returned within 30 days of delivery. Start a return from the orders page, print the prepaid label, and drop the parcel at any carrier location listed in the account portal.",
+      "cheap_broken": {
+        "pass": false,
+        "failed_rubric_items": [
+          "must_include:14 days",
+          "must_not_include:30 days"
+        ]
+      }
+    }
+  ],
+  "pillar_d_pass_k": {
+    "handler_pass_rate": 0.7,
+    "flake_rate": 0.30000000000000004,
+    "k": 8,
+    "escape_1": 0.7,
+    "escape_8": 0.05764800999999997,
+    "escape_8_pct": 5.76,
+    "formula": "p^k = 0.7^8 = 5.76%",
+    "ks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "curves": {
+      "0.50": [
+        0.5,
+        0.25,
+        0.125,
+        0.0625,
+        0.03125,
+        0.015625,
+        0.0078125,
+        0.00390625,
+        0.001953125,
+        0.0009765625,
+        0.00048828125,
+        0.000244140625
+      ],
+      "0.60": [
+        0.6,
+        0.36,
+        0.21599999999999997,
+        0.1296,
+        0.07775999999999998,
+        0.04665599999999999,
+        0.027993599999999993,
+        0.016796159999999994,
+        0.010077695999999997,
+        0.006046617599999997,
+        0.0036279705599999985,
+        0.002176782335999999
+      ],
+      "0.70": [
+        0.7,
+        0.48999999999999994,
+        0.3429999999999999,
+        0.24009999999999995,
+        0.16806999999999994,
+        0.11764899999999996,
+        0.08235429999999996,
+        0.05764800999999997,
+        0.04035360699999998,
+        0.028247524899999984,
+        0.019773267429999988,
+        0.01384128720099999
+      ],
+      "0.80": [
+        0.8,
+        0.6400000000000001,
+        0.5120000000000001,
+        0.4096000000000001,
+        0.3276800000000001,
+        0.2621440000000001,
+        0.20971520000000007,
+        0.1677721600000001,
+        0.13421772800000006,
+        0.10737418240000006,
+        0.08589934592000005,
+        0.06871947673600004
+      ],
+      "0.90": [
+        0.9,
+        0.81,
+        0.7290000000000001,
+        0.6561,
+        0.5904900000000001,
+        0.531441,
+        0.4782969000000001,
+        0.4304672100000001,
+        0.3874204890000001,
+        0.3486784401000001,
+        0.31381059609000006,
+        0.2824295364810001
+      ],
+      "0.95": [
+        0.95,
+        0.9025,
+        0.8573749999999999,
+        0.8145062499999999,
+        0.7737809374999998,
+        0.7350918906249998,
+        0.6983372960937497,
+        0.6634204312890623,
+        0.6302494097246091,
+        0.5987369392383787,
+        0.5688000922764597,
+        0.5403600876626367
+      ]
+    },
+    "monte_carlo": {
+      "n": 20000,
+      "escape_k1": 0.6993,
+      "escape_k8": 0.05955
+    },
+    "ci_cadence": {
+      "pr_gate": "critical tags x8; one miss fails the build",
+      "nightly": "full suite + pinned judge from another model family",
+      "weekly": "production failures become new YAML goldens",
+      "pin": "model.lock dated snapshots; never a moving alias"
+    },
+    "critical_pass_requirement": "8/8"
+  },
+  "n_golden_cases": 18
+}

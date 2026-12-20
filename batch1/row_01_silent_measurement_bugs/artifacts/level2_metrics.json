@@ -1,0 +1,297 @@
+{
+  "source_url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=0&length=100",
+  "n_rows": 300,
+  "dataset": "openai/gsm8k",
+  "token_accounting": {
+    "prefix": 2000,
+    "invoice_naive": 150,
+    "invoice_billed": 2150,
+    "curve": [
+      {
+        "hit_rate": 0.0,
+        "true": 2127.64,
+        "naive_anthropic": 2127.64,
+        "naive_openai": 2127.64,
+        "undercount": 0.0,
+        "undercount_usd": 0.0,
+        "true_usd": 2.1599280000000003,
+        "naive_usd": 2.1599280000000003
+      },
+      {
+        "hit_rate": 0.049999999999999996,
+        "true": 2127.64,
+        "naive_anthropic": 2047.64,
+        "naive_openai": 2127.64,
+        "undercount": 80.0,
+        "undercount_usd": 0.0072,
+        "true_usd": 2.095128,
+        "naive_usd": 2.0879280000000002
+      },
+      {
+        "hit_rate": 0.09999999999999999,
+        "true": 2127.64,
+        "naive_anthropic": 1900.9733333333334,
+        "naive_openai": 2127.64,
+        "undercount": 226.66666666666666,
+        "undercount_usd": 0.0204,
+        "true_usd": 1.976328,
+        "naive_usd": 1.9559280000000003
+      },
+      {
+        "hit_rate": 0.15,
+        "true": 2127.64,
+        "naive_anthropic": 1854.3066666666666,
+        "naive_openai": 2127.64,
+        "undercount": 273.3333333333333,
+        "undercount_usd": 0.0246,
+        "true_usd": 1.9385280000000003,
+        "naive_usd": 1.913928
+      },
+      {
+        "hit_rate": 0.19999999999999998,
+        "true": 2127.64,
+        "naive_anthropic": 1700.9733333333334,
+        "naive_openai": 2127.64,
+        "undercount": 426.6666666666667,
+        "undercount_usd": 0.038400000000000004,
+        "true_usd": 1.8143280000000002,
+        "naive_usd": 1.775928
+      },
+      {
+        "hit_rate": 0.24999999999999997,
+        "true": 2127.64,
+        "naive_anthropic": 1640.9733333333334,
+        "naive_openai": 2127.64,
+        "undercount": 486.6666666666667,
+        "undercount_usd": 0.0438,
+        "true_usd": 1.7657280000000002,
+        "naive_usd": 1.7219280000000001
+      },
+      {
+        "hit_rate": 0.3,
+        "true": 2127.64,
+        "naive_anthropic": 1520.9733333333334,
+        "naive_openai": 2127.64,
+        "undercount": 606.6666666666666,
+        "undercount_usd": 0.054599999999999996,
+        "true_usd": 1.6685279999999998,
+        "naive_usd": 1.613928
+      },
+      {
+        "hit_rate": 0.35,
+        "true": 2127.64,
+        "naive_anthropic": 1354.3066666666666,
+        "naive_openai": 2127.64,
+        "undercount": 773.3333333333334,
+        "undercount_usd": 0.0696,
+        "true_usd": 1.533528,
+        "naive_usd": 1.4639280000000001
+      },
+      {
+        "hit_rate": 0.39999999999999997,
+        "true": 2127.64,
+        "naive_anthropic": 1454.3066666666666,
+        "naive_openai": 2127.64,
+        "undercount": 673.3333333333334,
+        "undercount_usd": 0.060599999999999994,
+        "true_usd": 1.614528,
+        "naive_usd": 1.553928
+      },
+      {
+        "hit_rate": 0.44999999999999996,
+        "true": 2127.64,
+        "naive_anthropic": 1200.9733333333334,
+        "naive_openai": 2127.64,
+        "undercount": 926.6666666666666,
+        "undercount_usd": 0.0834,
+        "true_usd": 1.409328,
+        "naive_usd": 1.325928
+      },
+      {
+        "hit_rate": 0.49999999999999994,
+        "true": 2127.64,
+        "naive_anthropic": 1074.3066666666666,
+        "naive_openai": 2127.64,
+        "undercount": 1053.3333333333333,
+        "undercount_usd": 0.0948,
+        "true_usd": 1.3067280000000001,
+        "naive_usd": 1.211928
+      },
+      {
+        "hit_rate": 0.5499999999999999,
+        "true": 2127.64,
+        "naive_anthropic": 1094.3066666666666,
+        "naive_openai": 2127.64,
+        "undercount": 1033.3333333333333,
+        "undercount_usd": 0.093,
+        "true_usd": 1.3229279999999999,
+        "naive_usd": 1.2299280000000001
+      },
+      {
+        "hit_rate": 0.6,
+        "true": 2127.64,
+        "naive_anthropic": 927.64,
+        "naive_openai": 2127.64,
+        "undercount": 1200.0,
+        "undercount_usd": 0.108,
+        "true_usd": 1.1879279999999999,
+        "naive_usd": 1.0799279999999998
+      },
+      {
+        "hit_rate": 0.6499999999999999,
+        "true": 2127.64,
+        "naive_anthropic": 747.64,
+        "naive_openai": 2127.64,
+        "undercount": 1380.0,
+        "undercount_usd": 0.1242,
+        "true_usd": 1.042128,
+        "naive_usd": 0.917928
+      },
+      {
+        "hit_rate": 0.7,
+        "true": 2127.64,
+        "naive_anthropic": 727.64,
+        "naive_openai": 2127.64,
+        "undercount": 1400.0,
+        "undercount_usd": 0.126,
+        "true_usd": 1.025928,
+        "naive_usd": 0.8999280000000001
+      },
+      {
+        "hit_rate": 0.7499999999999999,
+        "true": 2127.64,
+        "naive_anthropic": 567.64,
+        "naive_openai": 2127.64,
+        "undercount": 1560.0,
+        "undercount_usd": 0.1404,
+        "true_usd": 0.896328,
+        "naive_usd": 0.755928
+      },
+      {
+        "hit_rate": 0.7999999999999999,
+        "true": 2127.64,
+        "naive_anthropic": 434.3066666666667,
+        "naive_openai": 2127.64,
+        "undercount": 1693.3333333333333,
+        "undercount_usd": 0.15239999999999998,
+        "true_usd": 0.7883279999999999,
+        "naive_usd": 0.635928
+      },
+      {
+        "hit_rate": 0.85,
+        "true": 2127.64,
+        "naive_anthropic": 414.3066666666667,
+        "naive_openai": 2127.64,
+        "undercount": 1713.3333333333333,
+        "undercount_usd": 0.1542,
+        "true_usd": 0.7721279999999999,
+        "naive_usd": 0.617928
+      },
+      {
+        "hit_rate": 0.8999999999999999,
+        "true": 2127.64,
+        "naive_anthropic": 294.3066666666667,
+        "naive_openai": 2127.64,
+        "undercount": 1833.3333333333333,
+        "undercount_usd": 0.16499999999999998,
+        "true_usd": 0.674928,
+        "naive_usd": 0.5099279999999999
+      },
+      {
+        "hit_rate": 0.95,
+        "true": 2127.64,
+        "naive_anthropic": 240.97333333333333,
+        "naive_openai": 2127.64,
+        "undercount": 1886.6666666666667,
+        "undercount_usd": 0.1698,
+        "true_usd": 0.6317280000000001,
+        "naive_usd": 0.46192799999999995
+      }
+    ],
+    "hit90_undercount": 1833.3333333333333,
+    "hit90_undercount_usd": 0.16499999999999998,
+    "invariant": "billed_total == fresh + cache_read + output"
+  },
+  "loop_guard": {
+    "n_looped": 46,
+    "tokens_saved": 18744,
+    "unguarded_output": 40637,
+    "guarded_output": 21893
+  },
+  "silent_zero": {
+    "naive_on_float": 0.0,
+    "true_1_3": 0.3333333333333333,
+    "true_2_3": 0.6666666666666666,
+    "nan_on_float": true
+  },
+  "truncated_cot_mnar": {
+    "naive_acc": 0.86,
+    "fixed_acc": 0.52,
+    "n_truncated": 102,
+    "n_denom": 300,
+    "trunc_rate_long_vs_short": {
+      "long": 0.423841059602649,
+      "short": 0.2550335570469799
+    }
+  },
+  "shuffled_label": {
+    "true_acc": 0.52,
+    "shuffled_acc": 0.0033333333333333335,
+    "chance_mean": 0.012266666666666665,
+    "chance_std": 0.006260635395513426,
+    "binom_p": 0.2824184272296871,
+    "n_perm": 200
+  },
+  "bfcl_optional": {
+    "cm_before": [
+      [
+        76,
+        0
+      ],
+      [
+        55,
+        29
+      ]
+    ],
+    "cm_after": [
+      [
+        27,
+        49
+      ],
+      [
+        0,
+        84
+      ]
+    ],
+    "fn_before": 55,
+    "fn_after": 0,
+    "fp_before": 0,
+    "fp_after": 49,
+    "recall_before": 0.34523809523809523,
+    "recall_after": 1.0,
+    "precision_before": 1.0,
+    "precision_after": 0.631578947368421
+  },
+  "lab_controls": {
+    "known_answer_invoice": {
+      "pass": true,
+      "detail": "naive 150 vs billed 2150"
+    },
+    "shuffled_gold_at_chance": {
+      "pass": true,
+      "detail": "shuf=0.003 chance=0.012 p=0.282"
+    },
+    "size_scored_denom": {
+      "pass": true,
+      "detail": "300==300==300"
+    },
+    "sister_plugin": {
+      "pass": true,
+      "detail": "max|\u0394|=0"
+    },
+    "replay_real_data": {
+      "pass": true,
+      "detail": "openai/gsm8k n=300"
+    }
+  }
+}

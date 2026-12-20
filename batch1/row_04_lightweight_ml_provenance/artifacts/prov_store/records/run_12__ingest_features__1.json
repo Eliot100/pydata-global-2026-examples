@@ -1,0 +1,1 @@
+{"attempt": "1", "git_commit": "1c8ee10", "image_digest": "sha256:01d00001", "inputs": ["hf://fancyzhx/ag_news"], "metrics": {"buggy": "False", "n": "1000"}, "outputs": ["s3://run-data/run_12/ingest_features/1/features.json"], "run_id": "run_12", "status": "success", "task": "ingest_features", "timestamp": "2026-05-15T10:08:00Z"}

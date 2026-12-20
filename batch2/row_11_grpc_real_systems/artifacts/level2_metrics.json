@@ -1,0 +1,222 @@
+{
+  "talk": "Palak Jain & Stuti Jain \u2014 Beyond Hello World: gRPC in Python for Real Systems",
+  "video": "https://www.youtube.com/watch?v=Z50D11DbpPI",
+  "libraries": {
+    "grpcio": "1.86.1",
+    "protobuf": "7.37.1"
+  },
+  "dataset": {
+    "name": "fancyzhx/ag_news",
+    "cache": "/workspace/pydata-hackathon/data/row04_ag_news.json",
+    "source_url": "https://datasets-server.huggingface.co/rows?dataset=fancyzhx/ag_news&config=default&split=train&offset=0&length=100",
+    "n_rows": 1000,
+    "label_counts": {
+      "World": 212,
+      "Sports": 142,
+      "Business": 174,
+      "Sci/Tech": 472
+    },
+    "mean_text_chars": 250.247
+  },
+  "experiment_a": {
+    "n_docs": 1000,
+    "v1_fields": {
+      "1": "int32 doc_id",
+      "2": "int32 label",
+      "3": "string text"
+    },
+    "broken_v2_fields": {
+      "1": "int32 doc_id",
+      "2": "string label",
+      "3": "string text"
+    },
+    "safe_v2_fields": {
+      "1": "int32 doc_id",
+      "2": "int32 label (kept)",
+      "3": "string text",
+      "4": "string label_name (new)"
+    },
+    "reserved_v2": {
+      "reserved_numbers": [
+        2
+      ],
+      "reserved_names": [
+        "label"
+      ],
+      "new_field": "4 label_name"
+    },
+    "wires_serialized": 1000,
+    "broken_empty_string_count": 1000,
+    "broken_exception_count": 0,
+    "broken_silent_corruption_rate": 1.0,
+    "safe_label_match_count": 1000,
+    "safe_corruption_rate": 0.0,
+    "reserved_text_match_count": 1000,
+    "reserved_has_no_field_2": true,
+    "rule": "Field numbers are forever \u2014 evolve by adding a new number, keep the old field, reserve deleted numbers."
+  },
+  "experiment_b": {
+    "service_latency_model": "lognormal(median=16ms, sigma=0.28, clip=8-42ms) + 5% tail U(82,95)ms; same 32 draws every deadline",
+    "server_delay_ms": {
+      "p50": 15.364842557425511,
+      "p95": 51.40916090554876,
+      "p99": 86.45183570651632,
+      "n_tail_ge_80ms": 2
+    },
+    "n_per_deadline": 32,
+    "sweep": [
+      {
+        "deadline_s": 0.01,
+        "deadline_label": "10ms",
+        "n": 32,
+        "n_ok": 5,
+        "n_deadline_exceeded": 27,
+        "deadline_exceeded_rate": 0.84375,
+        "retry_budget_exhausted_rate": 0.84375,
+        "n_retried": 0,
+        "n_recovered_by_retry": 0,
+        "p50_ms": 12.228283994772937,
+        "p95_ms": 12.308422902424354,
+        "p99_ms": 12.35258013359271,
+        "mean_ms": 12.014910219022568
+      },
+      {
+        "deadline_s": 0.025,
+        "deadline_label": "25ms",
+        "n": 32,
+        "n_ok": 30,
+        "n_deadline_exceeded": 2,
+        "deadline_exceeded_rate": 0.0625,
+        "retry_budget_exhausted_rate": 0.0625,
+        "n_retried": 0,
+        "n_recovered_by_retry": 0,
+        "p50_ms": 15.982872500899248,
+        "p95_ms": 26.158108800154874,
+        "p99_ms": 27.214370046858676,
+        "mean_ms": 17.033153218108055
+      },
+      {
+        "deadline_s": 0.05,
+        "deadline_label": "50ms",
+        "n": 32,
+        "n_ok": 30,
+        "n_deadline_exceeded": 2,
+        "deadline_exceeded_rate": 0.0625,
+        "retry_budget_exhausted_rate": 0.0625,
+        "n_retried": 0,
+        "n_recovered_by_retry": 0,
+        "p50_ms": 16.031576502427924,
+        "p95_ms": 37.327944501157596,
+        "p99_ms": 52.212802372087026,
+        "mean_ms": 18.579367813799763
+      },
+      {
+        "deadline_s": 0.1,
+        "deadline_label": "100ms",
+        "n": 32,
+        "n_ok": 32,
+        "n_deadline_exceeded": 0,
+        "deadline_exceeded_rate": 0.0,
+        "retry_budget_exhausted_rate": 0.0,
+        "n_retried": 0,
+        "n_recovered_by_retry": 0,
+        "p50_ms": 15.968886502378155,
+        "p95_ms": 52.11459229685711,
+        "p99_ms": 87.13445507004508,
+        "mean_ms": 20.733712062337872
+      },
+      {
+        "deadline_s": 0.25,
+        "deadline_label": "250ms",
+        "n": 32,
+        "n_ok": 32,
+        "n_deadline_exceeded": 0,
+        "deadline_exceeded_rate": 0.0,
+        "retry_budget_exhausted_rate": 0.0,
+        "n_retried": 0,
+        "n_recovered_by_retry": 0,
+        "p50_ms": 15.911073496681638,
+        "p95_ms": 52.032493949809535,
+        "p99_ms": 87.15856441689539,
+        "mean_ms": 20.681096091266227
+      },
+      {
+        "deadline_s": null,
+        "deadline_label": "none",
+        "n": 32,
+        "n_ok": 32,
+        "n_deadline_exceeded": 0,
+        "deadline_exceeded_rate": 0.0,
+        "retry_budget_exhausted_rate": 0.0,
+        "n_retried": 0,
+        "n_recovered_by_retry": 0,
+        "p50_ms": 16.037340996263083,
+        "p95_ms": 52.0963747578207,
+        "p99_ms": 87.24371831805912,
+        "mean_ms": 20.719487094993383
+      }
+    ],
+    "rule": "Bound the wait \u2014 retry only inside the remaining latency budget."
+  },
+  "experiment_c": {
+    "frame_bytes": 262144,
+    "n_frames": 150,
+    "payload_bytes": 39321600,
+    "payload_mib": 37.5,
+    "modes": [
+      {
+        "mode": "unbounded",
+        "maxsize": null,
+        "n_frames": 150,
+        "peak_bytes": 39602743,
+        "peak_mib": 37.7681188583374,
+        "elapsed_s": 0.04591523499402683,
+        "throughput_mib_s": 816.7223799437903
+      },
+      {
+        "mode": "bounded_q4",
+        "maxsize": 4,
+        "n_frames": 150,
+        "peak_bytes": 1855120,
+        "peak_mib": 1.7691802978515625,
+        "elapsed_s": 0.1610687190113822,
+        "throughput_mib_s": 232.81988104313413
+      },
+      {
+        "mode": "bounded_q16",
+        "maxsize": 16,
+        "n_frames": 150,
+        "peak_bytes": 5000820,
+        "peak_mib": 4.769153594970703,
+        "elapsed_s": 0.1643978159991093,
+        "throughput_mib_s": 228.10522008518151
+      }
+    ],
+    "rule": "Every buffer needs a bound \u2014 process-and-release, or stop reading when the queue is full."
+  },
+  "experiment_d": {
+    "inherited_channel": {
+      "outcome": "closed_on_fork",
+      "child_msg": "FAIL _MultiThreadedRendezvous code=CANCELLED <_MultiThreadedRendezvous of RPC that terminated with:\n\tstatus = StatusCode.CANCELLED\n\tdetails = \"Stream removed (Closed on fork)\"\n\tdebug_error_string = \"CANCELLED:Stream removed (Closed on fork)\"\n>",
+      "success_rate": 0.0
+    },
+    "fork_first_pool": {
+      "outcome": "ok",
+      "n_workers": 4,
+      "n_docs": 40,
+      "n_ok": 40,
+      "success_rate": 1.0,
+      "elapsed_s": 0.029915586012066342,
+      "unique_pids": [
+        1251794,
+        1251813,
+        1251832,
+        1251851
+      ],
+      "p50_ms": 0.9007499975268729
+    },
+    "rule": "A channel belongs to its process \u2014 fork first, then create a fresh channel in each worker."
+  },
+  "runtime_s": 7.187,
+  "chart_png": "/workspace/pydata-hackathon/batch2/row_11_grpc_real_systems/artifacts/row11_grpc_real_systems.png"
+}

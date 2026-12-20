@@ -1,0 +1,21 @@
+[package]
+name = "rust_lev"
+version = "0.1.0"
+edition = "2021"
+description = "Two-row Levenshtein DP (insert/delete/replace) as a PyO3 extension"
+license = "MIT"
+
+# Build: cd rust_lev && maturin develop --release
+
+[lib]
+name = "rust_lev"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.24", features = ["extension-module"] }
+rayon = "1.10"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3

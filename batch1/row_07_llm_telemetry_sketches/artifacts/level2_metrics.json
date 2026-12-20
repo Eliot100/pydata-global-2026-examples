@@ -1,0 +1,1832 @@
+{
+  "talk": "Vijay Erramilli \u2014 Counting What You Can't Keep: LLM Telemetry",
+  "source": {
+    "dataset": "OpenAssistant/oasst1",
+    "config": "default",
+    "split": "train",
+    "first_page_url": "https://datasets-server.huggingface.co/rows?dataset=OpenAssistant/oasst1&config=default&split=train&offset=0&length=100",
+    "url_template": "https://datasets-server.huggingface.co/rows?dataset=OpenAssistant/oasst1&config=default&split=train&offset={offset}&length=100",
+    "pages": 20,
+    "page_length": 100,
+    "cache": "/workspace/pydata-hackathon/data/row07_oasst1_traces.json",
+    "n_rows": 2000,
+    "downloaded": false
+  },
+  "privacy": {
+    "method": "HMAC-SHA256",
+    "raw_ids_retained_in_artifacts": false,
+    "analysis_columns": [
+      "day",
+      "user",
+      "session",
+      "run",
+      "lang",
+      "tokens"
+    ]
+  },
+  "token_estimate": {
+    "formula": "max(1, len(text.split()) * 4 // 3)",
+    "missing_text": "NaN (never 0)"
+  },
+  "memory": {
+    "hll_p": 14,
+    "hll_theoretical_bytes_per_sketch": 16384,
+    "curve": [
+      {
+        "n_traces": 250,
+        "exact_users": 191,
+        "exact_sessions": 25,
+        "exact_runs": 250,
+        "exact_users_bytes": 12813,
+        "exact_sessions_bytes": 1691,
+        "exact_runs_bytes": 16766,
+        "exact_sets_bytes": 31270,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4880,
+        "raw_json_bytes": 70779
+      },
+      {
+        "n_traces": 500,
+        "exact_users": 384,
+        "exact_sessions": 60,
+        "exact_runs": 500,
+        "exact_users_bytes": 25744,
+        "exact_sessions_bytes": 4036,
+        "exact_runs_bytes": 33516,
+        "exact_sets_bytes": 63296,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4804,
+        "raw_json_bytes": 141573
+      },
+      {
+        "n_traces": 1000,
+        "exact_users": 684,
+        "exact_sessions": 121,
+        "exact_runs": 1000,
+        "exact_users_bytes": 45844,
+        "exact_sessions_bytes": 8123,
+        "exact_runs_bytes": 67027,
+        "exact_sets_bytes": 120994,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4880,
+        "raw_json_bytes": 283088
+      },
+      {
+        "n_traces": 2000,
+        "exact_users": 1168,
+        "exact_sessions": 234,
+        "exact_runs": 2000,
+        "exact_users_bytes": 78283,
+        "exact_sessions_bytes": 15694,
+        "exact_runs_bytes": 134038,
+        "exact_sets_bytes": 228015,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4880,
+        "raw_json_bytes": 566312
+      },
+      {
+        "n_traces": 5000,
+        "exact_users": 1168,
+        "exact_sessions": 1293,
+        "exact_runs": 5000,
+        "exact_users_bytes": 78283,
+        "exact_sessions_bytes": 86658,
+        "exact_runs_bytes": 335071,
+        "exact_sets_bytes": 500012,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4880,
+        "raw_json_bytes": 1358922
+      },
+      {
+        "n_traces": 10000,
+        "exact_users": 1168,
+        "exact_sessions": 3011,
+        "exact_runs": 10000,
+        "exact_users_bytes": 78283,
+        "exact_sessions_bytes": 201786,
+        "exact_runs_bytes": 670126,
+        "exact_sets_bytes": 950195,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4728,
+        "raw_json_bytes": 2680028
+      },
+      {
+        "n_traces": 25000,
+        "exact_users": 1168,
+        "exact_sessions": 8227,
+        "exact_runs": 25000,
+        "exact_users_bytes": 78283,
+        "exact_sessions_bytes": 551313,
+        "exact_runs_bytes": 1675291,
+        "exact_sets_bytes": 2304887,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4880,
+        "raw_json_bytes": 6643166
+      },
+      {
+        "n_traces": 50000,
+        "exact_users": 1168,
+        "exact_sessions": 16828,
+        "exact_runs": 50000,
+        "exact_users_bytes": 78283,
+        "exact_sessions_bytes": 1127677,
+        "exact_runs_bytes": 3350575,
+        "exact_sets_bytes": 4556535,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4880,
+        "raw_json_bytes": 13248298
+      },
+      {
+        "n_traces": 100000,
+        "exact_users": 1168,
+        "exact_sessions": 34568,
+        "exact_runs": 100000,
+        "exact_users_bytes": 78283,
+        "exact_sessions_bytes": 2316455,
+        "exact_runs_bytes": 6701134,
+        "exact_sets_bytes": 9095872,
+        "hll_users_bytes": 16460,
+        "hll_all_bytes": 49380,
+        "hll_theoretical_bytes": 49152,
+        "fi_k64_bytes": 4880,
+        "raw_json_bytes": 26458241
+      }
+    ]
+  },
+  "hllpp": {
+    "p": 14,
+    "daily": {
+      "2023-01-28": {
+        "users": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "n_rows": 1
+      },
+      "2023-01-29": {
+        "users": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "n_rows": 2
+      },
+      "2023-01-30": {
+        "users": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "n_rows": 2
+      },
+      "2023-02-03": {
+        "users": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "n_rows": 1
+      },
+      "2023-02-04": {
+        "users": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "n_rows": 8
+      },
+      "2023-02-05": {
+        "users": {
+          "exact": 28,
+          "hll": 28.023953075428718,
+          "rel_error": 0.0008554669795970733
+        },
+        "sessions": {
+          "exact": 22,
+          "hll": 22.014783743440905,
+          "rel_error": 0.0006719883382229467
+        },
+        "runs": {
+          "exact": 28,
+          "hll": 28.023953075428718,
+          "rel_error": 0.0008554669795970733
+        },
+        "n_rows": 28
+      },
+      "2023-02-06": {
+        "users": {
+          "exact": 49,
+          "hll": 49.073419125781754,
+          "rel_error": 0.0014983495057500867
+        },
+        "sessions": {
+          "exact": 24,
+          "hll": 24.01759531001758,
+          "rel_error": 0.0007331379173991515
+        },
+        "runs": {
+          "exact": 65,
+          "hll": 65.1292788047831,
+          "rel_error": 0.0019889046889707412
+        },
+        "n_rows": 65
+      },
+      "2023-02-07": {
+        "users": {
+          "exact": 141,
+          "hll": 141.61022353143528,
+          "rel_error": 0.004327826464080008
+        },
+        "sessions": {
+          "exact": 83,
+          "hll": 83.21094832856436,
+          "rel_error": 0.002541546127281401
+        },
+        "runs": {
+          "exact": 190,
+          "hll": 190.09857509465706,
+          "rel_error": 0.0005188162876687616
+        },
+        "n_rows": 190
+      },
+      "2023-02-08": {
+        "users": {
+          "exact": 98,
+          "hll": 97.28827827279456,
+          "rel_error": 0.007262466604137176
+        },
+        "sessions": {
+          "exact": 54,
+          "hll": 54.08918527546908,
+          "rel_error": 0.001651579175353285
+        },
+        "runs": {
+          "exact": 139,
+          "hll": 139.5929863951755,
+          "rel_error": 0.0042660891739244675
+        },
+        "n_rows": 139
+      },
+      "2023-02-09": {
+        "users": {
+          "exact": 203,
+          "hll": 202.24311824136447,
+          "rel_error": 0.0037284815696331497
+        },
+        "sessions": {
+          "exact": 87,
+          "hll": 87.23180852421595,
+          "rel_error": 0.0026644657955856295
+        },
+        "runs": {
+          "exact": 237,
+          "hll": 235.68710350326577,
+          "rel_error": 0.005539647665545256
+        },
+        "n_rows": 237
+      },
+      "2023-02-10": {
+        "users": {
+          "exact": 140,
+          "hll": 140.60157391742516,
+          "rel_error": 0.004296956553036832
+        },
+        "sessions": {
+          "exact": 58,
+          "hll": 58.10290406085597,
+          "rel_error": 0.001774207945792581
+        },
+        "runs": {
+          "exact": 171,
+          "hll": 169.87765305861888,
+          "rel_error": 0.0065634324057375695
+        },
+        "n_rows": 171
+      },
+      "2023-02-11": {
+        "users": {
+          "exact": 103,
+          "hll": 103.3251243248828,
+          "rel_error": 0.003156546843522265
+        },
+        "sessions": {
+          "exact": 34,
+          "hll": 34.03532720267185,
+          "rel_error": 0.001039035372701512
+        },
+        "runs": {
+          "exact": 128,
+          "hll": 127.49477650449093,
+          "rel_error": 0.003947058558664618
+        },
+        "n_rows": 128
+      },
+      "2023-02-12": {
+        "users": {
+          "exact": 71,
+          "hll": 71.15428500163428,
+          "rel_error": 0.002173028192032088
+        },
+        "sessions": {
+          "exact": 27,
+          "hll": 27.022271786331977,
+          "rel_error": 0.0008248809752584163
+        },
+        "runs": {
+          "exact": 109,
+          "hll": 109.36419553221573,
+          "rel_error": 0.003341243414823225
+        },
+        "n_rows": 109
+      },
+      "2023-02-13": {
+        "users": {
+          "exact": 46,
+          "hll": 45.06191148500312,
+          "rel_error": 0.020393228586888645
+        },
+        "sessions": {
+          "exact": 22,
+          "hll": 22.014783743440905,
+          "rel_error": 0.0006719883382229467
+        },
+        "runs": {
+          "exact": 71,
+          "hll": 70.14996342716246,
+          "rel_error": 0.01197234609630336
+        },
+        "n_rows": 71
+      },
+      "2023-02-14": {
+        "users": {
+          "exact": 27,
+          "hll": 27.022271786331977,
+          "rel_error": 0.0008248809752584163
+        },
+        "sessions": {
+          "exact": 9,
+          "hll": 9.002472829445734,
+          "rel_error": 0.00027475882730381644
+        },
+        "runs": {
+          "exact": 36,
+          "hll": 36.03960881260736,
+          "rel_error": 0.0011002447946489486
+        },
+        "n_rows": 36
+      },
+      "2023-02-15": {
+        "users": {
+          "exact": 23,
+          "hll": 23.01615892329009,
+          "rel_error": 0.0007025618821777706
+        },
+        "sessions": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "runs": {
+          "exact": 25,
+          "hll": 25.01909291111201,
+          "rel_error": 0.0007637164444804511
+        },
+        "n_rows": 25
+      },
+      "2023-02-16": {
+        "users": {
+          "exact": 31,
+          "hll": 31.029364438526486,
+          "rel_error": 0.0009472399524672746
+        },
+        "sessions": {
+          "exact": 14,
+          "hll": 14.005984854896356,
+          "rel_error": 0.00042748963545400997
+        },
+        "runs": {
+          "exact": 39,
+          "hll": 39.046491028247786,
+          "rel_error": 0.0011920776473791268
+        },
+        "n_rows": 39
+      },
+      "2023-02-17": {
+        "users": {
+          "exact": 38,
+          "hll": 38.04413563960234,
+          "rel_error": 0.0011614642000615267
+        },
+        "sessions": {
+          "exact": 13,
+          "hll": 13.005160200480178,
+          "rel_error": 0.00039693849847525305
+        },
+        "runs": {
+          "exact": 50,
+          "hll": 50.07644952188348,
+          "rel_error": 0.0015289904376696484
+        },
+        "n_rows": 50
+      },
+      "2023-02-18": {
+        "users": {
+          "exact": 27,
+          "hll": 27.022271786331977,
+          "rel_error": 0.0008248809752584163
+        },
+        "sessions": {
+          "exact": 15,
+          "hll": 15.006870648909656,
+          "rel_error": 0.0004580432606437294
+        },
+        "runs": {
+          "exact": 50,
+          "hll": 50.07644952188348,
+          "rel_error": 0.0015289904376696484
+        },
+        "n_rows": 50
+      },
+      "2023-02-19": {
+        "users": {
+          "exact": 24,
+          "hll": 24.01759531001758,
+          "rel_error": 0.0007331379173991515
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 29,
+          "hll": 29.025695608831157,
+          "rel_error": 0.000886055476936443
+        },
+        "n_rows": 29
+      },
+      "2023-02-20": {
+        "users": {
+          "exact": 13,
+          "hll": 13.005160200480178,
+          "rel_error": 0.00039693849847525305
+        },
+        "sessions": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "runs": {
+          "exact": 20,
+          "hll": 20.012216974460493,
+          "rel_error": 0.0006108487230246596
+        },
+        "n_rows": 20
+      },
+      "2023-02-21": {
+        "users": {
+          "exact": 17,
+          "hll": 17.008825685611672,
+          "rel_error": 0.0005191579771571873
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 23,
+          "hll": 23.01615892329009,
+          "rel_error": 0.0007025618821777706
+        },
+        "n_rows": 23
+      },
+      "2023-02-22": {
+        "users": {
+          "exact": 22,
+          "hll": 22.014783743440905,
+          "rel_error": 0.0006719883382229467
+        },
+        "sessions": {
+          "exact": 10,
+          "hll": 10.003053000143257,
+          "rel_error": 0.00030530001432573786
+        },
+        "runs": {
+          "exact": 28,
+          "hll": 27.022271786331977,
+          "rel_error": 0.03491886477385796
+        },
+        "n_rows": 28
+      },
+      "2023-02-23": {
+        "users": {
+          "exact": 14,
+          "hll": 14.005984854896356,
+          "rel_error": 0.00042748963545400997
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 15,
+          "hll": 15.006870648909656,
+          "rel_error": 0.0004580432606437294
+        },
+        "n_rows": 15
+      },
+      "2023-02-24": {
+        "users": {
+          "exact": 13,
+          "hll": 13.005160200480178,
+          "rel_error": 0.00039693849847525305
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 14,
+          "hll": 13.005160200480178,
+          "rel_error": 0.07105998567998727
+        },
+        "n_rows": 14
+      },
+      "2023-02-25": {
+        "users": {
+          "exact": 12,
+          "hll": 12.004396678196791,
+          "rel_error": 0.0003663898497325846
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 13,
+          "hll": 13.005160200480178,
+          "rel_error": 0.00039693849847525305
+        },
+        "n_rows": 13
+      },
+      "2023-02-26": {
+        "users": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 9,
+          "hll": 9.002472829445734,
+          "rel_error": 0.00027475882730381644
+        },
+        "n_rows": 9
+      },
+      "2023-02-27": {
+        "users": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "sessions": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "runs": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "n_rows": 5
+      },
+      "2023-02-28": {
+        "users": {
+          "exact": 8,
+          "hll": 7.001495787389049,
+          "rel_error": 0.12481302657636884
+        },
+        "sessions": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "runs": {
+          "exact": 10,
+          "hll": 10.003053000143257,
+          "rel_error": 0.00030530001432573786
+        },
+        "n_rows": 10
+      },
+      "2023-03-01": {
+        "users": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "sessions": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "runs": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "n_rows": 7
+      },
+      "2023-03-02": {
+        "users": {
+          "exact": 9,
+          "hll": 9.002472829445734,
+          "rel_error": 0.00027475882730381644
+        },
+        "sessions": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "runs": {
+          "exact": 9,
+          "hll": 9.002472829445734,
+          "rel_error": 0.00027475882730381644
+        },
+        "n_rows": 9
+      },
+      "2023-03-03": {
+        "users": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "sessions": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "runs": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "n_rows": 5
+      },
+      "2023-03-04": {
+        "users": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 11,
+          "hll": 11.00369428057412,
+          "rel_error": 0.00033584368855634557
+        },
+        "n_rows": 11
+      },
+      "2023-03-05": {
+        "users": {
+          "exact": 15,
+          "hll": 15.006870648909656,
+          "rel_error": 0.0004580432606437294
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 20,
+          "hll": 20.012216974460493,
+          "rel_error": 0.0006108487230246596
+        },
+        "n_rows": 20
+      },
+      "2023-03-06": {
+        "users": {
+          "exact": 18,
+          "hll": 18.0098949432485,
+          "rel_error": 0.0005497190693611506
+        },
+        "sessions": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "runs": {
+          "exact": 21,
+          "hll": 21.013469762991818,
+          "rel_error": 0.000641417285324662
+        },
+        "n_rows": 21
+      },
+      "2023-03-07": {
+        "users": {
+          "exact": 13,
+          "hll": 13.005160200480178,
+          "rel_error": 0.00039693849847525305
+        },
+        "sessions": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "runs": {
+          "exact": 14,
+          "hll": 14.005984854896356,
+          "rel_error": 0.00042748963545400997
+        },
+        "n_rows": 14
+      },
+      "2023-03-08": {
+        "users": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 9,
+          "hll": 9.002472829445734,
+          "rel_error": 0.00027475882730381644
+        },
+        "n_rows": 9
+      },
+      "2023-03-09": {
+        "users": {
+          "exact": 15,
+          "hll": 15.006870648909656,
+          "rel_error": 0.0004580432606437294
+        },
+        "sessions": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "runs": {
+          "exact": 19,
+          "hll": 19.01102537037503,
+          "rel_error": 0.0005802826513173823
+        },
+        "n_rows": 19
+      },
+      "2023-03-10": {
+        "users": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "n_rows": 3
+      },
+      "2023-03-11": {
+        "users": {
+          "exact": 10,
+          "hll": 10.003053000143257,
+          "rel_error": 0.00030530001432573786
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 16,
+          "hll": 16.00781758999121,
+          "rel_error": 0.0004885993744505601
+        },
+        "n_rows": 16
+      },
+      "2023-03-12": {
+        "users": {
+          "exact": 18,
+          "hll": 18.0098949432485,
+          "rel_error": 0.0005497190693611506
+        },
+        "sessions": {
+          "exact": 10,
+          "hll": 10.003053000143257,
+          "rel_error": 0.00030530001432573786
+        },
+        "runs": {
+          "exact": 36,
+          "hll": 36.03960881260736,
+          "rel_error": 0.0011002447946489486
+        },
+        "n_rows": 36
+      },
+      "2023-03-13": {
+        "users": {
+          "exact": 13,
+          "hll": 13.005160200480178,
+          "rel_error": 0.00039693849847525305
+        },
+        "sessions": {
+          "exact": 9,
+          "hll": 9.002472829445734,
+          "rel_error": 0.00027475882730381644
+        },
+        "runs": {
+          "exact": 29,
+          "hll": 29.025695608831157,
+          "rel_error": 0.000886055476936443
+        },
+        "n_rows": 29
+      },
+      "2023-03-14": {
+        "users": {
+          "exact": 26,
+          "hll": 26.02065173405426,
+          "rel_error": 0.000794297463625317
+        },
+        "sessions": {
+          "exact": 13,
+          "hll": 13.005160200480178,
+          "rel_error": 0.00039693849847525305
+        },
+        "runs": {
+          "exact": 39,
+          "hll": 39.046491028247786,
+          "rel_error": 0.0011920776473791268
+        },
+        "n_rows": 39
+      },
+      "2023-03-15": {
+        "users": {
+          "exact": 12,
+          "hll": 12.004396678196791,
+          "rel_error": 0.0003663898497325846
+        },
+        "sessions": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "runs": {
+          "exact": 17,
+          "hll": 17.008825685611672,
+          "rel_error": 0.0005191579771571873
+        },
+        "n_rows": 17
+      },
+      "2023-03-16": {
+        "users": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "sessions": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "runs": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "n_rows": 8
+      },
+      "2023-03-17": {
+        "users": {
+          "exact": 14,
+          "hll": 14.005984854896356,
+          "rel_error": 0.00042748963545400997
+        },
+        "sessions": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "runs": {
+          "exact": 17,
+          "hll": 17.008825685611672,
+          "rel_error": 0.0005191579771571873
+        },
+        "n_rows": 17
+      },
+      "2023-03-19": {
+        "users": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "n_rows": 2
+      },
+      "2023-03-20": {
+        "users": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "n_rows": 2
+      },
+      "2023-03-21": {
+        "users": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "n_rows": 3
+      },
+      "2023-03-22": {
+        "users": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "n_rows": 1
+      },
+      "2023-03-23": {
+        "users": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "n_rows": 7
+      },
+      "2023-03-24": {
+        "users": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "n_rows": 7
+      },
+      "2023-03-25": {
+        "users": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "n_rows": 7
+      },
+      "2023-03-26": {
+        "users": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "sessions": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "runs": {
+          "exact": 9,
+          "hll": 9.002472829445734,
+          "rel_error": 0.00027475882730381644
+        },
+        "n_rows": 9
+      },
+      "2023-03-27": {
+        "users": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "n_rows": 6
+      },
+      "2023-03-28": {
+        "users": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 12,
+          "hll": 12.004396678196791,
+          "rel_error": 0.0003663898497325846
+        },
+        "n_rows": 12
+      },
+      "2023-03-29": {
+        "users": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "n_rows": 6
+      },
+      "2023-03-30": {
+        "users": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "n_rows": 7
+      },
+      "2023-03-31": {
+        "users": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "n_rows": 5
+      },
+      "2023-04-01": {
+        "users": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "sessions": {
+          "exact": 1,
+          "hll": 1.0000305188197178,
+          "rel_error": 3.051881971782855e-05
+        },
+        "runs": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "n_rows": 2
+      },
+      "2023-04-02": {
+        "users": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "sessions": {
+          "exact": 2,
+          "hll": 2.000122080247517,
+          "rel_error": 6.104012375840462e-05
+        },
+        "runs": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "n_rows": 4
+      },
+      "2023-04-03": {
+        "users": {
+          "exact": 12,
+          "hll": 12.004396678196791,
+          "rel_error": 0.0003663898497325846
+        },
+        "sessions": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "runs": {
+          "exact": 14,
+          "hll": 14.005984854896356,
+          "rel_error": 0.00042748963545400997
+        },
+        "n_rows": 14
+      },
+      "2023-04-04": {
+        "users": {
+          "exact": 8,
+          "hll": 8.001953761015345,
+          "rel_error": 0.00024422012691815986
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 14,
+          "hll": 14.005984854896356,
+          "rel_error": 0.00042748963545400997
+        },
+        "n_rows": 14
+      },
+      "2023-04-05": {
+        "users": {
+          "exact": 11,
+          "hll": 11.00369428057412,
+          "rel_error": 0.00033584368855634557
+        },
+        "sessions": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "runs": {
+          "exact": 18,
+          "hll": 18.0098949432485,
+          "rel_error": 0.0005497190693611506
+        },
+        "n_rows": 18
+      },
+      "2023-04-06": {
+        "users": {
+          "exact": 6,
+          "hll": 6.001098901106984,
+          "rel_error": 0.00018315018449740114
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 7,
+          "hll": 7.001495787389049,
+          "rel_error": 0.0002136839127213313
+        },
+        "n_rows": 7
+      },
+      "2023-04-07": {
+        "users": {
+          "exact": 17,
+          "hll": 17.008825685611672,
+          "rel_error": 0.0005191579771571873
+        },
+        "sessions": {
+          "exact": 5,
+          "hll": 5.0007630947088195,
+          "rel_error": 0.00015261894176390455
+        },
+        "runs": {
+          "exact": 20,
+          "hll": 20.012216974460493,
+          "rel_error": 0.0006108487230246596
+        },
+        "n_rows": 20
+      },
+      "2023-04-08": {
+        "users": {
+          "exact": 20,
+          "hll": 20.012216974460493,
+          "rel_error": 0.0006108487230246596
+        },
+        "sessions": {
+          "exact": 4,
+          "hll": 4.000488360737401,
+          "rel_error": 0.0001220901843501654
+        },
+        "runs": {
+          "exact": 24,
+          "hll": 24.01759531001758,
+          "rel_error": 0.0007331379173991515
+        },
+        "n_rows": 24
+      },
+      "2023-04-09": {
+        "users": {
+          "exact": 11,
+          "hll": 11.00369428057412,
+          "rel_error": 0.00033584368855634557
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 11,
+          "hll": 11.00369428057412,
+          "rel_error": 0.00033584368855634557
+        },
+        "n_rows": 11
+      },
+      "2023-04-10": {
+        "users": {
+          "exact": 12,
+          "hll": 12.004396678196791,
+          "rel_error": 0.0003663898497325846
+        },
+        "sessions": {
+          "exact": 3,
+          "hll": 3.000274691735112,
+          "rel_error": 9.15639117039883e-05
+        },
+        "runs": {
+          "exact": 14,
+          "hll": 14.005984854896356,
+          "rel_error": 0.00042748963545400997
+        },
+        "n_rows": 14
+      }
+    },
+    "merged": {
+      "n_days": 69,
+      "users": {
+        "exact": 1168,
+        "hll": 1166.5619876095545,
+        "rel_error": 0.0012311749918197475
+      },
+      "sessions": {
+        "exact": 234,
+        "hll": 235.68710350326577,
+        "rel_error": 0.007209844031050318
+      },
+      "runs": {
+        "exact": 2000,
+        "hll": 1993.506116408641,
+        "rel_error": 0.003246941795679504
+      },
+      "returning": {
+        "first_two_days_overlap_users": 0
+      },
+      "note": "Merged HLL++ = union of per-day sketches; returning users counted once."
+    }
+  },
+  "frequent_items": {
+    "algorithm": "weighted Misra-Gries (decrement-all when full)",
+    "report": "[lower_bound, upper_bound] = [\u00ea, \u00ea + W/k]",
+    "k_grid": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "by_k": {
+      "32": {
+        "k": 32,
+        "coverage": true,
+        "n_covered": 10,
+        "n_checked": 10,
+        "heavy_hitters": [
+          {
+            "rank": 1,
+            "user_hash": "48f53af90a4a806d",
+            "exact_tokens": 8134.0,
+            "lower_bound": 3794.0,
+            "upper_bound": 9411.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 2,
+            "user_hash": "e644072011760f39",
+            "exact_tokens": 7554.0,
+            "lower_bound": 1991.0,
+            "upper_bound": 7608.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 3,
+            "user_hash": "c3f916f2b38ab37d",
+            "exact_tokens": 5187.0,
+            "lower_bound": 2175.0,
+            "upper_bound": 7792.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 4,
+            "user_hash": "be2a3939f190b119",
+            "exact_tokens": 4852.0,
+            "lower_bound": 2391.0,
+            "upper_bound": 8008.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 5,
+            "user_hash": "4d7fea0fd7c723c4",
+            "exact_tokens": 3118.0,
+            "lower_bound": 0.0,
+            "upper_bound": 5617.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 6,
+            "user_hash": "7c1485225a6fdb77",
+            "exact_tokens": 3037.0,
+            "lower_bound": 0.0,
+            "upper_bound": 5617.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 7,
+            "user_hash": "7567265861faf4c1",
+            "exact_tokens": 2620.0,
+            "lower_bound": 0.0,
+            "upper_bound": 5617.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 8,
+            "user_hash": "e98cf87720f9a08c",
+            "exact_tokens": 2406.0,
+            "lower_bound": 219.0,
+            "upper_bound": 5836.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 9,
+            "user_hash": "c24ca20b1d261b7b",
+            "exact_tokens": 2387.0,
+            "lower_bound": 158.0,
+            "upper_bound": 5775.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 10,
+            "user_hash": "30c8f6fcf627c0e5",
+            "exact_tokens": 2303.0,
+            "lower_bound": 227.0,
+            "upper_bound": 5844.0,
+            "interval_covers_truth": true
+          }
+        ]
+      },
+      "64": {
+        "k": 64,
+        "coverage": true,
+        "n_covered": 10,
+        "n_checked": 10,
+        "heavy_hitters": [
+          {
+            "rank": 1,
+            "user_hash": "48f53af90a4a806d",
+            "exact_tokens": 8134.0,
+            "lower_bound": 5836.0,
+            "upper_bound": 8469.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 2,
+            "user_hash": "e644072011760f39",
+            "exact_tokens": 7554.0,
+            "lower_bound": 4921.0,
+            "upper_bound": 7554.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 3,
+            "user_hash": "c3f916f2b38ab37d",
+            "exact_tokens": 5187.0,
+            "lower_bound": 2942.0,
+            "upper_bound": 5575.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 4,
+            "user_hash": "be2a3939f190b119",
+            "exact_tokens": 4852.0,
+            "lower_bound": 3690.0,
+            "upper_bound": 6323.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 5,
+            "user_hash": "4d7fea0fd7c723c4",
+            "exact_tokens": 3118.0,
+            "lower_bound": 717.0,
+            "upper_bound": 3350.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 6,
+            "user_hash": "7c1485225a6fdb77",
+            "exact_tokens": 3037.0,
+            "lower_bound": 424.0,
+            "upper_bound": 3057.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 7,
+            "user_hash": "7567265861faf4c1",
+            "exact_tokens": 2620.0,
+            "lower_bound": 201.0,
+            "upper_bound": 2834.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 8,
+            "user_hash": "e98cf87720f9a08c",
+            "exact_tokens": 2406.0,
+            "lower_bound": 586.0,
+            "upper_bound": 3219.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 9,
+            "user_hash": "c24ca20b1d261b7b",
+            "exact_tokens": 2387.0,
+            "lower_bound": 920.0,
+            "upper_bound": 3553.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 10,
+            "user_hash": "30c8f6fcf627c0e5",
+            "exact_tokens": 2303.0,
+            "lower_bound": 627.0,
+            "upper_bound": 3260.0,
+            "interval_covers_truth": true
+          }
+        ]
+      },
+      "128": {
+        "k": 128,
+        "coverage": true,
+        "n_covered": 10,
+        "n_checked": 10,
+        "heavy_hitters": [
+          {
+            "rank": 1,
+            "user_hash": "48f53af90a4a806d",
+            "exact_tokens": 8134.0,
+            "lower_bound": 6999.0,
+            "upper_bound": 8134.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 2,
+            "user_hash": "e644072011760f39",
+            "exact_tokens": 7554.0,
+            "lower_bound": 6419.0,
+            "upper_bound": 7554.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 3,
+            "user_hash": "c3f916f2b38ab37d",
+            "exact_tokens": 5187.0,
+            "lower_bound": 4088.0,
+            "upper_bound": 5223.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 4,
+            "user_hash": "be2a3939f190b119",
+            "exact_tokens": 4852.0,
+            "lower_bound": 4297.0,
+            "upper_bound": 5432.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 5,
+            "user_hash": "4d7fea0fd7c723c4",
+            "exact_tokens": 3118.0,
+            "lower_bound": 1983.0,
+            "upper_bound": 3118.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 6,
+            "user_hash": "7c1485225a6fdb77",
+            "exact_tokens": 3037.0,
+            "lower_bound": 1902.0,
+            "upper_bound": 3037.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 7,
+            "user_hash": "7567265861faf4c1",
+            "exact_tokens": 2620.0,
+            "lower_bound": 1485.0,
+            "upper_bound": 2620.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 8,
+            "user_hash": "e98cf87720f9a08c",
+            "exact_tokens": 2406.0,
+            "lower_bound": 1571.0,
+            "upper_bound": 2706.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 9,
+            "user_hash": "c24ca20b1d261b7b",
+            "exact_tokens": 2387.0,
+            "lower_bound": 1342.0,
+            "upper_bound": 2477.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 10,
+            "user_hash": "30c8f6fcf627c0e5",
+            "exact_tokens": 2303.0,
+            "lower_bound": 1395.0,
+            "upper_bound": 2530.0,
+            "interval_covers_truth": true
+          }
+        ]
+      },
+      "256": {
+        "k": 256,
+        "coverage": true,
+        "n_covered": 10,
+        "n_checked": 10,
+        "heavy_hitters": [
+          {
+            "rank": 1,
+            "user_hash": "48f53af90a4a806d",
+            "exact_tokens": 8134.0,
+            "lower_bound": 7723.0,
+            "upper_bound": 8134.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 2,
+            "user_hash": "e644072011760f39",
+            "exact_tokens": 7554.0,
+            "lower_bound": 7143.0,
+            "upper_bound": 7554.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 3,
+            "user_hash": "c3f916f2b38ab37d",
+            "exact_tokens": 5187.0,
+            "lower_bound": 4776.0,
+            "upper_bound": 5187.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 4,
+            "user_hash": "be2a3939f190b119",
+            "exact_tokens": 4852.0,
+            "lower_bound": 4620.0,
+            "upper_bound": 5031.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 5,
+            "user_hash": "4d7fea0fd7c723c4",
+            "exact_tokens": 3118.0,
+            "lower_bound": 2707.0,
+            "upper_bound": 3118.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 6,
+            "user_hash": "7c1485225a6fdb77",
+            "exact_tokens": 3037.0,
+            "lower_bound": 2626.0,
+            "upper_bound": 3037.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 7,
+            "user_hash": "7567265861faf4c1",
+            "exact_tokens": 2620.0,
+            "lower_bound": 2209.0,
+            "upper_bound": 2620.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 8,
+            "user_hash": "e98cf87720f9a08c",
+            "exact_tokens": 2406.0,
+            "lower_bound": 2054.0,
+            "upper_bound": 2465.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 9,
+            "user_hash": "c24ca20b1d261b7b",
+            "exact_tokens": 2387.0,
+            "lower_bound": 1981.0,
+            "upper_bound": 2392.0,
+            "interval_covers_truth": true
+          },
+          {
+            "rank": 10,
+            "user_hash": "30c8f6fcf627c0e5",
+            "exact_tokens": 2303.0,
+            "lower_bound": 1931.0,
+            "upper_bound": 2342.0,
+            "interval_covers_truth": true
+          }
+        ]
+      }
+    },
+    "all_k_full_coverage": true
+  },
+  "missing_usage": {
+    "n_runs": 2000,
+    "n_observed": 1840,
+    "n_missing": 160,
+    "missing_rate": 0.08,
+    "mean_tokens_skipna": 108.38532608695652,
+    "mean_tokens_zerofill": 99.7145,
+    "observed_token_total": 199429.0,
+    "zerofill_underestimate_frac": 0.08000000000000002,
+    "note": "Silent zero-fill treats unknown usage as 0, which pulls the mean down and reports a false 'those runs cost nothing' total."
+  },
+  "lang_top": {
+    "en": 1016,
+    "es": 503,
+    "ru": 199,
+    "zh": 72,
+    "de": 66,
+    "pt-BR": 33,
+    "fr": 30,
+    "ja": 24,
+    "ca": 20,
+    "pl": 17,
+    "eu": 8,
+    "vi": 4
+  },
+  "figure": "/workspace/pydata-hackathon/batch1/row_07_llm_telemetry_sketches/artifacts/row07_llm_telemetry_sketches.png"
+}

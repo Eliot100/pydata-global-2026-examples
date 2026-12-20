@@ -1,0 +1,115 @@
+{
+  "talk": "Nidhin Pattaniyil \u2014 Build, Trace, and Evaluate a Personalized Shopping Agent",
+  "stateless_vs_stateful": {
+    "turn1": {
+      "user": "what does 4K mean?",
+      "assistant": "4K (2160p) is Ultra HD at about 3840\u00d72160 pixels \u2014 four times the pixels of 1080p, so text and fine detail look sharper on a TV.",
+      "span": {
+        "turn": 1,
+        "input_tokens": 14,
+        "output_tokens": 34,
+        "latency_ms": 0.02,
+        "n_messages": 2,
+        "lost_antecedent": false
+      }
+    },
+    "stateless_turn2": {
+      "user": "how does that compare with 1080p?",
+      "assistant": "What do you mean 1080p? I don't have the previous context.",
+      "span": {
+        "turn": 2,
+        "input_tokens": 17,
+        "output_tokens": 14,
+        "latency_ms": 0.008,
+        "n_messages": 2,
+        "lost_antecedent": true
+      },
+      "failed": true
+    },
+    "stateful_turn2": {
+      "user": "how does that compare with 1080p?",
+      "assistant": "1080p is Full HD (1920\u00d71080). 4K has four times the pixels, so on a 55-inch TV 4K looks sharper; 1080p is fine for a smaller screen or a tighter budget.",
+      "span": {
+        "turn": 2,
+        "input_tokens": 56,
+        "output_tokens": 39,
+        "latency_ms": 0.014,
+        "n_messages": 4,
+        "lost_antecedent": false
+      },
+      "failed": false
+    },
+    "lesson": "LLM APIs are stateless; a follow-up must resend full history or the antecedent is lost."
+  },
+  "mcp_tools": [
+    {
+      "name": "search_products",
+      "description": "Search the catalog by free-text query with optional max_price and category filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "max_price": {
+            "type": "number"
+          },
+          "category": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_product_details",
+      "description": "Return the full product record for a catalog product_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id"
+        ]
+      }
+    }
+  ],
+  "tool_call_example": [
+    {
+      "id": 1,
+      "title": "55-inch 4K TV",
+      "price": 379.0,
+      "category": "tvs"
+    }
+  ],
+  "trajectory": {
+    "gold": [
+      {
+        "name": "get_product_details",
+        "args": {
+          "product_id": 1
+        }
+      },
+      {
+        "name": "get_product_details",
+        "args": {
+          "product_id": 2
+        }
+      }
+    ],
+    "forward": {
+      "exact": true,
+      "order_insensitive": true
+    },
+    "reversed": {
+      "exact": false,
+      "order_insensitive": true
+    },
+    "lesson": "Exact-order matching falsely fails valid non-deterministic trajectories (A then B vs B then A)."
+  }
+}

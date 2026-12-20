@@ -1,0 +1,24 @@
+{
+  "retry_uris": [
+    "s3://run-data/run_retry/train/1/train.parquet",
+    "s3://run-data/run_retry/train/2/train.parquet"
+  ],
+  "retry_never_collide": true,
+  "clean_train_uri": "s3://run-data/run_clean/train/1/train.parquet",
+  "n_activities": 10,
+  "n_was_generated_by": 10,
+  "n_used": 10,
+  "buggy_commit": "deadbeef",
+  "blast_artifacts": [
+    "s3://run-data/run_buggy/ingest/1/raw.parquet",
+    "s3://run-data/run_buggy/register/1/model.bin",
+    "s3://run-data/run_buggy/train/1/train.parquet"
+  ],
+  "blast_activities": [
+    "run_buggy:register:1",
+    "run_buggy:train:1"
+  ],
+  "blast_models": [
+    "s3://run-data/run_buggy/register/1/model.bin"
+  ]
+}

@@ -1,0 +1,1 @@
+{"attempt": "1", "git_commit": "7f3a1c0", "image_digest": "sha256:c1ea0001", "inputs": ["hf://fancyzhx/ag_news"], "metrics": {"corrupt": "False", "n": "400", "n_classes": "4"}, "outputs": ["s3://run-data/run_07/ingest_labels/1/labels.json"], "run_id": "run_07", "status": "success", "task": "ingest_labels", "timestamp": "2026-04-18T16:30:00Z"}

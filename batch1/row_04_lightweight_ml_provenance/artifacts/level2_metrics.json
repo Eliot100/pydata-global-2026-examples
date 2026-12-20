@@ -1,0 +1,169 @@
+{
+  "source_url": "https://datasets-server.huggingface.co/rows?dataset=fancyzhx/ag_news&config=default&split=train&offset=0&length=100",
+  "dataset": "fancyzhx/ag_news",
+  "n_rows": 1000,
+  "n_runs": 12,
+  "n_activities": 86,
+  "n_was_generated_by": 98,
+  "n_used": 122,
+  "n_reachability": 248,
+  "n_pointers": 86,
+  "retry_uris_distinct": true,
+  "forensics": {
+    "bad_window": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "flagged": [
+        "run_04",
+        "run_05"
+      ],
+      "truth": [
+        "run_04",
+        "run_05"
+      ]
+    },
+    "stale": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "flagged": [
+        "run_06",
+        "run_07"
+      ],
+      "truth": [
+        "run_06",
+        "run_07"
+      ]
+    },
+    "buggy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "flagged": [
+        "run_08",
+        "run_09",
+        "run_10"
+      ],
+      "truth": [
+        "run_08",
+        "run_09",
+        "run_10"
+      ]
+    },
+    "hetero": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "flagged": [
+        "run_11",
+        "run_12"
+      ],
+      "truth": [
+        "run_11",
+        "run_12"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "run_id": "run_01",
+      "scenario": "clean",
+      "accuracy": 0.79,
+      "f1_macro": 0.7458449697580132,
+      "model_uri": "s3://run-data/run_01/train/1/model.json",
+      "registry_uri": "s3://run-data/run_01/register/1/registry.json"
+    },
+    {
+      "run_id": "run_02",
+      "scenario": "clean",
+      "accuracy": 0.79,
+      "f1_macro": 0.7610862948916046,
+      "model_uri": "s3://run-data/run_02/train/1/model.json",
+      "registry_uri": "s3://run-data/run_02/register/1/registry.json"
+    },
+    {
+      "run_id": "run_03",
+      "scenario": "clean",
+      "accuracy": 0.77,
+      "f1_macro": 0.7118369457046846,
+      "model_uri": "s3://run-data/run_03/train/1/model.json",
+      "registry_uri": "s3://run-data/run_03/register/1/registry.json"
+    },
+    {
+      "run_id": "run_04",
+      "scenario": "bad_window",
+      "accuracy": 0.505,
+      "f1_macro": 0.474700325514279,
+      "model_uri": "s3://run-data/run_04/train/1/model.json",
+      "registry_uri": "s3://run-data/run_04/register/1/registry.json"
+    },
+    {
+      "run_id": "run_05",
+      "scenario": "bad_window",
+      "accuracy": 0.41,
+      "f1_macro": 0.3533829855625543,
+      "model_uri": "s3://run-data/run_05/train/1/model.json",
+      "registry_uri": "s3://run-data/run_05/register/1/registry.json"
+    },
+    {
+      "run_id": "run_06",
+      "scenario": "stale",
+      "accuracy": 0.8875,
+      "f1_macro": 0.47019867549668876,
+      "model_uri": "s3://run-data/run_06/train/1/model.json",
+      "registry_uri": "s3://run-data/run_06/register/1/registry.json"
+    },
+    {
+      "run_id": "run_07",
+      "scenario": "stale",
+      "accuracy": 0.875,
+      "f1_macro": 0.5495495495495496,
+      "model_uri": "s3://run-data/run_07/train/1/model.json",
+      "registry_uri": "s3://run-data/run_07/register/1/registry.json"
+    },
+    {
+      "run_id": "run_08",
+      "scenario": "buggy",
+      "accuracy": 0.475,
+      "f1_macro": 0.16101694915254236,
+      "model_uri": "s3://run-data/run_08/train/1/model.json",
+      "registry_uri": "s3://run-data/run_08/register/1/registry.json"
+    },
+    {
+      "run_id": "run_09",
+      "scenario": "buggy",
+      "accuracy": 0.475,
+      "f1_macro": 0.16101694915254236,
+      "model_uri": "s3://run-data/run_09/train/1/model.json",
+      "registry_uri": "s3://run-data/run_09/register/1/registry.json"
+    },
+    {
+      "run_id": "run_10",
+      "scenario": "buggy",
+      "accuracy": 0.475,
+      "f1_macro": 0.16101694915254236,
+      "model_uri": "s3://run-data/run_10/train/1/model.json",
+      "registry_uri": "s3://run-data/run_10/register/1/registry.json"
+    },
+    {
+      "run_id": "run_11",
+      "scenario": "hetero",
+      "accuracy": 0.785,
+      "f1_macro": 0.7471477228699769,
+      "model_uri": "s3://run-data/run_11/train/2/model.json",
+      "registry_uri": "s3://run-data/run_11/register/1/registry.json"
+    },
+    {
+      "run_id": "run_12",
+      "scenario": "hetero",
+      "accuracy": 0.785,
+      "f1_macro": 0.7653635778635779,
+      "model_uri": "s3://run-data/run_12/train/2/model.json",
+      "registry_uri": "s3://run-data/run_12/register/1/registry.json"
+    }
+  ],
+  "lab_controls": {
+    "bad_window_exact": true,
+    "stale_exact": true,
+    "buggy_exact": true,
+    "hetero_exact": true,
+    "retry_never_overwrite": true
+  }
+}
