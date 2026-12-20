@@ -1,0 +1,274 @@
+{
+  "talk": "Zulfian \u2014 From Messy CSV to Natural-Language Insights \u2014 PyData Global 2026",
+  "dataset": {
+    "name": "NYC TLC Yellow Taxi trip records, January 2023",
+    "path": "/workspace/pydata-hackathon/data/row29_nyc_taxi/yellow_tripdata_2023-01.parquet",
+    "source": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
+  },
+  "llm_executed": false,
+  "speaker_model_comparison_not_reproduced": {
+    "claim": "IBM Granite 4.1 3B via Ollama beat a 20B cloud model on structured output and beat Mistral 7B free-form prompts that collapsed when the dataset changed",
+    "status": "reported-by-speaker only; no LLM ran on this box"
+  },
+  "data_quality": {
+    "n_rows": 3066766,
+    "pickup_y2008": 2,
+    "pickup_y2022": 36,
+    "pickup_y2023": 3066728,
+    "pickup_2023_not_jan": 10,
+    "dropoff_y2009": 2,
+    "neg_fare": 25049,
+    "zero_fare": 1110,
+    "zero_distance": 45862,
+    "neg_distance": 0,
+    "null_passenger": 71743,
+    "zero_passenger": 51164,
+    "neg_total": 25204,
+    "dropoff_before_pickup": 3,
+    "payment_type_0": 71743,
+    "min_pickup": "2008-12-31T23:01:42",
+    "max_pickup": "2023-02-01T00:56:53",
+    "max_trip_distance": 258928.15,
+    "max_fare_amount": 1160.1,
+    "corr_distance_fare_raw": 0.01634001003810048,
+    "n_columns": 19,
+    "column_names": [
+      "VendorID",
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "passenger_count",
+      "trip_distance",
+      "RatecodeID",
+      "store_and_fwd_flag",
+      "PULocationID",
+      "DOLocationID",
+      "payment_type",
+      "fare_amount",
+      "extra",
+      "mta_tax",
+      "tip_amount",
+      "tolls_amount",
+      "improvement_surcharge",
+      "total_amount",
+      "congestion_surcharge",
+      "airport_fee"
+    ],
+    "file_mb": 47.673,
+    "corr_distance_fare_plausible": 0.9607998420725681,
+    "n_plausible_distance_fare": 2992417
+  },
+  "payment_type": [
+    {
+      "payment_type": 0,
+      "label": "0 (void/flex)",
+      "n": 71743,
+      "fare_sum": 1493804.4999999497
+    },
+    {
+      "payment_type": 1,
+      "label": "1 (card)",
+      "n": 2411462,
+      "fare_sum": 44997989.58000511
+    },
+    {
+      "payment_type": 2,
+      "label": "2 (cash)",
+      "n": 532241,
+      "fare_sum": 9624404.64999956
+    },
+    {
+      "payment_type": 3,
+      "label": "3 (no charge)",
+      "n": 18023,
+      "fare_sum": 146225.829999999
+    },
+    {
+      "payment_type": 4,
+      "label": "4 (dispute)",
+      "n": 33297,
+      "fare_sum": 65076.97999999998
+    }
+  ],
+  "walkthrough": {
+    "question": "trend of fare amount over time grouped by payment type 2 and 4",
+    "analyzer": "trend",
+    "raw_fill_missing_filter_column": true,
+    "clarifying_question": "Filter values [2, 4] have no column. Use payment_type?",
+    "user_confirmed_filter_column": "payment_type",
+    "chart_type_by_code": "line",
+    "n_trip_level": 565538,
+    "too_many_for_line_chart": true,
+    "n_daily_day_x_pt": 67,
+    "n_monthly_duckdb": 6,
+    "n_monthly_pandas_resample": 172,
+    "n_monthly_zero_filled": 166,
+    "n_monthly_nonzero": 6,
+    "pandas_resample_rows_by_payment_type": {
+      "2": 171,
+      "4": 1
+    },
+    "first_monthly_period": "2008-12",
+    "years_in_monthly": [
+      2008,
+      2022,
+      2023
+    ],
+    "dirty_dates_left_in_output": true,
+    "monthly": [
+      {
+        "period": "2008-12",
+        "payment_type": 2,
+        "n": 2,
+        "fare": 70.0
+      },
+      {
+        "period": "2022-10",
+        "payment_type": 2,
+        "n": 4,
+        "fare": 154.0
+      },
+      {
+        "period": "2022-12",
+        "payment_type": 2,
+        "n": 5,
+        "fare": 84.3
+      },
+      {
+        "period": "2023-01",
+        "payment_type": 2,
+        "n": 532227,
+        "fare": 9624062.149999563
+      },
+      {
+        "period": "2023-01",
+        "payment_type": 4,
+        "n": 33297,
+        "fare": 65076.97999999998
+      },
+      {
+        "period": "2023-02",
+        "payment_type": 2,
+        "n": 3,
+        "fare": 34.2
+      }
+    ],
+    "speaker_reported_monthly_rows": 172,
+    "speaker_reported_trip_level": "more than half a million"
+  },
+  "analyzer_suite": {
+    "n": 7,
+    "analyzers_covered": [
+      "compare",
+      "correlation",
+      "distribution",
+      "filter",
+      "summary",
+      "trend"
+    ],
+    "queries": [
+      {
+        "question": "top 15 PULocationID by how many records",
+        "analyzer": "summary",
+        "status": "ok",
+        "guard_ok": true,
+        "chart_type_by_code": "bar",
+        "elapsed_s": 0.036,
+        "n_result": 15,
+        "normalizer": "moved_count_from_measure_to_aggregation"
+      },
+      {
+        "question": "trend of fare amount over time grouped by payment type 2 and 4",
+        "analyzer": "trend",
+        "status": "ok",
+        "guard_ok": true,
+        "chart_type_by_code": "line",
+        "elapsed_s": 0.1462,
+        "n_result": 6,
+        "normalizer": null
+      },
+      {
+        "question": "filter rows with fare_amount greater than 50 and trip_distance less than 1",
+        "analyzer": "filter",
+        "status": "executed_dropped_clause",
+        "guard_ok": true,
+        "chart_type_by_code": "table",
+        "elapsed_s": 0.035,
+        "n_result": 1,
+        "n_matching": 201458,
+        "numeric_predicates_in_question": 2,
+        "kept": "fare_amount > 50",
+        "dropped": "trip_distance < 1",
+        "normalizer": null
+      },
+      {
+        "question": "compare mean fare_amount by VendorID",
+        "analyzer": "compare",
+        "status": "ok",
+        "guard_ok": true,
+        "chart_type_by_code": "bar",
+        "elapsed_s": 0.0648,
+        "n_result": 2,
+        "normalizer": null
+      },
+      {
+        "question": "distribution of trip_distance",
+        "analyzer": "distribution",
+        "status": "ok",
+        "guard_ok": true,
+        "chart_type_by_code": "histogram",
+        "elapsed_s": 0.1128,
+        "n_result": 7,
+        "normalizer": null
+      },
+      {
+        "question": "correlation between trip_distance and fare_amount",
+        "analyzer": "correlation",
+        "status": "ok",
+        "guard_ok": true,
+        "chart_type_by_code": "scatter",
+        "elapsed_s": 0.1148,
+        "n_result": 1,
+        "r": 0.01634001003810048,
+        "n": 3066766,
+        "normalizer": null
+      },
+      {
+        "question": "correlation between age and salary",
+        "analyzer": "correlation",
+        "status": "guard_rejected",
+        "guard_ok": false,
+        "chart_type_by_code": "scatter",
+        "elapsed_s": 0.1138,
+        "unguarded_r": 0.01634001003810048,
+        "unguarded_n": 3066766,
+        "substituted_columns": [
+          "trip_distance",
+          "fare_amount"
+        ],
+        "requested_missing": [
+          "age",
+          "salary"
+        ],
+        "normalizer": null
+      }
+    ]
+  },
+  "pandas_vs_duckdb": {
+    "n_rows_pandas_loaded": 3066766,
+    "duckdb_query_s": 0.47,
+    "pandas_load_s": 0.8318,
+    "pandas_groupby_s": 0.1206,
+    "pandas_total_s": 0.9524,
+    "speedup_total_vs_duckdb": 2.026,
+    "duckdb_rss_peak_mb": 294.1,
+    "pandas_rss_peak_mb": 1152.0,
+    "rss_ratio_pandas_over_duckdb": 3.92,
+    "fare_sum_check": 9689481.629999563,
+    "n_monthly_rows": 6,
+    "note": "Fresh subprocess per path. pandas materialises all 3.07M rows; DuckDB keeps the scan on disk and returns 6 rows."
+  },
+  "privacy_boundary": "only column names would reach an LLM; rows stay on disk",
+  "runtime_s": 4.2618,
+  "chart_png": "row29_messy_csv_nl_insights.png",
+  "extra_png": "row29_guards_and_normalizers.png"
+}

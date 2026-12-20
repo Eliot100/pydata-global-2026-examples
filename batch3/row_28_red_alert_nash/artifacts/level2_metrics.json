@@ -1,0 +1,1320 @@
+{
+  "talk": "Vincent D. Warmerdam \u2014 Python, meet Red Alert (and friends)",
+  "level": 2,
+  "data": {
+    "source": "speaker Datasette cnc_units duels + units (OpenRA 1v1, one seed each)",
+    "duels_csv": "/workspace/pydata-hackathon/data/row28_cnc/duels.csv",
+    "units_csv": "/workspace/pydata-hackathon/data/row28_cnc/units.csv",
+    "n_duels": 4510,
+    "n_units_table": 107,
+    "n_duel_units": {
+      "cnc": 18,
+      "ra": 17,
+      "d2k": 17
+    },
+    "mods": [
+      "cnc",
+      "ra",
+      "d2k"
+    ],
+    "budgets": [
+      2000,
+      10000,
+      20000,
+      50000,
+      100000
+    ],
+    "n_seeds": 1,
+    "payoff": "(atk_cost_left - def_cost_left) / (atk_cost_max + def_cost_max); antisymmetrised"
+  },
+  "outcomes": {
+    "winner_counts": {
+      "Defender": 2211,
+      "Attacker": 2200,
+      "Timeout": 92,
+      "Tie": 7
+    },
+    "n_timeout": 92,
+    "n_tie": 7,
+    "timeout_rate": 0.020399113082039913,
+    "tie_rate": 0.0015521064301552106,
+    "timeout_by_mod": {
+      "d2k": 75,
+      "ra": 2,
+      "cnc": 15
+    },
+    "timeout_rate_d2k": 0.05190311418685121,
+    "top_d2k_timeout_pairs": [
+      {
+        "attacker": "combat_tank_h",
+        "defender": "deviator",
+        "n": 5
+      },
+      {
+        "attacker": "stealth_raider",
+        "defender": "stealth_raider",
+        "n": 5
+      },
+      {
+        "attacker": "combat_tank_o",
+        "defender": "deviator",
+        "n": 4
+      },
+      {
+        "attacker": "devastator",
+        "defender": "deviator",
+        "n": 4
+      },
+      {
+        "attacker": "deviator",
+        "defender": "devastator",
+        "n": 4
+      },
+      {
+        "attacker": "combat_tank_a",
+        "defender": "deviator",
+        "n": 4
+      },
+      {
+        "attacker": "deviator",
+        "defender": "deviator",
+        "n": 4
+      },
+      {
+        "attacker": "deviator",
+        "defender": "combat_tank_h",
+        "n": 4
+      }
+    ],
+    "raw_mean_pay": -0.0043367938857379,
+    "raw_mean_abs_pay": 0.35717936248207727
+  },
+  "mirrors": {
+    "n": 260,
+    "winners": {
+      "Attacker": 139,
+      "Defender": 101,
+      "Timeout": 15,
+      "Tie": 5
+    },
+    "attacker_wins": 139,
+    "defender_wins": 101,
+    "mean_pay_attacker_edge": 0.022304628707985406,
+    "note": "diagonal of M is forced to 0; spawn-side bias is averaged out"
+  },
+  "nash": {
+    "d2k": {
+      "2000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 1.6937607170648824e-16,
+        "support_size": 3,
+        "support": [
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.4127516778523488
+          },
+          {
+            "code": "grenadier",
+            "name": "Grenadier",
+            "faction": "atreides",
+            "category": "infantry",
+            "cost": 80,
+            "weight": 0.3355704697986577
+          },
+          {
+            "code": "light_inf",
+            "name": "Light Infantry",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 50,
+            "weight": 0.25167785234899354
+          }
+        ],
+        "weights": {
+          "combat_tank_a": 0.0,
+          "combat_tank_h": 0.0,
+          "combat_tank_o": 0.0,
+          "devastator": 0.4127516778523488,
+          "deviator": 0.0,
+          "fremen": 0.0,
+          "grenadier": 0.3355704697986577,
+          "light_inf": 0.25167785234899354,
+          "missile_tank": 0.0,
+          "quad": 0.0,
+          "raider": 0.0,
+          "sardaukar": 0.0,
+          "siege_tank": 0.0,
+          "sonic_tank": 0.0,
+          "stealth_raider": 0.0,
+          "trike": 0.0,
+          "trooper": 0.0
+        }
+      },
+      "10000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 4.380176776841438e-17,
+        "support_size": 5,
+        "support": [
+          {
+            "code": "siege_tank",
+            "name": "Siege Tank",
+            "faction": "any",
+            "category": "vehicle",
+            "cost": 700,
+            "weight": 0.2564186551279687
+          },
+          {
+            "code": "sardaukar",
+            "name": "Sardaukar",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 120,
+            "weight": 0.25001671563369093
+          },
+          {
+            "code": "light_inf",
+            "name": "Light Infantry",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 50,
+            "weight": 0.23648914755257364
+          },
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.21893068886239714
+          },
+          {
+            "code": "grenadier",
+            "name": "Grenadier",
+            "faction": "atreides",
+            "category": "infantry",
+            "cost": 80,
+            "weight": 0.03814479282336968
+          }
+        ],
+        "weights": {
+          "combat_tank_a": 0.0,
+          "combat_tank_h": 0.0,
+          "combat_tank_o": 0.0,
+          "devastator": 0.21893068886239714,
+          "deviator": 0.0,
+          "fremen": 0.0,
+          "grenadier": 0.03814479282336968,
+          "light_inf": 0.23648914755257364,
+          "missile_tank": 0.0,
+          "quad": 0.0,
+          "raider": 0.0,
+          "sardaukar": 0.25001671563369093,
+          "siege_tank": 0.2564186551279687,
+          "sonic_tank": 0.0,
+          "stealth_raider": 0.0,
+          "trike": 0.0,
+          "trooper": 0.0
+        }
+      },
+      "20000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 1.2459626065784387e-17,
+        "support_size": 3,
+        "support": [
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.5314225266914395
+          },
+          {
+            "code": "light_inf",
+            "name": "Light Infantry",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 50,
+            "weight": 0.46214414759381917
+          },
+          {
+            "code": "trooper",
+            "name": "Trooper",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 90,
+            "weight": 0.0064333257147413045
+          }
+        ],
+        "weights": {
+          "combat_tank_a": 0.0,
+          "combat_tank_h": 0.0,
+          "combat_tank_o": 0.0,
+          "devastator": 0.5314225266914395,
+          "deviator": 0.0,
+          "fremen": 0.0,
+          "grenadier": 0.0,
+          "light_inf": 0.46214414759381917,
+          "missile_tank": 0.0,
+          "quad": 0.0,
+          "raider": 0.0,
+          "sardaukar": 0.0,
+          "siege_tank": 0.0,
+          "sonic_tank": 0.0,
+          "stealth_raider": 0.0,
+          "trike": 0.0,
+          "trooper": 0.0064333257147413045
+        }
+      },
+      "50000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 6.59924189241001e-17,
+        "support_size": 3,
+        "support": [
+          {
+            "code": "trooper",
+            "name": "Trooper",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 90,
+            "weight": 0.3824596473272508
+          },
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.3183892685551622
+          },
+          {
+            "code": "sonic_tank",
+            "name": "Sonic Tank",
+            "faction": "atreides",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.2991510841175871
+          }
+        ],
+        "weights": {
+          "combat_tank_a": 0.0,
+          "combat_tank_h": 0.0,
+          "combat_tank_o": 0.0,
+          "devastator": 0.3183892685551622,
+          "deviator": 0.0,
+          "fremen": 0.0,
+          "grenadier": 0.0,
+          "light_inf": 0.0,
+          "missile_tank": 0.0,
+          "quad": 0.0,
+          "raider": 0.0,
+          "sardaukar": 0.0,
+          "siege_tank": 0.0,
+          "sonic_tank": 0.2991510841175871,
+          "stealth_raider": 0.0,
+          "trike": 0.0,
+          "trooper": 0.3824596473272508
+        }
+      },
+      "100000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 9.627229497822941e-17,
+        "support_size": 5,
+        "support": [
+          {
+            "code": "deviator",
+            "name": "Deviator",
+            "faction": "ordos",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.35751350333841186
+          },
+          {
+            "code": "sonic_tank",
+            "name": "Sonic Tank",
+            "faction": "atreides",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.20794123678328666
+          },
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.1550544954865869
+          },
+          {
+            "code": "trooper",
+            "name": "Trooper",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 90,
+            "weight": 0.14928431763343591
+          },
+          {
+            "code": "fremen",
+            "name": "Fremen",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 200,
+            "weight": 0.13020644675827864
+          }
+        ],
+        "weights": {
+          "combat_tank_a": 0.0,
+          "combat_tank_h": 0.0,
+          "combat_tank_o": 0.0,
+          "devastator": 0.1550544954865869,
+          "deviator": 0.35751350333841186,
+          "fremen": 0.13020644675827864,
+          "grenadier": 0.0,
+          "light_inf": 0.0,
+          "missile_tank": 0.0,
+          "quad": 0.0,
+          "raider": 0.0,
+          "sardaukar": 0.0,
+          "siege_tank": 0.0,
+          "sonic_tank": 0.20794123678328666,
+          "stealth_raider": 0.0,
+          "trike": 0.0,
+          "trooper": 0.14928431763343591
+        }
+      }
+    },
+    "ra": {
+      "2000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 6.938893903907228e-17,
+        "support_size": 3,
+        "support": [
+          {
+            "code": "e1",
+            "name": "Rifle Infantry",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 100,
+            "weight": 0.41818181818181815
+          },
+          {
+            "code": "3tnk",
+            "name": "Heavy Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 1150,
+            "weight": 0.390909090909091
+          },
+          {
+            "code": "4tnk",
+            "name": "Mammoth Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 2000,
+            "weight": 0.1909090909090908
+          }
+        ],
+        "weights": {
+          "1tnk": 0.0,
+          "2tnk": 0.0,
+          "3tnk": 0.390909090909091,
+          "4tnk": 0.1909090909090908,
+          "apc": 0.0,
+          "arty": 0.0,
+          "dog": 0.0,
+          "e1": 0.41818181818181815,
+          "e2": 0.0,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e7": 0.0,
+          "ftrk": 0.0,
+          "jeep": 0.0,
+          "shok": 0.0,
+          "ttnk": 0.0,
+          "v2rl": 0.0
+        }
+      },
+      "10000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 3.469446951953614e-17,
+        "support_size": 7,
+        "support": [
+          {
+            "code": "4tnk",
+            "name": "Mammoth Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 2000,
+            "weight": 0.42062183035196765
+          },
+          {
+            "code": "e3",
+            "name": "Rocket Soldier",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 300,
+            "weight": 0.2816997491135139
+          },
+          {
+            "code": "shok",
+            "name": "Shock Trooper",
+            "faction": "russia",
+            "category": "infantry",
+            "cost": 350,
+            "weight": 0.08568751155084373
+          },
+          {
+            "code": "e1",
+            "name": "Rifle Infantry",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 100,
+            "weight": 0.08253298545304578
+          },
+          {
+            "code": "3tnk",
+            "name": "Heavy Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 1150,
+            "weight": 0.048833932144286045
+          },
+          {
+            "code": "arty",
+            "name": "Artillery",
+            "faction": "allies",
+            "category": "vehicle",
+            "cost": 850,
+            "weight": 0.042430980366520314
+          },
+          {
+            "code": "v2rl",
+            "name": "V2 Rocket Launcher",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 900,
+            "weight": 0.038193011019822545
+          }
+        ],
+        "weights": {
+          "1tnk": 0.0,
+          "2tnk": 0.0,
+          "3tnk": 0.048833932144286045,
+          "4tnk": 0.42062183035196765,
+          "apc": 0.0,
+          "arty": 0.042430980366520314,
+          "dog": 0.0,
+          "e1": 0.08253298545304578,
+          "e2": 0.0,
+          "e3": 0.2816997491135139,
+          "e4": 0.0,
+          "e7": 0.0,
+          "ftrk": 0.0,
+          "jeep": 0.0,
+          "shok": 0.08568751155084373,
+          "ttnk": 0.0,
+          "v2rl": 0.038193011019822545
+        }
+      },
+      "20000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 1.1102230246251565e-16,
+        "support_size": 5,
+        "support": [
+          {
+            "code": "3tnk",
+            "name": "Heavy Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 1150,
+            "weight": 0.38018564291320445
+          },
+          {
+            "code": "e1",
+            "name": "Rifle Infantry",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 100,
+            "weight": 0.2724098770718408
+          },
+          {
+            "code": "4tnk",
+            "name": "Mammoth Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 2000,
+            "weight": 0.1863757471558558
+          },
+          {
+            "code": "arty",
+            "name": "Artillery",
+            "faction": "allies",
+            "category": "vehicle",
+            "cost": 850,
+            "weight": 0.15767658274623422
+          },
+          {
+            "code": "e3",
+            "name": "Rocket Soldier",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 300,
+            "weight": 0.003352150112864712
+          }
+        ],
+        "weights": {
+          "1tnk": 0.0,
+          "2tnk": 0.0,
+          "3tnk": 0.38018564291320445,
+          "4tnk": 0.1863757471558558,
+          "apc": 0.0,
+          "arty": 0.15767658274623422,
+          "dog": 0.0,
+          "e1": 0.2724098770718408,
+          "e2": 0.0,
+          "e3": 0.003352150112864712,
+          "e4": 0.0,
+          "e7": 0.0,
+          "ftrk": 0.0,
+          "jeep": 0.0,
+          "shok": 0.0,
+          "ttnk": 0.0,
+          "v2rl": 0.0
+        }
+      },
+      "50000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 5.551115123125783e-17,
+        "support_size": 3,
+        "support": [
+          {
+            "code": "3tnk",
+            "name": "Heavy Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 1150,
+            "weight": 0.4366698404704414
+          },
+          {
+            "code": "arty",
+            "name": "Artillery",
+            "faction": "allies",
+            "category": "vehicle",
+            "cost": 850,
+            "weight": 0.3719137279409984
+          },
+          {
+            "code": "e1",
+            "name": "Rifle Infantry",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 100,
+            "weight": 0.19141643158856012
+          }
+        ],
+        "weights": {
+          "1tnk": 0.0,
+          "2tnk": 0.0,
+          "3tnk": 0.4366698404704414,
+          "4tnk": 0.0,
+          "apc": 0.0,
+          "arty": 0.3719137279409984,
+          "dog": 0.0,
+          "e1": 0.19141643158856012,
+          "e2": 0.0,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e7": 0.0,
+          "ftrk": 0.0,
+          "jeep": 0.0,
+          "shok": 0.0,
+          "ttnk": 0.0,
+          "v2rl": 0.0
+        }
+      },
+      "100000": {
+        "n_units": 17,
+        "n_duels": 289,
+        "value": -0.0,
+        "exploitability": 1.6653345369377348e-16,
+        "support_size": 5,
+        "support": [
+          {
+            "code": "arty",
+            "name": "Artillery",
+            "faction": "allies",
+            "category": "vehicle",
+            "cost": 850,
+            "weight": 0.45145582718875826
+          },
+          {
+            "code": "3tnk",
+            "name": "Heavy Tank",
+            "faction": "soviet",
+            "category": "vehicle",
+            "cost": 1150,
+            "weight": 0.2841118126200792
+          },
+          {
+            "code": "ttnk",
+            "name": "Tesla Tank",
+            "faction": "russia",
+            "category": "vehicle",
+            "cost": 1350,
+            "weight": 0.22056903762058155
+          },
+          {
+            "code": "shok",
+            "name": "Shock Trooper",
+            "faction": "russia",
+            "category": "infantry",
+            "cost": 350,
+            "weight": 0.032614334331906726
+          },
+          {
+            "code": "1tnk",
+            "name": "Light Tank",
+            "faction": "allies",
+            "category": "vehicle",
+            "cost": 700,
+            "weight": 0.011248988238674274
+          }
+        ],
+        "weights": {
+          "1tnk": 0.011248988238674274,
+          "2tnk": 0.0,
+          "3tnk": 0.2841118126200792,
+          "4tnk": 0.0,
+          "apc": 0.0,
+          "arty": 0.45145582718875826,
+          "dog": 0.0,
+          "e1": 0.0,
+          "e2": 0.0,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e7": 0.0,
+          "ftrk": 0.0,
+          "jeep": 0.0,
+          "shok": 0.032614334331906726,
+          "ttnk": 0.22056903762058155,
+          "v2rl": 0.0
+        }
+      }
+    },
+    "cnc": {
+      "2000": {
+        "n_units": 18,
+        "n_duels": 324,
+        "value": -0.0,
+        "exploitability": 0.0,
+        "support_size": 2,
+        "support": [
+          {
+            "code": "e5",
+            "name": "Chemical Warrior",
+            "faction": "nod",
+            "category": "infantry",
+            "cost": 300,
+            "weight": 0.5482912332838038
+          },
+          {
+            "code": "ftnk",
+            "name": "Flame Tank",
+            "faction": "nod",
+            "category": "vehicle",
+            "cost": 600,
+            "weight": 0.45170876671619614
+          }
+        ],
+        "weights": {
+          "apc": 0.0,
+          "arty": 0.0,
+          "bggy": 0.0,
+          "bike": 0.0,
+          "e1": 0.0,
+          "e2": 0.0,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e5": 0.5482912332838038,
+          "ftnk": 0.45170876671619614,
+          "htnk": 0.0,
+          "jeep": 0.0,
+          "ltnk": 0.0,
+          "mlrs": 0.0,
+          "msam": 0.0,
+          "mtnk": 0.0,
+          "rmbo": 0.0,
+          "stnk": 0.0
+        }
+      },
+      "10000": {
+        "n_units": 18,
+        "n_duels": 324,
+        "value": -0.0,
+        "exploitability": 2.0261570199409107e-15,
+        "support_size": 3,
+        "support": [
+          {
+            "code": "e2",
+            "name": "Grenadier",
+            "faction": "gdi",
+            "category": "infantry",
+            "cost": 160,
+            "weight": 0.4542813903534566
+          },
+          {
+            "code": "arty",
+            "name": "Artillery",
+            "faction": "nod",
+            "category": "vehicle",
+            "cost": 600,
+            "weight": 0.356058387033773
+          },
+          {
+            "code": "htnk",
+            "name": "Mammoth Tank",
+            "faction": "gdi",
+            "category": "vehicle",
+            "cost": 1800,
+            "weight": 0.18966022261277043
+          }
+        ],
+        "weights": {
+          "apc": 0.0,
+          "arty": 0.356058387033773,
+          "bggy": 0.0,
+          "bike": 0.0,
+          "e1": 0.0,
+          "e2": 0.4542813903534566,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e5": 0.0,
+          "ftnk": 0.0,
+          "htnk": 0.18966022261277043,
+          "jeep": 0.0,
+          "ltnk": 0.0,
+          "mlrs": 0.0,
+          "msam": 0.0,
+          "mtnk": 0.0,
+          "rmbo": 0.0,
+          "stnk": 0.0
+        }
+      },
+      "20000": {
+        "n_units": 18,
+        "n_duels": 324,
+        "value": -0.0,
+        "exploitability": 9.71445146547012e-17,
+        "support_size": 5,
+        "support": [
+          {
+            "code": "arty",
+            "name": "Artillery",
+            "faction": "nod",
+            "category": "vehicle",
+            "cost": 600,
+            "weight": 0.4154526698405462
+          },
+          {
+            "code": "e2",
+            "name": "Grenadier",
+            "faction": "gdi",
+            "category": "infantry",
+            "cost": 160,
+            "weight": 0.17592809732172457
+          },
+          {
+            "code": "e5",
+            "name": "Chemical Warrior",
+            "faction": "nod",
+            "category": "infantry",
+            "cost": 300,
+            "weight": 0.1538265775576882
+          },
+          {
+            "code": "htnk",
+            "name": "Mammoth Tank",
+            "faction": "gdi",
+            "category": "vehicle",
+            "cost": 1800,
+            "weight": 0.13339174934126088
+          },
+          {
+            "code": "msam",
+            "name": "Rocket Launcher",
+            "faction": "gdi",
+            "category": "vehicle",
+            "cost": 900,
+            "weight": 0.12140090593878007
+          }
+        ],
+        "weights": {
+          "apc": 0.0,
+          "arty": 0.4154526698405462,
+          "bggy": 0.0,
+          "bike": 0.0,
+          "e1": 0.0,
+          "e2": 0.17592809732172457,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e5": 0.1538265775576882,
+          "ftnk": 0.0,
+          "htnk": 0.13339174934126088,
+          "jeep": 0.0,
+          "ltnk": 0.0,
+          "mlrs": 0.0,
+          "msam": 0.12140090593878007,
+          "mtnk": 0.0,
+          "rmbo": 0.0,
+          "stnk": 0.0
+        }
+      },
+      "50000": {
+        "n_units": 18,
+        "n_duels": 324,
+        "value": -0.0,
+        "exploitability": 0.0,
+        "support_size": 1,
+        "support": [
+          {
+            "code": "msam",
+            "name": "Rocket Launcher",
+            "faction": "gdi",
+            "category": "vehicle",
+            "cost": 900,
+            "weight": 1.0
+          }
+        ],
+        "weights": {
+          "apc": 0.0,
+          "arty": 0.0,
+          "bggy": 0.0,
+          "bike": 0.0,
+          "e1": 0.0,
+          "e2": 0.0,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e5": 0.0,
+          "ftnk": 0.0,
+          "htnk": 0.0,
+          "jeep": 0.0,
+          "ltnk": 0.0,
+          "mlrs": 0.0,
+          "msam": 1.0,
+          "mtnk": 0.0,
+          "rmbo": 0.0,
+          "stnk": 0.0
+        }
+      },
+      "100000": {
+        "n_units": 18,
+        "n_duels": 324,
+        "value": -0.0,
+        "exploitability": 0.0,
+        "support_size": 1,
+        "support": [
+          {
+            "code": "msam",
+            "name": "Rocket Launcher",
+            "faction": "gdi",
+            "category": "vehicle",
+            "cost": 900,
+            "weight": 1.0
+          }
+        ],
+        "weights": {
+          "apc": 0.0,
+          "arty": 0.0,
+          "bggy": 0.0,
+          "bike": 0.0,
+          "e1": 0.0,
+          "e2": 0.0,
+          "e3": 0.0,
+          "e4": 0.0,
+          "e5": 0.0,
+          "ftnk": 0.0,
+          "htnk": 0.0,
+          "jeep": 0.0,
+          "ltnk": 0.0,
+          "mlrs": 0.0,
+          "msam": 1.0,
+          "mtnk": 0.0,
+          "rmbo": 0.0,
+          "stnk": 0.0
+        }
+      }
+    }
+  },
+  "support_sizes": {
+    "d2k": {
+      "2000": 3,
+      "10000": 5,
+      "20000": 3,
+      "50000": 3,
+      "100000": 5
+    },
+    "ra": {
+      "2000": 3,
+      "10000": 7,
+      "20000": 5,
+      "50000": 3,
+      "100000": 5
+    },
+    "cnc": {
+      "2000": 2,
+      "10000": 3,
+      "20000": 5,
+      "50000": 1,
+      "100000": 1
+    }
+  },
+  "budget_shift": {
+    "d2k_L1_50k_vs_100k": 0.9754399001933811,
+    "d2k_TV_50k_vs_100k": 0.48771995009669056,
+    "ra_L1_50k_vs_100k": 0.6879489188778448,
+    "ra_TV_50k_vs_100k": 0.3439744594389224
+  },
+  "speaker_comparison": {
+    "dune_50k_support": [
+      "devastator",
+      "sonic_tank",
+      "trooper"
+    ],
+    "dune_50k_weights": {
+      "trooper": 0.3824596473272508,
+      "devastator": 0.3183892685551622,
+      "sonic_tank": 0.2991510841175871
+    },
+    "dune_50k_matches_talk": true,
+    "dune_50k_factions": {
+      "trooper": "any",
+      "devastator": "harkonnen",
+      "sonic_tank": "atreides"
+    },
+    "dune_100k_support": [
+      "deviator",
+      "sonic_tank",
+      "devastator",
+      "trooper",
+      "fremen"
+    ],
+    "dune_100k_weights": {
+      "deviator": 0.35751350333841186,
+      "sonic_tank": 0.20794123678328666,
+      "devastator": 0.1550544954865869,
+      "trooper": 0.14928431763343591,
+      "fremen": 0.13020644675827864
+    },
+    "dune_100k_factions": {
+      "deviator": "ordos",
+      "sonic_tank": "atreides",
+      "devastator": "harkonnen",
+      "trooper": "any",
+      "fremen": "any"
+    },
+    "dune_100k_matches_50k_talk_mix": false,
+    "ra_50k_support": [
+      "3tnk",
+      "arty",
+      "e1"
+    ],
+    "ra_50k_weights": {
+      "3tnk": 0.4366698404704414,
+      "arty": 0.3719137279409984,
+      "e1": 0.19141643158856012
+    },
+    "ra_50k_matches_talk": true,
+    "ra_100k_support": [
+      "arty",
+      "3tnk",
+      "ttnk",
+      "shok",
+      "1tnk"
+    ],
+    "ra_100k_weights": {
+      "arty": 0.45145582718875826,
+      "3tnk": 0.2841118126200792,
+      "ttnk": 0.22056903762058155,
+      "shok": 0.032614334331906726,
+      "1tnk": 0.011248988238674274
+    },
+    "ra_100k_rifle_infantry_weight": 0.0,
+    "note": "Talk's Dune mix (Devastators + troopers + sonic tanks) is the LP Nash at budget 50,000, not 100,000. Talk's RA mix (rifle infantry, artillery, heavy tanks) is the LP Nash at 50,000; at 100,000 rifle infantry drops out and Tesla tanks enter. 50k Dune mixes Harkonnen + Atreides uniques + shared trooper; 100k adds the Ordos Deviator \u2014 the three-faction army the talk flags as illegal in-game."
+  },
+  "damped_br_vs_lp": {
+    "d2k_50k": {
+      "1.0": {
+        "rho": 1.0,
+        "n_iter": 4000,
+        "expl_final": 0.50199203187251,
+        "expl_mean_last": 0.4748242635216829,
+        "l1_cesaro_to_lp": 1.5,
+        "cesaro_top": [
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.25
+          },
+          {
+            "code": "deviator",
+            "name": "Deviator",
+            "faction": "ordos",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.25
+          },
+          {
+            "code": "grenadier",
+            "name": "Grenadier",
+            "faction": "atreides",
+            "category": "infantry",
+            "cost": 80,
+            "weight": 0.25
+          },
+          {
+            "code": "sardaukar",
+            "name": "Sardaukar",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 120,
+            "weight": 0.25
+          }
+        ]
+      },
+      "0.1": {
+        "rho": 0.1,
+        "n_iter": 4000,
+        "expl_final": 0.06509033652570897,
+        "expl_mean_last": 0.08904007206448865,
+        "l1_cesaro_to_lp": 0.2928951379414449,
+        "cesaro_top": [
+          {
+            "code": "trooper",
+            "name": "Trooper",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 90,
+            "weight": 0.31703954947479934
+          },
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.2924912882585311
+          },
+          {
+            "code": "sonic_tank",
+            "name": "Sonic Tank",
+            "faction": "atreides",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.2440215932959475
+          },
+          {
+            "code": "grenadier",
+            "name": "Grenadier",
+            "faction": "atreides",
+            "category": "infantry",
+            "cost": 80,
+            "weight": 0.07336922311484345
+          },
+          {
+            "code": "deviator",
+            "name": "Deviator",
+            "faction": "ordos",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.07307834585587929
+          }
+        ]
+      },
+      "0.01": {
+        "rho": 0.01,
+        "n_iter": 6000,
+        "expl_final": 0.023741502670392742,
+        "expl_mean_last": 0.02352500331825409,
+        "l1_cesaro_to_lp": 0.21522241329246966,
+        "cesaro_top": [
+          {
+            "code": "trooper",
+            "name": "Trooper",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 90,
+            "weight": 0.3410988938465835
+          },
+          {
+            "code": "sonic_tank",
+            "name": "Sonic Tank",
+            "faction": "atreides",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.3252836703549517
+          },
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.2521388153895948
+          },
+          {
+            "code": "deviator",
+            "name": "Deviator",
+            "faction": "ordos",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.08147862040887038
+          }
+        ]
+      },
+      "0.001": {
+        "rho": 0.001,
+        "n_iter": 12000,
+        "expl_final": 0.005223846360065515,
+        "expl_mean_last": 0.00570899482088654,
+        "l1_cesaro_to_lp": 0.003545261634947062,
+        "cesaro_top": [
+          {
+            "code": "trooper",
+            "name": "Trooper",
+            "faction": "any",
+            "category": "infantry",
+            "cost": 90,
+            "weight": 0.3818486695060768
+          },
+          {
+            "code": "devastator",
+            "name": "Devastator",
+            "faction": "harkonnen",
+            "category": "vehicle",
+            "cost": 1050,
+            "weight": 0.32014341451887435
+          },
+          {
+            "code": "sonic_tank",
+            "name": "Sonic Tank",
+            "faction": "atreides",
+            "category": "vehicle",
+            "cost": 1000,
+            "weight": 0.297989431121288
+          }
+        ]
+      }
+    },
+    "ra_50k_rho_0p01": {
+      "rho": 0.01,
+      "n_iter": 5000,
+      "expl_final": 0.01500381686570456,
+      "expl_mean_last": 0.012990464887197746,
+      "l1_cesaro_to_lp": 0.10311161047357875,
+      "cesaro_top": [
+        {
+          "code": "3tnk",
+          "name": "Heavy Tank",
+          "faction": "soviet",
+          "category": "vehicle",
+          "cost": 1150,
+          "weight": 0.40896992575555136
+        },
+        {
+          "code": "arty",
+          "name": "Artillery",
+          "faction": "allies",
+          "category": "vehicle",
+          "cost": 850,
+          "weight": 0.40110177714605766
+        },
+        {
+          "code": "e1",
+          "name": "Rifle Infantry",
+          "faction": "any",
+          "category": "infantry",
+          "cost": 100,
+          "weight": 0.16756054106666074
+        },
+        {
+          "code": "shok",
+          "name": "Shock Trooper",
+          "faction": "russia",
+          "category": "infantry",
+          "cost": 350,
+          "weight": 0.0223677560317301
+        }
+      ]
+    },
+    "note": "Damped BR with \u03c1=0.01 lowers exploitability to O(\u03c1) but the Ces\u00e0ro mix still leaks mass; \u03c1=0.001 Ces\u00e0ro tracks the LP Nash. LP exploitability is ~0."
+  },
+  "overweight_d2k_50k": {
+    "devastator": {
+      "overweight_unit": "devastator",
+      "bump": 0.2,
+      "best_response_unit": "trooper",
+      "best_response_payoff": 0.06339605734767025,
+      "exploitability": 0.06339605734767025,
+      "best_response_name": "Trooper"
+    },
+    "trooper": {
+      "overweight_unit": "trooper",
+      "bump": 0.2,
+      "best_response_unit": "sonic_tank",
+      "best_response_payoff": 0.06747301079568165,
+      "exploitability": 0.06747301079568165,
+      "best_response_name": "Sonic Tank"
+    },
+    "sonic_tank": {
+      "overweight_unit": "sonic_tank",
+      "bump": 0.2,
+      "best_response_unit": "devastator",
+      "best_response_payoff": 0.08105079681274907,
+      "exploitability": 0.08105079681274907,
+      "best_response_name": "Devastator"
+    }
+  },
+  "cnc_high_budget_pure_nash": {
+    "unit": "msam",
+    "name": "Rocket Launcher",
+    "budgets": [
+      50000,
+      100000
+    ],
+    "note": "Tiberian Dawn was not a talk equilibrium; the smash model finds a dominant unit at high budget."
+  },
+  "chart": "/workspace/pydata-hackathon/batch3/row_28_red_alert_nash/artifacts/row28_red_alert_nash.png",
+  "not_reproduced": [
+    "OpenRA engine, Lua battle script, video recordings, unit-count and surviving-cost curves",
+    "Marimo army-slider notebook and XC.dev sandbox",
+    "Heroes of Might and Magic, Factorio, Final Fantasy VIII cards, Plants vs Zombies",
+    "multi-seed duels (table is one seed each)",
+    "tech-tree timing, rush vs turtle, legal faction constraints, planning"
+  ],
+  "runtime_s": 0.881388927999069
+}

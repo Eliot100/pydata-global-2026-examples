@@ -1,0 +1,340 @@
+{
+  "talk": "Zulfian \u2014 From Messy CSV to Natural-Language Insights \u2014 PyData Global 2026",
+  "llm_executed": false,
+  "messy_csv": {
+    "n_rows": 48,
+    "raw_headers": [
+      "pressure [Pa]#",
+      "",
+      "temp_C",
+      "temp_C",
+      "batch",
+      "reading_time"
+    ],
+    "n_empty_headers": 1,
+    "n_duplicate_headers": 1,
+    "header_with_brackets_hash": "pressure [Pa]#",
+    "nan_rows_written": 2,
+    "inf_rows_written": 2
+  },
+  "munquet": {
+    "raw_header_errors": [
+      {
+        "index": 1,
+        "kind": "empty",
+        "name": ""
+      },
+      {
+        "index": 3,
+        "kind": "duplicate",
+        "name": "temp_C",
+        "first_index": 2
+      }
+    ],
+    "user_headers": [
+      "pressure_PA",
+      "humidity",
+      "temp_C",
+      "concentration",
+      "batch",
+      "reading_time"
+    ],
+    "parquet": "lab_readings.parquet",
+    "parquet_rows": 48,
+    "parquet_cols": 6,
+    "n_inf_kept": 2,
+    "n_nan_kept": 2,
+    "pyarrow_version": "26.0.1"
+  },
+  "nl_pipeline": {
+    "n_cases": 7,
+    "analyzers_covered": [
+      "compare",
+      "correlation",
+      "distribution",
+      "filter",
+      "summary",
+      "trend"
+    ],
+    "junk_rejected_before_schema": "please print a receipt",
+    "count_normalizer_fired": true,
+    "silent_substitution_caught": true,
+    "unguarded_would_return_corr": 0.08880543399084163,
+    "clarify_on_filter_values_without_column": true,
+    "multi_condition_filter_dropped_clause": true,
+    "privacy_boundary": "only column names would reach an LLM; rows never leave disk",
+    "llm_executed": false
+  },
+  "nl_cases": [
+    {
+      "question": "top 15 batches by how many records",
+      "analyzer": "summary",
+      "raw_fill": {
+        "group_by": "batch",
+        "measure": "count",
+        "aggregation": null,
+        "top_n": 15
+      },
+      "normalized": {
+        "group_by": "batch",
+        "measure": null,
+        "aggregation": "count",
+        "top_n": 15,
+        "_normalizer": "moved_count_from_measure_to_aggregation"
+      },
+      "normalizer_count_fix": "moved_count_from_measure_to_aggregation",
+      "chart_type_by_code": "bar",
+      "clarify_filter_column": false,
+      "numeric_predicates_in_question": 0,
+      "dropped_numeric_clause": false,
+      "guard_ok": true,
+      "guard_substituted": false,
+      "guard_missing": [],
+      "guard_filled_columns": [
+        "batch"
+      ],
+      "status": "ok",
+      "message": "executed",
+      "result_n": 5,
+      "unguarded_corr": null,
+      "schema_field_names": [
+        "group_by",
+        "measure",
+        "aggregation",
+        "top_n"
+      ]
+    },
+    {
+      "question": "correlation between age and salary",
+      "analyzer": "correlation",
+      "raw_fill": {
+        "column_a": "pressure_PA",
+        "column_b": "concentration"
+      },
+      "normalized": {
+        "column_a": "pressure_PA",
+        "column_b": "concentration"
+      },
+      "normalizer_count_fix": null,
+      "chart_type_by_code": "scatter",
+      "clarify_filter_column": false,
+      "numeric_predicates_in_question": 0,
+      "dropped_numeric_clause": false,
+      "guard_ok": false,
+      "guard_substituted": true,
+      "guard_missing": [
+        "age",
+        "salary"
+      ],
+      "guard_filled_columns": [
+        "pressure_PA",
+        "concentration"
+      ],
+      "status": "guard_rejected",
+      "message": "Question asked for ['age', 'salary'], which are not in the file. Refusing to silently substitute ['pressure_PA', 'concentration'].",
+      "result_n": 1,
+      "unguarded_corr": 0.08880543399084163,
+      "schema_field_names": [
+        "column_a",
+        "column_b"
+      ]
+    },
+    {
+      "question": "trend of concentration over time grouped by batch 2 and 4",
+      "analyzer": "trend",
+      "raw_fill": {
+        "measure": "concentration",
+        "time_column": "reading_time",
+        "group_by": "batch",
+        "aggregation": null,
+        "filter_column": null,
+        "filter_values": [
+          2,
+          4
+        ]
+      },
+      "normalized": {
+        "measure": "concentration",
+        "time_column": "reading_time",
+        "group_by": "batch",
+        "aggregation": "sum",
+        "filter_column": null,
+        "filter_values": [
+          2,
+          4
+        ]
+      },
+      "normalizer_count_fix": null,
+      "chart_type_by_code": "line",
+      "clarify_filter_column": true,
+      "numeric_predicates_in_question": 0,
+      "dropped_numeric_clause": false,
+      "guard_ok": true,
+      "guard_substituted": false,
+      "guard_missing": [],
+      "guard_filled_columns": [
+        "concentration",
+        "reading_time",
+        "batch"
+      ],
+      "status": "clarify",
+      "message": "Filter values [2, 4] have no column. Use batch? (tool asks; it does not guess)",
+      "result_n": null,
+      "unguarded_corr": null,
+      "schema_field_names": [
+        "measure",
+        "time_column",
+        "group_by",
+        "aggregation",
+        "filter_column",
+        "filter_values"
+      ]
+    },
+    {
+      "question": "filter rows with concentration greater than 10 and temp_C less than 0",
+      "analyzer": "filter",
+      "raw_fill": {
+        "column": "concentration",
+        "op": ">",
+        "value": 10
+      },
+      "normalized": {
+        "column": "concentration",
+        "op": ">",
+        "value": 10
+      },
+      "normalizer_count_fix": null,
+      "chart_type_by_code": "table",
+      "clarify_filter_column": false,
+      "numeric_predicates_in_question": 2,
+      "dropped_numeric_clause": true,
+      "guard_ok": true,
+      "guard_substituted": false,
+      "guard_missing": [],
+      "guard_filled_columns": [
+        "concentration"
+      ],
+      "status": "executed_dropped_clause",
+      "message": "Question has 2 numeric predicates; schema kept 1 (concentration > 10) and dropped the rest with no warning.",
+      "result_n": 1,
+      "unguarded_corr": null,
+      "schema_field_names": [
+        "column",
+        "op",
+        "value",
+        "second_column"
+      ]
+    },
+    {
+      "question": "summary of mean concentration by batch",
+      "analyzer": "summary",
+      "raw_fill": {
+        "group_by": "batch",
+        "measure": "concentration",
+        "aggregation": "mean",
+        "top_n": 10
+      },
+      "normalized": {
+        "group_by": "batch",
+        "measure": "concentration",
+        "aggregation": "mean",
+        "top_n": 10
+      },
+      "normalizer_count_fix": null,
+      "chart_type_by_code": "bar",
+      "clarify_filter_column": false,
+      "numeric_predicates_in_question": 0,
+      "dropped_numeric_clause": false,
+      "guard_ok": true,
+      "guard_substituted": false,
+      "guard_missing": [],
+      "guard_filled_columns": [
+        "batch",
+        "concentration"
+      ],
+      "status": "ok",
+      "message": "executed",
+      "result_n": 5,
+      "unguarded_corr": null,
+      "schema_field_names": [
+        "group_by",
+        "measure",
+        "aggregation",
+        "top_n"
+      ]
+    },
+    {
+      "question": "distribution of temp_C",
+      "analyzer": "distribution",
+      "raw_fill": {
+        "measure": "temp_C",
+        "bins": 6
+      },
+      "normalized": {
+        "measure": "temp_C",
+        "bins": 6
+      },
+      "normalizer_count_fix": null,
+      "chart_type_by_code": "histogram",
+      "clarify_filter_column": false,
+      "numeric_predicates_in_question": 0,
+      "dropped_numeric_clause": false,
+      "guard_ok": true,
+      "guard_substituted": false,
+      "guard_missing": [],
+      "guard_filled_columns": [
+        "temp_C"
+      ],
+      "status": "ok",
+      "message": "executed",
+      "result_n": 4,
+      "unguarded_corr": null,
+      "schema_field_names": [
+        "measure",
+        "bins"
+      ]
+    },
+    {
+      "question": "compare concentration by batch",
+      "analyzer": "compare",
+      "raw_fill": {
+        "group_by": "batch",
+        "measure": "concentration",
+        "aggregation": "mean"
+      },
+      "normalized": {
+        "group_by": "batch",
+        "measure": "concentration",
+        "aggregation": "mean"
+      },
+      "normalizer_count_fix": null,
+      "chart_type_by_code": "bar",
+      "clarify_filter_column": false,
+      "numeric_predicates_in_question": 0,
+      "dropped_numeric_clause": false,
+      "guard_ok": true,
+      "guard_substituted": false,
+      "guard_missing": [],
+      "guard_filled_columns": [
+        "batch",
+        "concentration"
+      ],
+      "status": "ok",
+      "message": "executed",
+      "result_n": 5,
+      "unguarded_corr": null,
+      "schema_field_names": [
+        "group_by",
+        "measure",
+        "aggregation"
+      ]
+    }
+  ],
+  "runtime_s": 0.2997,
+  "notes": {
+    "munquet_name": "Munquet on Flathub; transcript said Mooncake/Mancate",
+    "nan_inf_policy": "kept as data, not treated as conversion errors",
+    "schema_lesson": "field names group_by/measure beat generic x/y",
+    "chart_and_granularity": "chosen by code, not by the model"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "talk": {
+    "title": "Your RAG Pipeline Is a Data Pipeline \u2014 Freshness as a Contract",
+    "speaker": "Nitish Agarwal",
+    "venue": "PyData Global 2026",
+    "video": "https://www.youtube.com/watch?v=4hAPWJBr1FM"
+  },
+  "kind": "illustrative_toy",
+  "clock": {
+    "promo_published": "2026-03-06T18:00:00Z",
+    "nightly_rebuild": "2026-03-06T23:00:00Z",
+    "saturday_query": "2026-03-07T10:00:00Z",
+    "promo_expired": "2026-03-08T00:00:00Z",
+    "status_at_12_min": "2026-03-08T00:12:00Z",
+    "sunday_morning_customer": "2026-03-08T10:00:00Z"
+  },
+  "prices_usd": {
+    "promo": 19,
+    "regular": 99
+  },
+  "sla_minutes": {
+    "pricing": 10,
+    "content": 60
+  },
+  "dashboard_still_green": {
+    "vector_search_latency_ms": 42.0,
+    "latency_ok": true,
+    "nightly_job_exit": 0,
+    "golden_set_retrieval": 0.96,
+    "golden_set_ok": true,
+    "asks_is_this_still_true": false
+  },
+  "lag_minutes": {
+    "after_friday_nightly": 0.0,
+    "sunday_00_12": 12.0,
+    "sunday_morning": 600.0
+  },
+  "answers": {
+    "saturday_index": {
+      "path": "vector_index",
+      "sla_red": false,
+      "lag_minutes": 0.0,
+      "cited_body": "Pro plan is USD 19/month this weekend only. Promo expires Sunday at midnight.",
+      "quoted_price_usd": 19
+    },
+    "sunday_00_12_failover": {
+      "path": "live_call",
+      "sla_red": true,
+      "lag_minutes": 12.0,
+      "cited_body": "Pro plan is USD 99/month. The weekend promo has expired.",
+      "quoted_price_usd": 99
+    },
+    "sunday_morning_index_only_stale_usd": 19,
+    "sunday_morning_failover_usd": 99
+  },
+  "orphans": {
+    "n_parents": 8,
+    "orphan_keys_before_tombstone": [
+      "addon_backup"
+    ],
+    "ratio_before_tombstone": 0.125,
+    "ratio_after_tombstone": 0.0
+  },
+  "mismatch": {
+    "dim": 16,
+    "dims_match": true,
+    "mismatch_ratio": 0.125,
+    "clean_top1": "refund_overlay",
+    "mixed_top1": "help_getting_started",
+    "clean_swap_top1": "refund_overlay",
+    "refund_found_clean": true,
+    "refund_found_mixed": false,
+    "refund_found_clean_swap": true,
+    "clean_sim": 0.5728,
+    "mixed_sim": 0.2198
+  },
+  "permission": {
+    "citation": "internal_friday_plan",
+    "without_live_check": {
+      "action": "answer_then_deny",
+      "answered": true,
+      "leaked": true,
+      "later_access_denied": true,
+      "cited_body": "Friday plan: Team Atlas is in the blast radius of the schema cutover."
+    },
+    "with_live_check": {
+      "action": "refuse",
+      "answered": false,
+      "leaked": false,
+      "later_access_denied": false
+    }
+  },
+  "contract_tiles": {
+    "late_pricing_sun_00_12": {
+      "lag_minutes": 12.0,
+      "sla_minutes": 10,
+      "status": "RED",
+      "action": "live_call"
+    },
+    "dead_orphans_before_tombstone": {
+      "orphan_ratio": 0.125,
+      "sla": 0.0,
+      "status": "RED",
+      "action": "page_human"
+    },
+    "dead_orphans_after_tombstone": {
+      "orphan_ratio": 0.0,
+      "sla": 0.0,
+      "status": "GREEN"
+    },
+    "mismatch_rolling_two_models": {
+      "dim_a": 16,
+      "dim_b": 16,
+      "dims_match_so_check_is_silent": true,
+      "mismatch_ratio": 0.125,
+      "status": "RED",
+      "action": "page_human_then_clean_alias_swap",
+      "refund_found_clean": true,
+      "refund_found_mixed": false,
+      "refund_found_clean_swap": true
+    },
+    "permission_revoke": {
+      "without_live_check": "answer_then_deny",
+      "with_live_check": "refuse",
+      "status": "GREEN"
+    }
+  },
+  "contract": {
+    "version": 1,
+    "signals": {
+      "late": {
+        "pricing_sla_minutes": 10,
+        "content_sla_minutes": 60,
+        "on_breach": "live_call"
+      },
+      "dead": {
+        "orphan_chunk_ratio_sla": 0.0,
+        "on_breach": "page_human"
+      },
+      "mismatch": {
+        "version_mismatch_ratio_sla": 0.0,
+        "on_breach": "page_human",
+        "require_clean_alias_swap": true
+      },
+      "permission": {
+        "live_check_each_citation": true,
+        "on_revoke": "refuse"
+      }
+    }
+  },
+  "runtime_s": 0.0157
+}

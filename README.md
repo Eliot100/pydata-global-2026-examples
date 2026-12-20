@@ -50,7 +50,7 @@ Overview: [`batch1/SLIDE_PLAN_BATCH1.md`](batch1/SLIDE_PLAN_BATCH1.md) · manife
 
 Overview: [`batch2/SLIDE_PLAN_BATCH2.md`](batch2/SLIDE_PLAN_BATCH2.md) · manifest: [`batch2/manifest.json`](batch2/manifest.json)
 
-## Batch 3 (Rows 21–30; chunks 1–2 = Rows 21–24, 26–27)
+## Batch 3 (Rows 21–30; 9 actionable rows, Row 25 keynote skipped)
 
 | Row | Topic | Folder | Level 1 | Level 2 | Slide plan |
 |---|---|---|---|---|---|
@@ -60,6 +60,11 @@ Overview: [`batch2/SLIDE_PLAN_BATCH2.md`](batch2/SLIDE_PLAN_BATCH2.md) · manife
 | 24 | Dr. Nisha Arora — *Images Are Data - A scikit-image Segmentation Playbook* (BBBC039 nuclei) | [folder](batch3/row_24_skimage_segmentation) | [toy](batch3/row_24_skimage_segmentation/level1_toy.py) | [deep dive](batch3/row_24_skimage_segmentation/level2_deep_dive.py) | [plan](batch3/row_24_skimage_segmentation/slide_plan.md) |
 | 26 | Eyal Kazin — *Don't Stop 'til You Get Enough - Precision Is the Goal* (Hillstrom RCT) | [folder](batch3/row_26_precision_is_the_goal) | [toy](batch3/row_26_precision_is_the_goal/level1_toy.py) | [deep dive](batch3/row_26_precision_is_the_goal/level2_deep_dive.py) | [plan](batch3/row_26_precision_is_the_goal/slide_plan.md) |
 | 27 | Ángel Álvarez Pascua — *The Graph Is Guilty - Fraud Investigation in Python* (PaySim / Elliptic) | [folder](batch3/row_27_graph_is_guilty) | [toy](batch3/row_27_graph_is_guilty/level1_toy.py) | [deep dive](batch3/row_27_graph_is_guilty/level2_deep_dive.py) | [plan](batch3/row_27_graph_is_guilty/slide_plan.md) |
+| 28 | Vincent D. Warmerdam — *Python, meet Red Alert (and friends)* (speaker's C&C unit-duel Datasette, OpenRA) | [folder](batch3/row_28_red_alert_nash) | [toy](batch3/row_28_red_alert_nash/level1_toy.py) | [deep dive](batch3/row_28_red_alert_nash/level2_deep_dive.py) | [plan](batch3/row_28_red_alert_nash/slide_plan.md) |
+| 29 | Zulfian — *From Messy CSV to Natural-Language Insights* (NYC TLC Yellow Taxi Jan 2023) | [folder](batch3/row_29_messy_csv_nl_insights) | [toy](batch3/row_29_messy_csv_nl_insights/level1_toy.py) | [deep dive](batch3/row_29_messy_csv_nl_insights/level2_deep_dive.py) | [plan](batch3/row_29_messy_csv_nl_insights/slide_plan.md) |
+| 30 | Nitish Agarwal — *Your RAG Pipeline Is a Data Pipeline - Freshness as a Contract* (posit-dev/pointblank docstring CDC) | [folder](batch3/row_30_rag_freshness_contract) | [toy](batch3/row_30_rag_freshness_contract/level1_toy.py) | [deep dive](batch3/row_30_rag_freshness_contract/level2_deep_dive.py) | [plan](batch3/row_30_rag_freshness_contract/slide_plan.md) |
+
+Consolidated Batch 3 index: [SLIDE_PLAN_BATCH3.md](batch3/SLIDE_PLAN_BATCH3.md) · [manifest.json](batch3/manifest.json)
 
 ## Setup
 

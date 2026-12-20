@@ -1,0 +1,140 @@
+{
+  "talk": "Vincent D. Warmerdam \u2014 Python, meet Red Alert (and friends)",
+  "level": 1,
+  "data": "illustrative 3-unit RPS payoffs (not OpenRA duel outcomes); loop Devastator > Grenadier > Deviator > Devastator as in the talk",
+  "units": [
+    "Devastator",
+    "Grenadier",
+    "Deviator"
+  ],
+  "payoff_edges": {
+    "Devastator_beats_Grenadier": 0.8,
+    "Grenadier_beats_Deviator": 0.7,
+    "Deviator_beats_Devastator": 0.6
+  },
+  "M": [
+    [
+      0.0,
+      0.8,
+      -0.6
+    ],
+    [
+      -0.8,
+      0.0,
+      0.7
+    ],
+    [
+      0.6,
+      -0.7,
+      0.0
+    ]
+  ],
+  "antisymmetric": true,
+  "n_iter": 8000,
+  "x0": "pure Devastator",
+  "nash_lp": {
+    "mix": {
+      "Devastator": 0.33333333333333326,
+      "Grenadier": 0.28571428571428575,
+      "Deviator": 0.38095238095238093
+    },
+    "value": -0.0,
+    "exploitability": 6.952110844676575e-17
+  },
+  "nash_analytic": {
+    "Devastator": 0.33333333333333337,
+    "Grenadier": 0.28571428571428575,
+    "Deviator": 0.38095238095238104
+  },
+  "pure_army_scores": {
+    "Devastator_vs_Grenadier": 0.8,
+    "Grenadier_vs_Deviator": 0.7,
+    "Deviator_vs_Devastator": 0.6,
+    "Devastator_vs_Deviator_hard_counter": -0.6
+  },
+  "rho1_cycle_first_12": [
+    "Devastator",
+    "Deviator",
+    "Grenadier",
+    "Devastator",
+    "Deviator",
+    "Grenadier",
+    "Devastator",
+    "Deviator",
+    "Grenadier",
+    "Devastator",
+    "Deviator",
+    "Grenadier"
+  ],
+  "rho1_cycle_period": 3,
+  "dynamics": {
+    "1.0": {
+      "rho": 1.0,
+      "expl_final": 0.8,
+      "expl_min": 0.6,
+      "expl_mean_last": 0.700125,
+      "expl_at_200": 0.8,
+      "expl_at_2000": 0.8,
+      "cesaro_mix_last_10pct": {
+        "Devastator": 0.3325,
+        "Grenadier": 0.33375,
+        "Deviator": 0.33375
+      },
+      "l1_cesaro_to_nash": 0.09607142857142842
+    },
+    "0.1": {
+      "rho": 0.1,
+      "expl_final": 0.08698609703076786,
+      "expl_min": 0.05912510381556184,
+      "expl_mean_last": 0.08920656205435389,
+      "expl_at_200": 0.09665121886428747,
+      "expl_at_2000": 0.07835488728568588,
+      "cesaro_mix_last_10pct": {
+        "Devastator": 0.36388612229834627,
+        "Grenadier": 0.2728116032033287,
+        "Deviator": 0.36330227449831887
+      },
+      "l1_cesaro_to_nash": 0.06110557793003213
+    },
+    "0.01": {
+      "rho": 0.01,
+      "expl_final": 0.026048630554030564,
+      "expl_min": 0.02091048214180938,
+      "expl_mean_last": 0.02784924694285979,
+      "expl_at_200": 0.08794746924374353,
+      "expl_at_2000": 0.03127573535480949,
+      "cesaro_mix_last_10pct": {
+        "Devastator": 0.3389904109333399,
+        "Grenadier": 0.28338548388932455,
+        "Deviator": 0.37762410517733647
+      },
+      "l1_cesaro_to_nash": 0.011314155200012332
+    },
+    "0.001": {
+      "rho": 0.001,
+      "expl_final": 0.008762264086207436,
+      "expl_min": 0.007740473991539162,
+      "expl_mean_last": 0.008704580736277953,
+      "expl_at_200": 0.4911892976871816,
+      "expl_at_2000": 0.08149770664816607,
+      "cesaro_mix_last_10pct": {
+        "Devastator": 0.33514260418473724,
+        "Grenadier": 0.28502751491790496,
+        "Deviator": 0.37982988089735903
+      },
+      "l1_cesaro_to_nash": 0.003618541702806677
+    }
+  },
+  "overweight_devastator_plus_0p20": {
+    "mix_after_renorm": {
+      "Devastator": 0.44444444444444436,
+      "Grenadier": 0.23809523809523814,
+      "Deviator": 0.31746031746031744
+    },
+    "best_response_unit": "Deviator",
+    "exploitability": 0.09999999999999992,
+    "nash_exploitability": 6.952110844676575e-17
+  },
+  "takeaway": "rho=1 oscillates through one-unit RPS armies and stays fully exploitable; rho=0.01 damps exploitability to O(rho); rho=0.001 crawls. LP Nash mix is (b,c,a)/sum on this cycle.",
+  "runtime_s": 0.20665685899439268
+}

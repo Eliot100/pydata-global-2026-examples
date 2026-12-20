@@ -1,0 +1,387 @@
+{
+  "talk": {
+    "title": "Your RAG Pipeline Is a Data Pipeline \u2014 Freshness as a Contract",
+    "speaker": "Nitish Agarwal",
+    "venue": "PyData Global 2026",
+    "video": "https://www.youtube.com/watch?v=4hAPWJBr1FM"
+  },
+  "data": {
+    "repo": "https://github.com/posit-dev/pointblank",
+    "head": "81d6a46250a7dfb14e025140c6f6221aa0a345ac",
+    "cdc_path": "/workspace/pydata-hackathon/data/row30_rag_freshness/pointblank_docstring_cdc.json",
+    "description": "Docstring change-data-capture log built from the first-parent history of posit-dev/pointblank (package source pointblank/*.py). events=[committer_time, commit, op, path::name]; versions[key]=[[time, commit, docstring or null if deleted], ...] in order.",
+    "n_events": 4101,
+    "n_commits": 592,
+    "n_unique_keys": 2045,
+    "n_final_docs": 1888,
+    "n_deleted_at_head": 157,
+    "n_keys_with_ge2_versions": 672,
+    "ops": {
+      "add": 2079,
+      "update": 1831,
+      "delete": 191
+    },
+    "first_event": "2024-10-24T18:31:17+00:00",
+    "last_event": "2026-12-19T19:23:00+00:00",
+    "span_days": 786.036,
+    "sqlite_cdc": "/workspace/pydata-hackathon/batch3/row_30_rag_freshness_contract/artifacts/pointblank_cdc.sqlite",
+    "n_sqlite_rows": 4101
+  },
+  "contract_path": "/workspace/pydata-hackathon/batch3/row_30_rag_freshness_contract/artifacts/freshness_contract.yaml",
+  "sla_minutes": {
+    "pricing": 10,
+    "content": 60,
+    "learnings": 1440
+  },
+  "policies": {
+    "nightly_24h": "full rebuild at 00:00 UTC; 1 min rebuild; snapshot includes events <= start",
+    "periodic_6h": "full rebuild at 00/06/12/18 UTC; 1 min rebuild",
+    "incremental_cdc_30s": "apply each CDC event 30 s after commit, with tombstones on delete"
+  },
+  "event_wait": {
+    "nightly_24h": {
+      "n": 4101,
+      "p50_min": 508.1,
+      "p95_min": 1348.4833333333333,
+      "max_min": 1438.4333333333334,
+      "mean_min": 610.5673250426727,
+      "pct_wait_gt_10min": 99.9024628139478,
+      "pct_wait_gt_60min": 97.63472323823457,
+      "pct_wait_gt_24h": 0.0,
+      "p50_h": 8.468333333333334,
+      "p95_h": 22.474722222222223,
+      "max_h": 23.97388888888889
+    },
+    "periodic_6h": {
+      "n": 4101,
+      "p50_min": 173.4,
+      "p95_min": 320.2,
+      "max_min": 359.8333333333333,
+      "mean_min": 171.5622043404048,
+      "pct_wait_gt_10min": 97.19580590099976,
+      "pct_wait_gt_60min": 86.83247988295537,
+      "pct_wait_gt_24h": 0.0,
+      "p50_h": 2.89,
+      "p95_h": 5.336666666666667,
+      "max_h": 5.997222222222222
+    },
+    "incremental_cdc_30s": {
+      "n": 4101,
+      "p50_min": 0.5,
+      "p95_min": 0.5,
+      "max_min": 0.5,
+      "mean_min": 0.5,
+      "pct_wait_gt_10min": 0.0,
+      "pct_wait_gt_60min": 0.0,
+      "pct_wait_gt_24h": 0.0,
+      "p50_h": 0.008333333333333333,
+      "p95_h": 0.008333333333333333,
+      "max_h": 0.008333333333333333
+    }
+  },
+  "hourly_lag": {
+    "nightly_24h": {
+      "n": 18867,
+      "mean_h": 1.408637730193224,
+      "p50_h": 0.0,
+      "p95_h": 12.042138888888891,
+      "max_h": 23.95722222222222,
+      "pct_hours_lag_gt_10min": 15.943181215879578,
+      "pct_hours_lag_gt_60min": 14.89903005247257,
+      "time_weighted_note": "uniform hourly samples across the CDC span (plus endpoints)"
+    },
+    "periodic_6h": {
+      "n": 18867,
+      "mean_h": 0.1349435669570031,
+      "p50_h": 0.0,
+      "p95_h": 0.7307777777777786,
+      "max_h": 5.980555555555555,
+      "pct_hours_lag_gt_10min": 5.994593735093019,
+      "pct_hours_lag_gt_60min": 4.515821275242486,
+      "time_weighted_note": "uniform hourly samples across the CDC span (plus endpoints)"
+    },
+    "incremental_cdc_30s": {
+      "n": 18867,
+      "mean_h": 4.858571403332097e-07,
+      "p50_h": 0.0,
+      "p95_h": 0.0,
+      "max_h": 0.008055555555555555,
+      "pct_hours_lag_gt_10min": 0.0,
+      "pct_hours_lag_gt_60min": 0.0,
+      "time_weighted_note": "uniform hourly samples across the CDC span (plus endpoints)"
+    }
+  },
+  "head_lag_minutes": {
+    "nightly_24h": 801.8333333333334,
+    "periodic_6h": 0.0,
+    "incremental_cdc_30s": 0.0
+  },
+  "stale": {
+    "n_update_events_as_changed_queries": 1831,
+    "changed_doc_stale_rate_pct": {
+      "nightly_24h": 100.0,
+      "periodic_6h": 100.0,
+      "incremental_cdc_30s": 0.0
+    },
+    "time_weighted_mean_corpus_stale_pct": {
+      "nightly_24h": 1.2848629068951039,
+      "periodic_6h": 0.5555987306895247,
+      "incremental_cdc_30s": 0.0
+    },
+    "note": "changed_doc_stale_rate: immediately after each update, is the indexed body still the previous version? Incremental CDC applies the event so the rate is 0%. Rebuild policies stay stale until the next snapshot."
+  },
+  "orphans": {
+    "head_no_tombstone_ratio": 0.07677261613691931,
+    "head_no_tombstone_count": 157,
+    "head_no_tombstone_index_size": 2045,
+    "head_with_tombstone_ratio": 0.0,
+    "head_with_tombstone_count": 0,
+    "head_nightly_ratio": 0.0,
+    "head_nightly_count": 0,
+    "n_deleted_at_head": 157,
+    "sla": 0.0
+  },
+  "permission": {
+    "n_citations": 10,
+    "n_revoked": 3,
+    "revoked_keys": [
+      "pointblank/countries/__init__.py::clear_location",
+      "pointblank/metadata/_submission.py::_build_dataset_validation",
+      "pointblank/thresholds.py::FinalActions"
+    ],
+    "without_live_check_answers_on_revoked": 3,
+    "without_live_check_leak_rate": 1.0,
+    "with_live_check_refuses_on_revoked": 3,
+    "with_live_check_refuse_rate": 1.0,
+    "policy": "refuse rather than answer-then-deny"
+  },
+  "mismatch": {
+    "model_a": {
+      "id": "ibm-granite/granite-embedding-278m-multilingual",
+      "short": "Granite-278m"
+    },
+    "model_b": {
+      "id": "sentence-transformers/LaBSE",
+      "short": "LaBSE"
+    },
+    "n_docs": 80,
+    "n_overlay": 16,
+    "max_seq_length": 96,
+    "dim_a": 768,
+    "dim_b": 768,
+    "dims_match": true,
+    "traditional_dim_check": "GREEN",
+    "mismatch_ratio": 0.2,
+    "mean_same_doc_cosine": -0.06946033239364624,
+    "p10_same_doc_cosine": -0.11498476564884186,
+    "p90_same_doc_cosine": -0.020145414397120476,
+    "recall": {
+      "clean_A_r1": 1.0,
+      "clean_A_r5": 1.0,
+      "clean_B_r1": 0.9625,
+      "clean_B_r5": 1.0,
+      "mixed_Aquery_r1": 0.8,
+      "mixed_Aquery_r5": 0.8,
+      "Aquery_Bindex_r1": 0.0125,
+      "Aquery_Bindex_r5": 0.0625,
+      "overlay_clean_A_r1": 1.0,
+      "overlay_mixed_A_r1": 0.0,
+      "overlay_clean_A_r5": 1.0,
+      "overlay_mixed_A_r5": 0.0,
+      "overlay_clean_swap_B_r1": 0.9375,
+      "overlay_Aquery_Bindex_r1": 0.0,
+      "rest_mixed_A_r1": 1.0,
+      "rest_clean_A_r1": 1.0
+    },
+    "overlay_keys": [
+      "pointblank/validate.py::_create_expr_source_note_html",
+      "pointblank/validate.py::_create_health_score_html",
+      "pointblank/validate.py::_create_scored_note",
+      "pointblank/validate.py::_extract_enum_values",
+      "pointblank/validate.py::_geo_step_columns",
+      "pointblank/validate.py::_get_row_ranges",
+      "pointblank/validate.py::_is_string_date",
+      "pointblank/validate.py::_measure_cell_text",
+      "pointblank/validate.py::_placeholder_value",
+      "pointblank/validate.py::_resolve_step_missing_spec",
+      "pointblank/validate.py::_segment_scorecard",
+      "pointblank/validate.py::_step_report_anomaly",
+      "pointblank/validate.py::_tbl_match_spec_badge",
+      "pointblank/yaml.py::_NotDeclarative",
+      "pointblank/yaml.py::_parse_bundle_step",
+      "pointblank/yaml.py::load_yaml_config"
+    ],
+    "note": "Granite-278m and LaBSE both emit 768-d vectors, so a dashboard that only checks dimension stays GREEN while a rolling mixed index drops overlay recall. Clean-swap the alias; never coexist."
+  },
+  "contract_tiles_at_head": {
+    "nightly_24h": {
+      "late_pricing": {
+        "value": 801.833333,
+        "sla": 10.0,
+        "status": "RED",
+        "action": "live_call"
+      },
+      "late_content": {
+        "value": 801.833333,
+        "sla": 60.0,
+        "status": "RED",
+        "action": "live_call"
+      },
+      "late_learnings": {
+        "value": 801.833333,
+        "sla": 1440.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "dead_orphans": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "mismatch": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      }
+    },
+    "periodic_6h": {
+      "late_pricing": {
+        "value": 0.0,
+        "sla": 10.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_content": {
+        "value": 0.0,
+        "sla": 60.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_learnings": {
+        "value": 0.0,
+        "sla": 1440.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "dead_orphans": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "mismatch": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      }
+    },
+    "incremental_cdc_tombstones": {
+      "late_pricing": {
+        "value": 0.0,
+        "sla": 10.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_content": {
+        "value": 0.0,
+        "sla": 60.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_learnings": {
+        "value": 0.0,
+        "sla": 1440.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "dead_orphans": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "mismatch": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      }
+    },
+    "incremental_no_tombstones": {
+      "late_pricing": {
+        "value": 0.0,
+        "sla": 10.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_content": {
+        "value": 0.0,
+        "sla": 60.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_learnings": {
+        "value": 0.0,
+        "sla": 1440.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "dead_orphans": {
+        "value": 0.076773,
+        "sla": 0.0,
+        "status": "RED",
+        "action": "page_human"
+      },
+      "mismatch": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      }
+    },
+    "rolling_two_models": {
+      "late_pricing": {
+        "value": 0.0,
+        "sla": 10.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_content": {
+        "value": 0.0,
+        "sla": 60.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "late_learnings": {
+        "value": 0.0,
+        "sla": 1440.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "dead_orphans": {
+        "value": 0.0,
+        "sla": 0.0,
+        "status": "GREEN",
+        "action": "ok"
+      },
+      "mismatch": {
+        "value": 0.2,
+        "sla": 0.0,
+        "status": "RED",
+        "action": "page_human"
+      }
+    }
+  },
+  "chart": "/workspace/pydata-hackathon/batch3/row_30_rag_freshness_contract/artifacts/row30_rag_freshness_contract.png",
+  "not_reproduced": [
+    "Speaker's sample repository (pro-plan plus a refund overlay under a second embedding) was not located publicly.",
+    "No Postgres logical decoding; SQLite CDC is a faithful bookmark log of the real git events.",
+    "Rebuild duration is modelled as 1 minute (talk: 'a minute or so'), incremental apply as 30 s.",
+    "Queries for stale-answer are exact key lookups of updated docstrings, not an LLM generator."
+  ],
+  "runtime_s": 1.412,
+  "embed_runtime_s": 0.001
+}

@@ -1,0 +1,38 @@
+version: 1
+title: RAG freshness data contract
+talk: "Nitish Agarwal \u2014 Your RAG Pipeline Is a Data Pipeline \u2014 Freshness as a Contract"
+source:
+  repo: https://github.com/posit-dev/pointblank
+  cdc: /workspace/pydata-hackathon/data/row30_rag_freshness/pointblank_docstring_cdc.json
+  unit: docstring path::name as a RAG chunk
+signals:
+  late:
+    description: lag = now - oldest change not yet searchable (published vs searchable bookmarks;
+      git commit vs push)
+    classes:
+      pricing:
+        sla_minutes: 10
+        on_breach: live_call
+      content:
+        sla_minutes: 60
+        on_breach: live_call
+      learnings:
+        sla_minutes: 1440
+        on_breach: annotate_as_of
+  dead:
+    description: orphan chunks whose parent document was deleted
+    orphan_chunk_ratio:
+      sla: 0.0
+      on_breach: page_human
+  mismatch:
+    description: embedding-model upgrades keep the same dimension, so a rolling two-model
+      index silently splits retrieval; always clean-swap the alias
+    version_mismatch_ratio:
+      sla: 0.0
+      on_breach: page_human
+    require_clean_alias_swap: true
+  permission:
+    description: revokes are the same class as deletes
+    live_check_each_citation: true
+    on_revoke: refuse
+
