@@ -22,7 +22,7 @@
 - Four naive `while True` outcomes: (1) fenced JSON + `city_name` instead of `name` → **crash**; (2) `get_weather` → **crash** (`hallucinated_tool:get_weather`); (3) cyclic DAG A↔B → **runaway** at 12 steps; (4) timeout retries with no cap → **runaway** at 12 steps.
 - Harness: `extract_json` strips fences; `LookupCityArgs.model_validate` returns error-as-data (`name` field required); DAG validator rejects unknown tools and cycles **before** any call; budget pressure **1.0** action is `halt`. Thresholds **0.5** skip-optional, **0.8** skip-LLM, **1.0** halt.
 - JSON-fix path (talk: ~95%): **19 / 20 = 95%** of scripted malformed payloads recovered (parser + one retry after the Pydantic error). One garbage string stayed unrecoverable.
-- `LookupCity` JSON schema properties exported to the model: `country_code`, `name`. Runtime **0.164 s**.
+- `LookupCity` JSON schema properties exported to the model: `country_code`, `name`. Runtime **0.148 s**.
 
 **Short Code Snippet (error-as-data, then retry)**:
 ```python
@@ -61,11 +61,11 @@ if budget.pressure() >= 1.0:  # also 0.5 skip optional, 0.8 skip critic
 | Malformed JSON recovered | 0 / 8 | **8 / 8 (100%)** |
 | Missing-city replan | 0 (crash) | **3 / 3** |
 
-- **Parallel waves** (real 8.00–14.99 ms simulated I/O, GIL released): 1-wave, 6 lookups **68.6 ms → 15.1 ms (4.55×)**; multi-wave, 10 tools in 2 waves of 4 then 6 **120.4 ms → 31.2 ms (3.86×)**.
-- **3-tier memory** vs unbounded history over a 30-task session: last-call prompt **15,272** tok unbounded vs **985** tok 3-tier; cumulative billed **249,874** vs **28,097** (**8.89×**). Semantic cache **24 / 98 = 24.5%** hit on repeated city/country lookups (71 cached facts, 30 episodic summaries).
+- **Parallel waves** (real 8.00–14.99 ms simulated I/O, GIL released): 1-wave, 6 lookups **68.6 ms → 15.2 ms (4.52×)**; multi-wave, 10 tools in 2 waves of 4 then 6 **120.9 ms → 29.7 ms (4.07×)**.
+- **3-tier memory** vs unbounded history over a 30-task session: last-call prompt **15,274** tok unbounded vs **985** tok 3-tier; cumulative billed **249,908** vs **28,097** (**8.89×**). Semantic cache **24 / 98 = 24.5%** hit on repeated city/country lookups (71 cached facts, 30 episodic summaries).
 - **Budget pressure** on the Tokyo–Lisbon–Nairobi DAG: p=0.0 full (7 tools, 3 LLM); p=0.5 skip optional `CountryCityStats` (6 tools, 3 LLM, critic still runs); p=0.8 skip critic (6 tools, 1 planner LLM, asserts kept); p=1.0 halt (0 tools, 0 LLM, outcome `halt`).
 - **Tiered cost** (scripted tokens × list prices Opus USD 15/75, Sonnet 3/15, Haiku 0.25/1.25 per MTok): all-Opus **USD 1.7570** vs Opus planner **0.7520** + Haiku worker **0.0083** + Sonnet critic **0.1017** = **USD 0.8620** (**50.9%** saved).
-- Waterfall of one report from the `LM.complete` wrapper: plan **0.044 ms**, tools **85.6 ms**, deterministic assert **0.016 ms**, critic **0.019 ms** (11 spans). Runtime **1.054 s**.
+- Waterfall of one report from the `LM.complete` wrapper: plan **0.042 ms**, tools **85.7 ms**, deterministic assert **0.014 ms**, critic **0.024 ms** (11 spans). Runtime **1.049 s**.
 
 **Visual**:
 - Embed `/workspace/pydata-hackathon/batch4/row_37_llm_agent_harness_pure_python/artifacts/row37_llm_agent_harness_pure_python.png` (4-panel: A. naive vs harness completion by fault class; B. unbounded quadratic vs 3-tier linear prompt tokens + semantic cache; C. sequential vs ThreadPoolExecutor waves and the LM.complete waterfall; D. budget pressure 0.5 / 0.8 / 1.0 and Opus/Haiku/Sonnet cost).
