@@ -66,7 +66,7 @@ Overview: [`batch2/SLIDE_PLAN_BATCH2.md`](batch2/SLIDE_PLAN_BATCH2.md) · manife
 
 Consolidated Batch 3 index: [SLIDE_PLAN_BATCH3.md](batch3/SLIDE_PLAN_BATCH3.md) · [manifest.json](batch3/manifest.json)
 
-## Batch 4 (Rows 31–41; chunks 1–2 = Rows 32–37, Row 31 keynote skipped)
+## Batch 4 (Rows 31–41; 10 actionable rows, Row 31 keynote skipped)
 
 | Row | Topic | Folder | Level 1 | Level 2 | Slide plan |
 |---|---|---|---|---|---|
@@ -76,6 +76,12 @@ Consolidated Batch 3 index: [SLIDE_PLAN_BATCH3.md](batch3/SLIDE_PLAN_BATCH3.md) 
 | 35 | Pier Paolo La Pastina — *The illusion of sequential execution in PySpark* (NYC TLC Yellow Taxi + zones, Spark 4.3) | [folder](batch4/row_35_pyspark_sequential_illusion) | [toy](batch4/row_35_pyspark_sequential_illusion/level1_toy.py) | [deep dive](batch4/row_35_pyspark_sequential_illusion/level2_deep_dive.py) | [plan](batch4/row_35_pyspark_sequential_illusion/slide_plan.md) |
 | 36 | Kaushik Holla — *Retrain, Recalibrate, or Neither? Diagnosing Model Degradation* (UCI Credit Card Default, 30k accounts) | [folder](batch4/row_36_retrain_recalibrate_or_neither) | [toy](batch4/row_36_retrain_recalibrate_or_neither/level1_toy.py) | [deep dive](batch4/row_36_retrain_recalibrate_or_neither/level2_deep_dive.py) | [plan](batch4/row_36_retrain_recalibrate_or_neither/slide_plan.md) |
 | 37 | Bruno Gonçalves — *From Loop to Harness - Reliable LLM Agents in Pure Python* (GeoNames 34,298 cities, Pydantic v2 + DAG waves) | [folder](batch4/row_37_llm_agent_harness_pure_python) | [toy](batch4/row_37_llm_agent_harness_pure_python/level1_toy.py) | [deep dive](batch4/row_37_llm_agent_harness_pure_python/level2_deep_dive.py) | [plan](batch4/row_37_llm_agent_harness_pure_python/slide_plan.md) |
+| 38 | Scott Routledge — *Text-to-Analytics with Iceberg, PyDough, and BodoSQL* (NYC TLC 500k in PyIceberg + PyDough KG + DuckDB) | [folder](batch4/row_38_text_to_analytics_iceberg_pydough) | [toy](batch4/row_38_text_to_analytics_iceberg_pydough/level1_toy.py) | [deep dive](batch4/row_38_text_to_analytics_iceberg_pydough/level2_deep_dive.py) | [plan](batch4/row_38_text_to_analytics_iceberg_pydough/slide_plan.md) |
+| 39 | Shaurita D. Hutchins — *Building HPC Interfaces with Flask and Open OnDemand* (SDSC-SP2 59,715 HPC jobs + Polars lazy explorer + Flask) | [folder](batch4/row_39_hpc_interfaces_flask_ood) | [toy](batch4/row_39_hpc_interfaces_flask_ood/level1_toy.py) | [deep dive](batch4/row_39_hpc_interfaces_flask_ood/level2_deep_dive.py) | [plan](batch4/row_39_hpc_interfaces_flask_ood/slide_plan.md) |
+| 40 | Pushkar Devanahalli Gopalakrishna — *Sketching at Scale with Apache DataSketches* (NYC TLC 3.07M trips, HLL/Theta/KLL in SQLite KV) | [folder](batch4/row_40_apache_datasketches_at_scale) | [toy](batch4/row_40_apache_datasketches_at_scale/level1_toy.py) | [deep dive](batch4/row_40_apache_datasketches_at_scale/level2_deep_dive.py) | [plan](batch4/row_40_apache_datasketches_at_scale/slide_plan.md) |
+| 41 | Alain Andrade Valenzuela — *Data Science in Observational Astrophysics* (SDSS DR17 galaxy FITS + Astropy/Specutils/PyNeb) | [folder](batch4/row_41_observational_astrophysics_fits_pyneb) | [toy](batch4/row_41_observational_astrophysics_fits_pyneb/level1_toy.py) | [deep dive](batch4/row_41_observational_astrophysics_fits_pyneb/level2_deep_dive.py) | [plan](batch4/row_41_observational_astrophysics_fits_pyneb/slide_plan.md) |
+
+Consolidated Batch 4 index: [SLIDE_PLAN_BATCH4.md](batch4/SLIDE_PLAN_BATCH4.md) · [manifest.json](batch4/manifest.json)
 
 ## Setup
 
