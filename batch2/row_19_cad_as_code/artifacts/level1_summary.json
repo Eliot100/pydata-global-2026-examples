@@ -1,0 +1,92 @@
+{
+  "talk": "Takeo Shibata \u2014 CAD as Code \u2014 PyData Global 2026",
+  "video": "https://www.youtube.com/watch?v=aytH6uxYiG0",
+  "library": "build123d 0.15.0",
+  "params_mm": {
+    "width": 90.0,
+    "length": 115.0,
+    "thickness": 20.0,
+    "fillet_r": 8.0,
+    "hole_d": 5.0,
+    "hole_depth": 10.0,
+    "hole_inset": 12.0
+  },
+  "volume_mm3": 205115.840433,
+  "analytical_volume_mm3": 205115.840433,
+  "volume_rel_err": 0.0,
+  "mass_kg_steel_7850": 1.61015935,
+  "step_path": "plate_90x115x20.step",
+  "stl_path": "plate_90x115x20.stl",
+  "step_bytes": 49643,
+  "stl_bytes": 127084,
+  "step_sha256": "6371cdf93728ae733802e203e470d604829d205e38a190c54b01d7ab9348ca24",
+  "rerun_sha256": "6371cdf93728ae733802e203e470d604829d205e38a190c54b01d7ab9348ca24",
+  "reproducible_hash_match": true,
+  "reproducible_volume_match": true,
+  "gui_miss_sha256": "d85e0c85bd42bd6225581d898384f5a4263ebcf4bfc9bddf924831a67957918c",
+  "gui_miss_hash_match": false,
+  "gui_miss_volume_mm3": 205115.840433,
+  "thickness_3_to_5_mm": {
+    "volume_3mm": 30649.566,
+    "volume_5mm": 51082.611,
+    "ratio_5_over_3": 1.666667
+  },
+  "thickness_sweep": [
+    {
+      "thickness_mm": 3.0,
+      "hole_depth_mm": 3.0,
+      "volume_mm3": 30649.566,
+      "mass_kg": 0.240599,
+      "analytical_mm3": 30649.566
+    },
+    {
+      "thickness_mm": 5.0,
+      "hole_depth_mm": 5.0,
+      "volume_mm3": 51082.611,
+      "mass_kg": 0.400998,
+      "analytical_mm3": 51082.611
+    },
+    {
+      "thickness_mm": 10.0,
+      "hole_depth_mm": 10.0,
+      "volume_mm3": 102165.221,
+      "mass_kg": 0.801997,
+      "analytical_mm3": 102165.221
+    },
+    {
+      "thickness_mm": 20.0,
+      "hole_depth_mm": 10.0,
+      "volume_mm3": 205115.84,
+      "mass_kg": 1.610159,
+      "analytical_mm3": 205115.84
+    }
+  ],
+  "hole_depth_sweep": [
+    {
+      "hole_depth_mm": 5.0,
+      "volume_mm3": 205508.54,
+      "mass_kg": 1.613242
+    },
+    {
+      "hole_depth_mm": 10.0,
+      "volume_mm3": 205115.84,
+      "mass_kg": 1.610159
+    },
+    {
+      "hole_depth_mm": 15.0,
+      "volume_mm3": 204723.141,
+      "mass_kg": 1.607077
+    },
+    {
+      "hole_depth_mm": 20.0,
+      "volume_mm3": 204330.442,
+      "mass_kg": 1.603994
+    }
+  ],
+  "gmsh": {
+    "n_tets": 2957,
+    "n_nodes": 866,
+    "lc_mm": 10.0
+  },
+  "runtime_s": 0.434
+}

@@ -1,0 +1,382 @@
+{
+  "talk": {
+    "speakers": [
+      "Sheetal Borar",
+      "Niharika Krishnan"
+    ],
+    "title": "Personalization in the Era of AI \u2014 What happens to feature engineering?",
+    "event": "PyData Global 2026",
+    "video": "https://www.youtube.com/watch?v=ZFWtUqzZagc"
+  },
+  "priya_session": [
+    {
+      "event": "search",
+      "query": "ceramic vase",
+      "sku": null
+    },
+    {
+      "event": "click",
+      "query": null,
+      "sku": "planter_a_ceramic"
+    },
+    {
+      "event": "click",
+      "query": null,
+      "sku": "planter_b_hanging"
+    },
+    {
+      "event": "view",
+      "query": null,
+      "sku": "gift_wrap_kraft"
+    }
+  ],
+  "intents": {
+    "bag_of_events": "home-decor",
+    "sequential": "gift",
+    "takeaway": "independent events read home-decor; the journey reads gift"
+  },
+  "era1_feature_engineering": {
+    "gbdt_top": [
+      "vase_earthy_terracotta",
+      "gift_box_housewarming",
+      "photo_frame",
+      "candles_set",
+      "vase_white_gloss"
+    ],
+    "logistic_top": [
+      "vase_earthy_terracotta",
+      "gift_wrap_kraft",
+      "candles_set",
+      "throw_pillow",
+      "vase_white_gloss"
+    ],
+    "unlabeled_gbdt": 0.0023018451740506834,
+    "earthy_gbdt": 0.9933571327476652,
+    "gift_wrap_gbdt": 0.023780305899555983,
+    "candles_gbdt": 0.9480028606448939,
+    "unlabeled_miss": true,
+    "n_train": 2604,
+    "feature_importance": {
+      "minimalist_share_x_item": 13.0,
+      "item_is_minimalist": 0.0,
+      "item_is_gift": 5.0,
+      "item_is_ceramic": 3.0,
+      "item_is_home_decor": 0.0,
+      "item_unlabeled": 0.0,
+      "price": 96.0,
+      "log_stock": 53.0,
+      "ctr": 46.0,
+      "session_n_home": 58.0,
+      "session_n_gift": 6.0,
+      "last_is_gift_wrap": 0.0
+    },
+    "priya_scores_gbdt": {
+      "vase_earthy_terracotta": 0.9933571327476652,
+      "vase_white_gloss": 0.14664016680268094,
+      "vase_unlabeled_stoneware": 0.0023018451740506834,
+      "vase_slim_blue": 0.00718342259880387,
+      "vase_slim_black": 0.00718342259880387,
+      "vase_slim_green": 0.00718342259880387,
+      "vase_slim_brown": 0.00718342259880387,
+      "vase_slim_navy": 0.00718342259880387,
+      "vase_slim_sand": 0.00718342259880387,
+      "vase_slim_sage": 0.00718342259880387,
+      "vase_slim_cream": 0.00718342259880387,
+      "vase_slim_charcoal": 0.00718342259880387,
+      "vase_slim_olive": 0.0030104580442007886,
+      "planter_a_ceramic": 0.015350721329050356,
+      "planter_b_hanging": 0.010087541336621268,
+      "planter_c_oos": 0.0029834582634137956,
+      "gift_wrap_kraft": 0.023780305899555983,
+      "gift_box_housewarming": 0.9522107402152185,
+      "candles_set": 0.9480028606448939,
+      "wine_gift": 0.0028960624592841554,
+      "photo_frame": 0.9522107402152185,
+      "throw_pillow": 0.14531137622714435,
+      "floor_lamp": 0.0028987030508485926,
+      "expensive_vase": 0.0029834582634137956
+    }
+  },
+  "era2_two_tower": {
+    "user_dim": 11,
+    "dot_top10": [
+      "planter_a_ceramic",
+      "planter_c_oos",
+      "planter_b_hanging",
+      "candles_set",
+      "expensive_vase",
+      "vase_white_gloss",
+      "vase_earthy_terracotta",
+      "photo_frame",
+      "vase_slim_charcoal",
+      "vase_slim_navy"
+    ],
+    "ann_top10": [
+      "planter_a_ceramic",
+      "planter_c_oos",
+      "planter_b_hanging",
+      "candles_set",
+      "expensive_vase",
+      "vase_white_gloss",
+      "vase_earthy_terracotta",
+      "photo_frame",
+      "vase_slim_charcoal",
+      "vase_slim_navy"
+    ],
+    "ann_n_slim_colorways": 2,
+    "query_only_top10": [
+      "vase_earthy_terracotta",
+      "expensive_vase",
+      "vase_white_gloss",
+      "vase_slim_blue",
+      "vase_slim_brown",
+      "vase_slim_green",
+      "vase_slim_navy",
+      "vase_slim_black",
+      "vase_slim_olive",
+      "vase_slim_sage"
+    ],
+    "query_only_n_slim": 7,
+    "dot_unlabeled": 0.0802043669798452,
+    "dot_earthy": 0.7178180632457356,
+    "dot_candles": 0.7459530165266307,
+    "dot_gift_wrap": 0.373541522176656,
+    "unlabeled_retrieved": false,
+    "cosine_dist_top": [
+      0.12538661288032038,
+      0.19705513082839288,
+      0.19834888670700934,
+      0.25404698202493625,
+      0.27664352813841964,
+      0.27777912071570343,
+      0.28218193536556624,
+      0.34438550197441864,
+      0.3747191250826645,
+      0.3747191250826645
+    ]
+  },
+  "era3_sequential": {
+    "top8": [
+      "planter_a_ceramic",
+      "planter_b_hanging",
+      "planter_c_oos",
+      "expensive_vase",
+      "vase_earthy_terracotta",
+      "vase_white_gloss",
+      "gift_wrap_kraft",
+      "candles_set"
+    ],
+    "gift_wrap_rank": 7,
+    "candles_rank": 8,
+    "gift_box_rank": 23,
+    "slim_blue_rank": 15,
+    "tokenization": {
+      "n_events": 4,
+      "event_types": [
+        "search",
+        "click",
+        "click",
+        "view"
+      ],
+      "fields_per_event": [
+        [
+          "event_type",
+          "query"
+        ],
+        [
+          "event_type",
+          "sku",
+          "price",
+          "tags"
+        ],
+        [
+          "event_type",
+          "sku",
+          "price",
+          "tags"
+        ],
+        [
+          "event_type",
+          "sku",
+          "tags"
+        ]
+      ],
+      "history_events": 4
+    }
+  },
+  "era4_5_offline_generation": {
+    "persona": "shops for others in Q4, prefers earthy minimalist ceramics, price-sensitive above $60",
+    "n_structured_items": 24,
+    "note": "templated offline features; no LLM API in this environment",
+    "sample": [
+      {
+        "sku": "vase_earthy_terracotta",
+        "style": "earthy-minimalist",
+        "occasion": "home-decor",
+        "price_band": "under_60",
+        "in_stock": true,
+        "source": "templated_offline_not_llm"
+      },
+      {
+        "sku": "vase_white_gloss",
+        "style": "minimalist",
+        "occasion": "home-decor",
+        "price_band": "under_60",
+        "in_stock": true,
+        "source": "templated_offline_not_llm"
+      },
+      {
+        "sku": "vase_unlabeled_stoneware",
+        "style": "earthy-minimalist",
+        "occasion": "home-decor",
+        "price_band": "under_60",
+        "in_stock": true,
+        "source": "templated_offline_not_llm"
+      },
+      {
+        "sku": "vase_slim_blue",
+        "style": "minimalist",
+        "occasion": "home-decor",
+        "price_band": "under_60",
+        "in_stock": true,
+        "source": "templated_offline_not_llm"
+      }
+    ]
+  },
+  "serving_path": {
+    "retrieved_n": 11,
+    "ranked": [
+      "planter_a_ceramic",
+      "planter_b_hanging",
+      "planter_c_oos",
+      "expensive_vase",
+      "vase_white_gloss",
+      "vase_earthy_terracotta",
+      "candles_set",
+      "photo_frame",
+      "vase_slim_charcoal",
+      "vase_slim_navy"
+    ],
+    "oos_dropped": [
+      "planter_c_oos"
+    ],
+    "final_served": [
+      "planter_a_ceramic",
+      "gift_wrap_kraft",
+      "vase_earthy_terracotta",
+      "photo_frame",
+      "candles_set"
+    ],
+    "ten_identical_vases": [
+      "vase_slim_blue",
+      "vase_slim_black",
+      "vase_slim_green",
+      "vase_slim_brown",
+      "vase_slim_navy",
+      "vase_slim_sand",
+      "vase_slim_sage",
+      "vase_slim_cream",
+      "vase_slim_charcoal",
+      "vase_slim_olive"
+    ],
+    "semantic_top10": [
+      "vase_earthy_terracotta",
+      "expensive_vase",
+      "vase_white_gloss",
+      "vase_slim_blue",
+      "vase_slim_brown",
+      "vase_slim_green",
+      "vase_slim_navy",
+      "vase_slim_black",
+      "vase_slim_olive",
+      "vase_slim_sage"
+    ],
+    "semantic_n_slim": 7,
+    "semantic_ild": 0.34343915343915354,
+    "mmr_ild": 0.8548809523809524,
+    "mmr_n_families": 5,
+    "price_cap_dropped": [],
+    "log": {
+      "user": "priya",
+      "session_events": [
+        "search",
+        "click",
+        "click",
+        "view"
+      ],
+      "served": [
+        "planter_a_ceramic",
+        "gift_wrap_kraft",
+        "vase_earthy_terracotta",
+        "photo_frame",
+        "candles_set"
+      ],
+      "constraints": [
+        "in_stock",
+        "mmr_diversity",
+        "price_sensitive_above_60"
+      ]
+    }
+  },
+  "ten_identical_vases": {
+    "n": 10,
+    "skus": [
+      "vase_slim_blue",
+      "vase_slim_black",
+      "vase_slim_green",
+      "vase_slim_brown",
+      "vase_slim_navy",
+      "vase_slim_sand",
+      "vase_slim_sage",
+      "vase_slim_cream",
+      "vase_slim_charcoal",
+      "vase_slim_olive"
+    ],
+    "semantic_similarity_is_not_user_value": true,
+    "semantic_top10_slim_count": 7,
+    "semantic_ild": 0.34343915343915354,
+    "mmr_ild": 0.8548809523809524
+  },
+  "context_packet": {
+    "tokens_by_part": {
+      "objective": 31,
+      "persona": 30,
+      "session": 56,
+      "candidates": 429,
+      "constraints": 38
+    },
+    "total_tokens": 584,
+    "candidate_share": 0.7345890410958904,
+    "n_candidate_rows": 8,
+    "n_slim_colourways_in_packet": 0,
+    "prefix_cached": [
+      "objective",
+      "persona"
+    ],
+    "dynamic": [
+      "session",
+      "candidates",
+      "constraints"
+    ],
+    "mapping": {
+      "feature_selection": "context_window",
+      "feature_store": "memory",
+      "feature_budget": "token_budget",
+      "feature_versioning_drift": "prompt_versioning"
+    }
+  },
+  "context_packet_total_tokens": 584,
+  "assertions": {
+    "bag_is_home_decor": true,
+    "sequence_is_gift": true,
+    "era1_misses_unlabeled": true,
+    "ann_collapses_to_colourways": true,
+    "mmr_more_diverse_than_semantic": true,
+    "oos_not_served": true,
+    "packet_near_590": true,
+    "candidates_dominate_budget": true
+  },
+  "runtime_s": 0.0444,
+  "n_items": 24,
+  "llm_api": false
+}

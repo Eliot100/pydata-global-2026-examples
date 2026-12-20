@@ -1,0 +1,288 @@
+{
+  "talk": "Todd Anderson \u2014 Building Bodo\u2019s High-Performance, Scalable GPU DataFrame Engine",
+  "video": "https://www.youtube.com/watch?v=VDISiowQh_I",
+  "dataset": {
+    "path": "/workspace/pydata-hackathon/data/yellow_tripdata_2024-01.parquet",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "n_rows": 2964624,
+    "n_row_groups": 3,
+    "bytes": 49961641,
+    "zones_path": "/workspace/pydata-hackathon/data/taxi_zone_lookup.csv",
+    "n_zones": 265
+  },
+  "libraries": {
+    "bodo": "2026.12",
+    "pandas": "3.1.2",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1"
+  },
+  "environment": {
+    "gpu_build": false,
+    "gpu_enabled": false,
+    "gpu_async_enabled": false,
+    "spawn_mode": true,
+    "get_rank": 0,
+    "get_size": 1,
+    "bodosql_streaming_batch_size": 32768,
+    "mpiexec": "mpiexec -n 1",
+    "omp_num_threads": "3",
+    "note": "No GPU on this box. Bodo still spawns a CPU worker pool (8 part files observed on a 8k-row to_parquet)."
+  },
+  "queries": {
+    "q1": "filter fare_amount>0 AND trip_distance>0; groupby PULocationID \u2192 n, mean_fare, mean_miles",
+    "q2": "filter fare_amount>0; inner join taxi_zone_lookup; groupby Borough \u2192 n, fare_sum",
+    "q3": "filter trip_distance>0; sort trip_distance DESC; LIMIT 10 (optimizer rewrites to TOP_N)",
+    "q4": "filter fare>0 AND miles>0 AND payment_type=1; join zones; groupby Zone,Borough; top 15 by revenue"
+  },
+  "identity": {
+    "q1_duckdb": {
+      "n": 257,
+      "max_abs_diff": {
+        "PULocationID": 0.0,
+        "n": 0.0,
+        "mean_fare": 1.3677947663381929e-13,
+        "mean_miles": 8.526512829121202e-14
+      }
+    },
+    "q1_bodo": {
+      "n": 257,
+      "max_abs_diff": {
+        "PULocationID": 0.0,
+        "n": 0.0,
+        "mean_fare": 1.4210854715202004e-14,
+        "mean_miles": 2.842170943040401e-14
+      }
+    },
+    "q2_duckdb": {
+      "n": 8,
+      "max_abs_diff": {
+        "Borough": 0.0,
+        "n": 0.0,
+        "fare_sum": 2.1532177925109863e-06
+      }
+    },
+    "q2_bodo": {
+      "n": 8,
+      "max_abs_diff": {
+        "Borough": 0.0,
+        "n": 0.0,
+        "fare_sum": 1.4901161193847656e-07
+      }
+    },
+    "q3_duckdb": {
+      "n": 10,
+      "max_abs_diff": {
+        "trip_distance": 0.0,
+        "fare_amount": 0.0,
+        "PULocationID": 0.0
+      }
+    },
+    "q3_bodo": {
+      "n": 10,
+      "max_abs_diff": {
+        "trip_distance": 0.0,
+        "fare_amount": 0.0,
+        "PULocationID": 0.0
+      }
+    },
+    "q4_duckdb": {
+      "n": 15,
+      "max_abs_diff": {
+        "Zone": 0.0,
+        "Borough": 0.0,
+        "n": 0.0,
+        "revenue": 2.3618340492248535e-06,
+        "mean_miles": 6.750155989720952e-14
+      }
+    },
+    "q4_bodo": {
+      "n": 15,
+      "max_abs_diff": {
+        "Zone": 0.0,
+        "Borough": 0.0,
+        "n": 0.0,
+        "revenue": 4.842877388000488e-08,
+        "mean_miles": 3.552713678800501e-15
+      }
+    }
+  },
+  "wall_times_seconds": {
+    "pandas": {
+      "q1": 0.288642,
+      "q2": 0.487445,
+      "q3": 0.611887,
+      "q4": 0.778012
+    },
+    "duckdb": {
+      "q1": 0.021476,
+      "q2": 0.018964,
+      "q3": 0.017934,
+      "q4": 0.028047
+    },
+    "bodo": {
+      "q1": 0.534481,
+      "q2": 0.380097,
+      "q3": 0.499862,
+      "q4": 0.83994
+    }
+  },
+  "wall_time_repeats": {
+    "pandas": {
+      "q1": [
+        0.335944,
+        0.241341
+      ],
+      "q2": [
+        0.489235,
+        0.485655
+      ],
+      "q3": [
+        0.546212,
+        0.677561
+      ],
+      "q4": [
+        0.925316,
+        0.630709
+      ]
+    },
+    "duckdb": {
+      "q1": [
+        0.021994,
+        0.020958
+      ],
+      "q2": [
+        0.01912,
+        0.018807
+      ],
+      "q3": [
+        0.014701,
+        0.021167
+      ],
+      "q4": [
+        0.028082,
+        0.028013
+      ]
+    },
+    "bodo": {
+      "q1": [
+        0.534481
+      ],
+      "q2": [
+        0.380097
+      ],
+      "q3": [
+        0.499862
+      ],
+      "q4": [
+        0.83994
+      ]
+    }
+  },
+  "scaling_q1": [
+    {
+      "n": 200000,
+      "path": "/workspace/pydata-hackathon/batch2/row_20_bodo_gpu_dataframe/artifacts/taxi_scale_200000.parquet",
+      "pandas": 0.016066,
+      "duckdb": 0.006155,
+      "bodo": 0.133392
+    },
+    {
+      "n": 800000,
+      "path": "/workspace/pydata-hackathon/batch2/row_20_bodo_gpu_dataframe/artifacts/taxi_scale_800000.parquet",
+      "pandas": 0.038713,
+      "duckdb": 0.01371,
+      "bodo": 0.22344
+    },
+    {
+      "n": 2964624,
+      "path": "/workspace/pydata-hackathon/data/yellow_tripdata_2024-01.parquet",
+      "pandas": 0.194289,
+      "duckdb": 0.037266,
+      "bodo": 0.563647
+    }
+  ],
+  "scan_times_seconds": {
+    "pandas": {
+      "full": 0.380253,
+      "pruned": 0.059154,
+      "filtered": 0.144617
+    },
+    "duckdb": {
+      "full": 0.098572,
+      "pruned": 0.02568,
+      "filtered": 0.010957
+    },
+    "pyarrow": {
+      "full": 0.240587,
+      "pruned": 0.03606,
+      "filtered": 0.090685
+    }
+  },
+  "optimizer_evidence": {
+    "q1_predicate_pushdown": true,
+    "q1_optimized_contains": [
+      "Filters:",
+      "fare_amount>0.0",
+      "trip_distance>0.0"
+    ],
+    "q2_runtime_join_filter": true,
+    "q3_topn": true,
+    "q1_optimized_plan": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         AGGREGATE         \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502       Groups: #[5.0]      \u2502\n\u2502                           \u2502\n\u2502        Expressions:       \u2502\n\u2502       \"size\"(#[5.0])      \u2502\n\u2502       \"mean\"(#[5.1])      \u2502\n\u2502       \"mean\"(#[5.2])      \u2502\n\u2502                           \u2502\n\u2502       ~296,462 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         PROJECTION        \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502        Expressions:       \u2502\n\u2502           #[4.1]          \u2502\n\u2502           #[4.2]          \u2502\n\u2502           #[4.0]          \u2502\n\u2502                           \u2502\n\u2502       ~592,924 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502BODO_READ_PARQUET(VEND...  \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502          Filters:         \u2502\n\u2502     trip_distance>0.0     \u2502\n\u2502      fare_amount>0.0      \u2502\n\u2502                           \u2502\n\u2502       ~592,924 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+    "q2_optimized_plan": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         AGGREGATE         \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502      Groups: #[11.2]      \u2502\n\u2502                           \u2502\n\u2502        Expressions:       \u2502\n\u2502      \"size\"(#[11.0])      \u2502\n\u2502       \"sum\"(#[11.1])      \u2502\n\u2502                           \u2502\n\u2502       ~296,462 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         PROJECTION        \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502        Expressions:       \u2502\n\u2502           #[9.0]          \u2502\n\u2502           #[9.1]          \u2502\n\u2502           #[8.1]          \u2502\n\u2502                           \u2502\n\u2502       ~592,924 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502      COMPARISON_JOIN      \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502      Join Type: INNER     \u2502\n\u2502                           \u2502\n\u2502        Conditions:        \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502     (#[9.0] = #[8.0])     \u2502              \u2502\n\u2502                           \u2502              \u2502\n\u2502       ~592,924 rows       \u2502              \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518              \u2502\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502     LogicalJoinFilter     \u2502\u2502BODO_READ_DF(LOCATIONI...  \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502       filter_ids: 0       \u2502\u2502                           \u2502\n\u2502                           \u2502\u2502                           \u2502\n\u2502      filter_columns:      \u2502\u2502                           \u2502\n\u2502          [[0], ]          \u2502\u2502                           \u2502\n\u2502                           \u2502\u2502                           \u2502\n\u2502    is_first_locations:    \u2502\u2502                           \u2502\n\u2502         [[true], ]        \u2502\u2502                           \u2502\n\u2502                           \u2502\u2502                           \u2502\n\u2502    orig_build_key_cols:   \u2502\u2502                           \u2502\n\u2502          [[0], ]          \u2502\u2502         ~265 rows         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502BODO_READ_PARQUET(VEND...  \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502          Filters:         \u2502\n\u2502      fare_amount>0.0      \u2502\n\u2502                           \u2502\n\u2502       ~592,924 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+    "q3_optimized_plan": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502           TOP_N           \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502          ~10 rows         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         PROJECTION        \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502        Expressions:       \u2502\n\u2502          #[14.0]          \u2502\n\u2502          #[14.2]          \u2502\n\u2502          #[14.1]          \u2502\n\u2502                           \u2502\n\u2502       ~592,924 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502BODO_READ_PARQUET(VEND...  \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502          Filters:         \u2502\n\u2502     trip_distance>0.0     \u2502\n\u2502                           \u2502\n\u2502       ~592,924 rows       \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  },
+  "talk_reported_not_measured": {
+    "gpu_build": false,
+    "gpu_enabled": false,
+    "source": "Todd Anderson, PyData Global 2026, measured by speaker (not this box)",
+    "workload": "TPC-H SF1000, 1 TB parquet on S3, IO included",
+    "hardware": "4\u00d7 g7.12xlarge, 8\u00d7 RTX Pro 6000",
+    "speedup_vs_dask_cudf_range": [
+      1.6,
+      5.8
+    ],
+    "speedup_vs_dask_cudf_overall": 3.0,
+    "gap_attribution": {
+      "io": 0.32,
+      "shuffle": 0.64,
+      "other_unattributed": 0.04
+    },
+    "kernels": "same NVIDIA cuDF / libcudf kernels; gap is orchestration + data movement",
+    "reproduced_here": false
+  },
+  "q2_borough_n": {
+    "Bronx": 6840,
+    "Brooklyn": 24910,
+    "EWR": 283,
+    "Manhattan": 2615888,
+    "N/A": 1560,
+    "Queens": 266519,
+    "Staten Island": 67,
+    "Unknown": 10216
+  },
+  "q3_top10_trip_distance": [
+    312722.3,
+    97793.92,
+    82015.45,
+    72975.97,
+    71752.26,
+    59282.45,
+    59076.43,
+    58298.51,
+    51619.36,
+    44018.64
+  ],
+  "q4_top_zone": {
+    "Zone": "JFK Airport",
+    "Borough": "Queens",
+    "n": 102344,
+    "revenue": 8995994.75
+  },
+  "chart": "/workspace/pydata-hackathon/batch2/row_20_bodo_gpu_dataframe/artifacts/row20_bodo_dataframe.png",
+  "honesty": {
+    "bodo_engine": "real bodo.pandas 2026.12 via mpiexec -n 1, CPU workers",
+    "gpu_dask_cudf": "NOT run \u2014 quoted from the talk only",
+    "synthetic_data": false,
+    "level2_rows": 2964624
+  }
+}

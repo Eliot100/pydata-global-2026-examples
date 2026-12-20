@@ -32,7 +32,7 @@ Overview: [`batch1/SLIDE_PLAN_BATCH1.md`](batch1/SLIDE_PLAN_BATCH1.md) · manife
 
 `batch1/row_09_uplift_curve/` is an earlier run of Row 9 (same scripts, slightly different artifact numbers); `row_09_uplift_diagnostics/` is the canonical one used by the slides.
 
-## Batch 2 (Rows 11–13 so far)
+## Batch 2 (Rows 11–20)
 
 | Row | Topic | Folder | Level 1 | Level 2 | Slide plan |
 |---|---|---|---|---|---|
@@ -43,7 +43,12 @@ Overview: [`batch1/SLIDE_PLAN_BATCH1.md`](batch1/SLIDE_PLAN_BATCH1.md) · manife
 | 15 | Deepyaman Datta — *One backend to validate them all - Pandera and Narwhals* | [folder](batch2/row_15_pandera_narwhals) | [toy](batch2/row_15_pandera_narwhals/level1_toy.py) | [deep dive](batch2/row_15_pandera_narwhals/level2_deep_dive.py) | [plan](batch2/row_15_pandera_narwhals/slide_plan.md) |
 | 16 | Alessandro Pireno — *Deterministic Knowledge Graphs from Text* | [folder](batch2/row_16_deterministic_kg) | [toy](batch2/row_16_deterministic_kg/level1_toy.py) | [deep dive](batch2/row_16_deterministic_kg/level2_deep_dive.py) | [plan](batch2/row_16_deterministic_kg/slide_plan.md) |
 
-Rows 14–16 will be added when they are finished and verified.
+| 17 | Rich Iannone — *How Your Docs Are Already Your API* | [folder](batch2/row_17_docs_as_api) | [toy](batch2/row_17_docs_as_api/level1_toy.py) | [deep dive](batch2/row_17_docs_as_api/level2_deep_dive.py) | [plan](batch2/row_17_docs_as_api/slide_plan.md) |
+| 18 | Sheetal Borar & Niharika Krishnan — *Personalization in the Era of AI* | [folder](batch2/row_18_ai_personalization) | [toy](batch2/row_18_ai_personalization/level1_toy.py) | [deep dive](batch2/row_18_ai_personalization/level2_deep_dive.py) | [plan](batch2/row_18_ai_personalization/slide_plan.md) |
+| 19 | Takeo Shibata — *CAD as Code - Reproducible Parametric 3D Design with Python* | [folder](batch2/row_19_cad_as_code) | [toy](batch2/row_19_cad_as_code/level1_toy.py) | [deep dive](batch2/row_19_cad_as_code/level2_deep_dive.py) | [plan](batch2/row_19_cad_as_code/slide_plan.md) |
+| 20 | Todd Anderson — *Building Bodo’s High-Performance, Scalable GPU DataFrame Engine* | [folder](batch2/row_20_bodo_gpu_dataframe) | [toy](batch2/row_20_bodo_gpu_dataframe/level1_toy.py) | [deep dive](batch2/row_20_bodo_gpu_dataframe/level2_deep_dive.py) | [plan](batch2/row_20_bodo_gpu_dataframe/slide_plan.md) |
+
+Overview: [`batch2/SLIDE_PLAN_BATCH2.md`](batch2/SLIDE_PLAN_BATCH2.md) · manifest: [`batch2/manifest.json`](batch2/manifest.json)
 
 ## Setup
 
@@ -79,4 +84,6 @@ Outputs are written to the row's `artifacts/` folder.
   cd batch1/row_02_python_to_rust_levenshtein/rust_lev && maturin develop --release
   ```
 - **Row 12 (Spark).** Needs a local Java runtime (Java 17+).
+- **Row 19 (CAD).** gmsh needs `libGLU.so.1`; the scripts add `/workspace/pydata-hackathon/.venv/local_libs/usr/lib/x86_64-linux-gnu` to `LD_LIBRARY_PATH` themselves (or install `libglu1-mesa`).
+- **Row 20 (Bodo).** In containers where Bodo's spawner cannot call `MPI_Comm_spawn`, the scripts relaunch themselves under the venv's `mpiexec -n 1`. The optional `gpu_bodo_vs_pandas.py` is unverified (no GPU on the build box).
 - **Optional GPU / local-LLM scripts** (`gpu_local_llm_eval.py`, `gpu_local_judge_eval.py` in Rows 8 and 10) expect a local OpenAI-compatible server such as Ollama.

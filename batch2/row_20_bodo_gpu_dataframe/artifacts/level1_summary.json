@@ -1,0 +1,103 @@
+{
+  "talk": "Todd Anderson \u2014 Building Bodo\u2019s High-Performance, Scalable GPU DataFrame Engine",
+  "video": "https://www.youtube.com/watch?v=VDISiowQh_I",
+  "bodo_version": "2026.12",
+  "import": "import bodo.pandas as bpd  # bodo.dataframe does not exist",
+  "gpu": {
+    "gpu_build": false,
+    "gpu_enabled": false,
+    "gpu_async_enabled": false,
+    "env_BODO_GPU": null,
+    "env_BODO_GPU_ASYNC": null,
+    "note": "CPU-only wheel on this box. GPU operators wrapping libcudf, GPU-resident tables, and GPU-aware MPI are talk architecture, not executed here."
+  },
+  "streaming": {
+    "bodosql_streaming_batch_size": 32768,
+    "enable_streaming_sort": true,
+    "bodosql_use_streaming_plan": true,
+    "note": "Talk: batches keep working sets cache-friendly and allow datasets larger than RAM. Hybrid CPU\u2194GPU batch sizes differ by 2\u20133 orders of magnitude (not run here)."
+  },
+  "iceberg_api": {
+    "method": "BodoDataFrame.to_iceberg",
+    "parameters": [
+      "self",
+      "table_identifier",
+      "catalog_name",
+      "catalog_properties",
+      "location",
+      "append",
+      "partition_spec",
+      "sort_order",
+      "properties",
+      "snapshot_properties"
+    ],
+    "executed": false,
+    "talk_behavior": "Accumulate incoming libcudf tables to a size threshold (avoid tiny parquet that stall scans), apply hidden-partition transforms (e.g. month-from-date) and sorts on GPU, then send one min/max-stats row per column across PCI."
+  },
+  "laziness": {
+    "in_memory_executions_before_materialize": 0,
+    "parquet_executions_before_materialize": 0,
+    "materialize_triggers": [
+      "execute_plan()",
+      "to_parquet()",
+      "print / __repr__"
+    ],
+    "exec_state_after_build": "ExecState.PLAN"
+  },
+  "in_memory_query": {
+    "seconds": 0.98597,
+    "regions": [
+      {
+        "region": "APAC",
+        "revenue": 27.0
+      },
+      {
+        "region": "EU",
+        "revenue": 41.0
+      },
+      {
+        "region": "US",
+        "revenue": 46.0
+      }
+    ],
+    "pandas_identity": true
+  },
+  "parquet_query": {
+    "source": "/workspace/pydata-hackathon/data/yellow_tripdata_2024-01.parquet",
+    "toy_slice_path": "/workspace/pydata-hackathon/batch2/row_20_bodo_gpu_dataframe/artifacts/toy_trips_8k.parquet",
+    "n_rows": 8000,
+    "seconds": 0.185245,
+    "n_groups": 98,
+    "mean_fare_max_abs_diff_vs_pandas": 1.4210854715202004e-14,
+    "pandas_identity": true,
+    "unoptimized_has_filter_node": true,
+    "optimized_predicate_pushdown": true,
+    "optimized_filters": [
+      "fare_amount>0.0",
+      "trip_distance>1.0"
+    ],
+    "column_pruning": "LogicalProjection keeps PULocationID, fare_amount, trip_distance (passenger_count dropped before the scan pipeline)",
+    "unoptimized_plan": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         AGGREGATE         \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502      Groups: #[11.0]      \u2502\n\u2502                           \u2502\n\u2502        Expressions:       \u2502\n\u2502      \"size\"(#[11.0])      \u2502\n\u2502      \"mean\"(#[11.1])      \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502           FILTER          \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502        Expressions:       \u2502\n\u2502      (#[11.1] > 0.0)      \u2502\n\u2502      (#[11.2] > 1.0)      \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         PROJECTION        \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502        Expressions:       \u2502\n\u2502          #[10.0]          \u2502\n\u2502          #[10.1]          \u2502\n\u2502          #[10.2]          \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502BODO_READ_PARQUET(PULO...  \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502        ~8,000 rows        \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+    "optimized_plan": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         AGGREGATE         \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502      Groups: #[15.0]      \u2502\n\u2502                           \u2502\n\u2502        Expressions:       \u2502\n\u2502      \"size\"(#[15.0])      \u2502\n\u2502      \"mean\"(#[15.1])      \u2502\n\u2502                           \u2502\n\u2502         ~800 rows         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502         PROJECTION        \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502        Expressions:       \u2502\n\u2502          #[14.0]          \u2502\n\u2502          #[14.1]          \u2502\n\u2502                           \u2502\n\u2502        ~1,600 rows        \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502BODO_READ_PARQUET(PULO...  \u2502\n\u2502    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500   \u2502\n\u2502          Filters:         \u2502\n\u2502      fare_amount>0.0      \u2502\n\u2502     trip_distance>1.0     \u2502\n\u2502                           \u2502\n\u2502        ~1,600 rows        \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+  },
+  "to_parquet_materialize": {
+    "path": "/workspace/pydata-hackathon/batch2/row_20_bodo_gpu_dataframe/artifacts/toy_materialized.parquet",
+    "layout": "directory of part-*.parquet files (MPI workers)",
+    "n_part_files": 8,
+    "n_rows": 5384,
+    "predicate": "fare_amount > 10"
+  },
+  "mpi": {
+    "launch": "mpiexec -n 1",
+    "get_rank": 0,
+    "get_size": 1,
+    "spawn_mode": true
+  },
+  "asserted": [
+    "lazy DAG: PlanExecutionCounter == 0 until execute_plan / to_parquet",
+    "optimized parquet plan contains Filters: fare_amount>0.0 and trip_distance>1.0",
+    "Bodo vs pandas groupby identity on the 8k-row slice",
+    "to_parquet writes the filtered row count",
+    "gpu_build is False \u2014 no libcudf GPU path claimed"
+  ]
+}

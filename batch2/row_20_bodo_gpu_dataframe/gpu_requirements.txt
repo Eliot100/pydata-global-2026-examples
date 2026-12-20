@@ -1,0 +1,25 @@
+Bodo GPU vs pandas (optional, UNVERIFIED on the hackathon CPU box)
+==================================================================
+
+This container: bodo 2026.12, gpu_build=False, gpu_enabled=False, no NVIDIA GPU.
+gpu_bodo_vs_pandas.py therefore skips the GPU path and exits 0 with
+artifacts/gpu_unverified_metrics.json labeled unverified.
+
+Laptop (RTX 5080) checklist
+  - Bodo GPU wheel so `bodo.gpu_build is True` (DEFAULT_GPU_ENABLED=1)
+  - NVIDIA driver + CUDA matching that wheel
+  - libcudf (RAPIDS) — Bodo GPU operators wrap libcudf C++ directly
+  - GPU-aware MPI for multi-GPU (GPU Direct P2P / RDMA); one GPU: mpiexec -n 1
+
+Environment (inspected in bodo 2026.12 — do not invent flags)
+  export BODO_GPU=1            # bodo.gpu_enabled
+  export BODO_GPU_ASYNC=1      # async streams; talk: hide transfer latency
+  export OMP_NUM_THREADS=3
+
+Launch
+  mpiexec -n 1 python gpu_bodo_vs_pandas.py
+
+Talk architecture (not a Python API)
+  GPU ops pass libcudf tables (device-resident). Shuffles use GPU-aware MPI,
+  initiated asynchronously. Hybrid: one CPU MPI rank is proxy per GPU;
+  many CPU batches gather into a GPU-sized table (2–3 orders of magnitude).

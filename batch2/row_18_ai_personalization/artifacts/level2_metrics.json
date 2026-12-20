@@ -1,0 +1,305 @@
+{
+  "talk": {
+    "speakers": [
+      "Sheetal Borar",
+      "Niharika Krishnan"
+    ],
+    "title": "Personalization in the Era of AI \u2014 What happens to feature engineering?",
+    "event": "PyData Global 2026",
+    "video": "https://www.youtube.com/watch?v=ZFWtUqzZagc"
+  },
+  "dataset": {
+    "name": "MovieLens Latest Small",
+    "source": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
+    "citation": "Harper & Konstan, ACM TiiS 2015",
+    "path": "/workspace/pydata-hackathon/data/row18_movielens_small",
+    "n_ratings": 100836,
+    "n_users": 610,
+    "n_movies_file": 9742,
+    "n_items_indexed": 9742,
+    "n_tag_rows": 3683,
+    "n_tagged_movies_top40": 540,
+    "n_genres": 19,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Children",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Fantasy",
+      "Film-Noir",
+      "Horror",
+      "IMAX",
+      "Musical",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Thriller",
+      "War",
+      "Western"
+    ],
+    "top_tags_used": [
+      "in netflix queue",
+      "atmospheric",
+      "funny",
+      "superhero",
+      "surreal",
+      "thought-provoking",
+      "sci-fi",
+      "disney",
+      "quirky",
+      "religion",
+      "dark comedy",
+      "suspense",
+      "psychology",
+      "twist ending",
+      "visually appealing",
+      "comedy",
+      "politics",
+      "crime",
+      "music",
+      "dark",
+      "action",
+      "time travel",
+      "high school",
+      "mental illness",
+      "mindfuck",
+      "aliens",
+      "black comedy",
+      "space",
+      "dreamlike",
+      "mafia",
+      "holocaust",
+      "disturbing",
+      "shakespeare",
+      "emotional",
+      "stephen king",
+      "journalism",
+      "heist",
+      "classic",
+      "anime",
+      "satire"
+    ],
+    "real_not_synthetic": true
+  },
+  "protocol": {
+    "split": "leave-one-out last rating per user (time-ordered)",
+    "negatives": 99,
+    "k": [
+      5,
+      10
+    ],
+    "point_in_time": "user history and train-set item stats exclude the target",
+    "llm_item_tags": "tags.csv top-40 tags + genre/year parse used as offline structured attributes; no LLM API in this environment"
+  },
+  "methods": {
+    "popularity": {
+      "key": "popularity",
+      "mrr": 0.2981451799628902,
+      "recall@5": 0.4311475409836066,
+      "ndcg@5": 0.30048669126459326,
+      "recall@10": 0.6196721311475409,
+      "ndcg@10": 0.36112629592872314,
+      "ild@10": 0.8243354409201403,
+      "mean_rank": 16.367213114754097,
+      "name": "popularity"
+    },
+    "bag": {
+      "key": "bag",
+      "mrr": 0.1310058661200022,
+      "recall@5": 0.16065573770491803,
+      "ndcg@5": 0.11291378126885865,
+      "recall@10": 0.24098360655737705,
+      "ndcg@10": 0.13844325280348865,
+      "ild@10": 0.5026914601286187,
+      "mean_rank": 36.31639344262295,
+      "name": "bag"
+    },
+    "lightgbm": {
+      "key": "lightgbm",
+      "mrr": 0.30776842723212827,
+      "recall@5": 0.46885245901639344,
+      "ndcg@5": 0.3192312182407786,
+      "recall@10": 0.6229508196721312,
+      "ndcg@10": 0.3693904539164405,
+      "ild@10": 0.7805695449056105,
+      "mean_rank": 14.29672131147541,
+      "name": "lightgbm"
+    },
+    "two_tower": {
+      "key": "two_tower",
+      "mrr": 0.30943722851111605,
+      "recall@5": 0.46557377049180326,
+      "ndcg@5": 0.3218983607924076,
+      "recall@10": 0.6032786885245902,
+      "ndcg@10": 0.3665815321374894,
+      "ild@10": 0.8188369562030765,
+      "mean_rank": 16.549180327868854,
+      "name": "two_tower"
+    },
+    "gru4rec": {
+      "key": "gru4rec",
+      "mrr": 0.2650116677373236,
+      "recall@5": 0.39672131147540984,
+      "ndcg@5": 0.26818911995664185,
+      "recall@10": 0.5540983606557377,
+      "ndcg@10": 0.31906629275337584,
+      "ild@10": 0.8279884779256365,
+      "mean_rank": 18.90655737704918,
+      "name": "gru4rec"
+    }
+  },
+  "ablation": {
+    "base": {
+      "key": "base",
+      "mrr": 0.21934697904477754,
+      "recall@5": 0.33114754098360655,
+      "ndcg@5": 0.21946041006550912,
+      "recall@10": 0.45901639344262296,
+      "ndcg@10": 0.2601916808071603,
+      "ild@10": 0.6904176215405724,
+      "mean_rank": 22.601639344262296,
+      "name": "two_tower_base"
+    },
+    "persona": {
+      "key": "persona",
+      "mrr": 0.30943722851111605,
+      "recall@5": 0.46557377049180326,
+      "ndcg@5": 0.3218983607924076,
+      "recall@10": 0.6032786885245902,
+      "ndcg@10": 0.3665815321374894,
+      "ild@10": 0.8188369562030765,
+      "mean_rank": 16.549180327868854,
+      "name": "two_tower"
+    },
+    "session": {
+      "key": "session",
+      "mrr": 0.2650116677373236,
+      "recall@5": 0.39672131147540984,
+      "ndcg@5": 0.26818911995664185,
+      "recall@10": 0.5540983606557377,
+      "ndcg@10": 0.31906629275337584,
+      "ild@10": 0.8279884779256365,
+      "mean_rank": 18.90655737704918,
+      "name": "gru4rec"
+    }
+  },
+  "ablation_session_length": {
+    "gru_last_1": {
+      "mrr": 0.26493778993603384,
+      "recall@5": 0.4,
+      "ndcg@5": 0.26934473253285096,
+      "recall@10": 0.5573770491803278,
+      "ndcg@10": 0.3199504339394081,
+      "ild@10": 0.8283039866427846,
+      "mean_rank": 18.9,
+      "name": "gru_last1"
+    },
+    "gru_last_20": {
+      "mrr": 0.2650116677373236,
+      "recall@5": 0.39672131147540984,
+      "ndcg@5": 0.26818911995664185,
+      "recall@10": 0.5540983606557377,
+      "ndcg@10": 0.31906629275337584,
+      "ild@10": 0.8279884779256365,
+      "mean_rank": 18.90655737704918,
+      "name": "gru4rec"
+    }
+  },
+  "leakage": {
+    "popularity_train_only": {
+      "recall@10": 0.6196721311475409,
+      "ndcg@10": 0.36112629592872314,
+      "mrr": 0.2981451799628902
+    },
+    "popularity_including_test": {
+      "recall@10": 0.6311475409836066,
+      "ndcg@10": 0.3686840912664076,
+      "mrr": 0.30493038674425615
+    },
+    "bag_point_in_time": {
+      "recall@10": 0.22131147540983606,
+      "ndcg@10": 0.12266376038549748,
+      "mrr": 0.11646725879011997
+    },
+    "bag_target_in_profile": {
+      "recall@10": 0.25081967213114753,
+      "ndcg@10": 0.14082614535733767,
+      "mrr": 0.1313227155693053
+    },
+    "bag_ndcg10_inflation": 0.018162384971840195
+  },
+  "mmr": {
+    "lam": [
+      0.2,
+      0.35,
+      0.5,
+      0.65,
+      0.8,
+      1.0
+    ],
+    "ndcg@10": [
+      0.2860570026304063,
+      0.3010102374402026,
+      0.30874063161276966,
+      0.31371668717494616,
+      0.3159177513227641,
+      0.31906629275337584
+    ],
+    "recall@10": [
+      0.4918032786885246,
+      0.5147540983606558,
+      0.5295081967213114,
+      0.5393442622950819,
+      0.5442622950819672,
+      0.5540983606557377
+    ],
+    "ild@10": [
+      0.9173437970651086,
+      0.8917908278727951,
+      0.8687399005568405,
+      0.8516904035046111,
+      0.8408979236711476,
+      0.8279884779256365
+    ],
+    "protocol": "sampled_100_mmr_top10"
+  },
+  "head_tail": {
+    "n_head": 379,
+    "n_tail": 231,
+    "pop_threshold": 26.0,
+    "recall@10_head": {
+      "popularity": 0.9604221635883905,
+      "bag": 0.2796833773087071,
+      "lightgbm": 0.8865435356200527,
+      "two_tower": 0.9102902374670184,
+      "gru4rec": 0.8258575197889182
+    },
+    "recall@10_tail": {
+      "popularity": 0.06060606060606061,
+      "bag": 0.1774891774891775,
+      "lightgbm": 0.19047619047619047,
+      "two_tower": 0.09956709956709957,
+      "gru4rec": 0.10822510822510822
+    }
+  },
+  "hybrid_note": "Fresh numeric signals (popularity, mean rating) in LightGBM; sequences learned by GRU4Rec; sparse tags.csv as offline labels; stock/delivery are toy-level explicit rules in level1_toy.py.",
+  "runtime_s": 4.579,
+  "artifacts": {
+    "metrics": "/workspace/pydata-hackathon/batch2/row_18_ai_personalization/artifacts/level2_metrics.json",
+    "png": "/workspace/pydata-hackathon/batch2/row_18_ai_personalization/artifacts/row18_ai_personalization.png"
+  },
+  "assertions": {
+    "lightgbm_matches_or_beats_popularity": true,
+    "persona_lifts_two_tower": true,
+    "gru_beats_random": true,
+    "leaky_bag_inflates_ndcg": true,
+    "bag_beats_pop_on_tail": true,
+    "mmr_low_lambda_more_diverse": true,
+    "n_users_610": true,
+    "n_ratings_100836": true
+  }
+}
