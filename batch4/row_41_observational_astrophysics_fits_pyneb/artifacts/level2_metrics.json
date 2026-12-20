@@ -1,0 +1,436 @@
+{
+  "real_data": true,
+  "data_files": [
+    "sdss_spec_0266_51630_0001.fits",
+    "sdss_spec_0275_51910_0275.fits"
+  ],
+  "data_dir": "/workspace/pydata-hackathon/data/row41_astro",
+  "n_mc_pyneb": 2000,
+  "n_mc_gce": 1000,
+  "case_b_ha_hb_Te10kK_ne100": 2.863157894736842,
+  "leo_a": {
+    "log_mstar": 6.8,
+    "oh12": 7.38,
+    "mu_gas": 0.85,
+    "source": "talk literature reference (Leo A dwarf irregular)"
+  },
+  "tremonti_mzr": {
+    "equation": "12+log(O/H) = -1.492 + 1.847 logM - 0.08026 (logM)^2",
+    "at_logM_6p8": 7.356377599999999,
+    "at_sf_fiber_M": 8.896852742176005,
+    "at_sb_fiber_M": 9.00779322870551
+  },
+  "gce": {
+    "y_oxygen_mass_fraction": 0.007,
+    "eta_mass_loading": 3.3,
+    "R_return": 0.3,
+    "X_hydrogen": 0.73,
+    "at_leo_mu": {
+      "closed_box": {
+        "median": 7.979025792657783,
+        "p16": 7.827515021002237,
+        "p84": 8.10442512145804,
+        "abs_offset_from_leo": 0.5990257926577831
+      },
+      "accretion": {
+        "median": 7.977230003565459,
+        "p16": 7.82641161122701,
+        "p84": 8.10092548178975,
+        "abs_offset_from_leo": 0.5972300035654587
+      },
+      "leaky_box": {
+        "median": 7.346943010298917,
+        "p16": 7.181805515179858,
+        "p84": 7.481168693083012,
+        "abs_offset_from_leo": 0.03305698970108306
+      },
+      "gas_regulator": {
+        "median": 7.382147941065423,
+        "p16": 7.209422797471398,
+        "p84": 7.523611623541585,
+        "abs_offset_from_leo": 0.0021479410654228204
+      }
+    },
+    "closed_minus_leo_dex": 0.5990257926577831,
+    "accretion_minus_leo_dex": 0.5972300035654587,
+    "leaky_minus_leo_dex": -0.03305698970108306,
+    "regulator_minus_leo_dex": 0.0021479410654228204
+  },
+  "starforming": {
+    "header": {
+      "TELESCOP": "SDSS 2.5-M",
+      "PLATEID": 266,
+      "MJD": 51630,
+      "FIBERID": 1,
+      "RA": 145.89217,
+      "DEC": 0.059412,
+      "EXPTIME": 3600.0,
+      "NEXP": 8
+    },
+    "class": "GALAXY",
+    "subclass": "STARFORMING",
+    "z": 0.021222278475761414,
+    "z_err": 9.46538148127729e-06,
+    "n_pix": 3818,
+    "sn_median_all": 39.046775817871094,
+    "wave_rest_min_A": 3745.2415785109265,
+    "wave_rest_max_A": 9019.441303799225,
+    "specutils_class": "Spectrum",
+    "specutils_hbeta_mean_A": 4860.979734130175,
+    "mass": {
+      "fiber_g_ab": 17.03410044229654,
+      "fiber_r_ab": 16.208342532509285,
+      "fiber_g_minus_r": 0.8257579097872565,
+      "Mr_fiber": -18.692835907387725,
+      "log_ml_r_chabrier": 0.44985642703662043,
+      "log_mstar_fiber": 9.786990789991709,
+      "dl_Mpc": 95.55109931575241,
+      "method": "Bell+2003 M/L_r from fiber g-r, Chabrier -0.15 dex, Planck18 D_L; 3-arcsec SDSS fiber aperture (lower bound on total M*)"
+    },
+    "lines": {
+      "H_beta": {
+        "area": 23.328579566694707,
+        "area_err": 6.275291991609748,
+        "mu_rest": 4861.065985413041,
+        "sig_obs": 0.714855594933033,
+        "amp": 13.019072378856183,
+        "n_pix": 60,
+        "cont_at_mu": 75.95006262632381
+      },
+      "OIII_4959": {
+        "area": 28.262648396851027,
+        "area_err": 12.615807902045377,
+        "mu_rest": 4958.976241652,
+        "sig_obs": 3.647317542635816,
+        "amp": 3.091358311915829,
+        "n_pix": 102,
+        "cont_at_mu": 80.19372467400171
+      },
+      "OIII_5007": {
+        "area": 84.22269222261606,
+        "area_err": 12.9615104816892,
+        "mu_rest": 5008.5753374433625,
+        "sig_obs": 3.647317542635816,
+        "amp": 9.21224776950917,
+        "n_pix": 102,
+        "cont_at_mu": 76.77247587077227
+      },
+      "NII_6548": {
+        "area": 91.01764837291256,
+        "area_err": 12.417639041124508,
+        "mu_rest": 6548.193569228751,
+        "sig_obs": 3.3080964310081633,
+        "amp": 10.976339098917848,
+        "n_pix": 78,
+        "cont_at_mu": 96.68994993788019
+      },
+      "H_alpha": {
+        "area": 385.4568594199941,
+        "area_err": 15.418274376799763,
+        "mu_rest": 6564.392859425382,
+        "sig_obs": 3.3080964310081633,
+        "amp": 46.48444859466294,
+        "n_pix": 78,
+        "cont_at_mu": 96.65466501441713
+      },
+      "NII_6583": {
+        "area": 268.50206270009204,
+        "area_err": 12.417639041124508,
+        "mu_rest": 6585.455788501056,
+        "sig_obs": 3.3080964310081633,
+        "amp": 32.38020034180765,
+        "n_pix": 78,
+        "cont_at_mu": 96.6087862239688
+      },
+      "OII_3726": null,
+      "OII_3729": null
+    },
+    "spz_crosscheck": {
+      "H_beta": {
+        "ours": 23.328579566694707,
+        "ours_err": 6.275291991609748,
+        "spz": 29.299850463867188,
+        "spz_err": 7.2108612060546875,
+        "rel_abs_diff": 0.20379868165321527,
+        "mu_rest": 4861.065985413041
+      },
+      "OIII_4959": {
+        "ours": 28.262648396851027,
+        "ours_err": 12.615807902045377,
+        "spz": 28.740020751953125,
+        "spz_err": 2.4534523487091064,
+        "rel_abs_diff": 0.016610021239099364,
+        "mu_rest": 4958.976241652
+      },
+      "OIII_5007": {
+        "ours": 84.22269222261606,
+        "ours_err": 12.9615104816892,
+        "spz": 87.05352020263672,
+        "spz_err": 7.431507110595703,
+        "rel_abs_diff": 0.03251824823891402,
+        "mu_rest": 5008.5753374433625
+      },
+      "H_alpha": {
+        "ours": 385.4568594199941,
+        "ours_err": 15.418274376799763,
+        "spz": 494.450439453125,
+        "spz_err": 11.828843116760254,
+        "rel_abs_diff": 0.220433781298042,
+        "mu_rest": 6564.392859425382
+      },
+      "NII_6583": {
+        "ours": 268.50206270009204,
+        "ours_err": 12.417639041124508,
+        "spz": 265.9190368652344,
+        "spz_err": 10.78114128112793,
+        "rel_abs_diff": 0.009713579987756656,
+        "mu_rest": 6585.455788501056
+      }
+    },
+    "oii_covered": false,
+    "abundance": {
+      "n_mc": 2000,
+      "case_b_ha_hb": 2.863157894736842,
+      "ha_over_hb_obs_median": 16.56643197646222,
+      "c_hbeta_median": 0.0,
+      "c_hbeta_p16": 0.0,
+      "c_hbeta_p84": 0.0,
+      "balmer_decrement_unphysical": true,
+      "oii_used": false,
+      "ionic_note": "PyNeb Atom('O',3)/Atom('O',2) getIonAbundance at fixed Te, ne=100 cm^-3; no auroral [O III] 4363 so Te is assumed, not measured. No [O II] 3727 coverage: O/H = O++ only (lower limit).",
+      "pyneb_Te_10kK_oh12": {
+        "median": 8.105195018479117,
+        "p16": 7.98062266603366,
+        "p84": 8.254076797863826
+      },
+      "pyneb_Te_12kK_oh12": {
+        "median": 7.8503345707298084,
+        "p16": 7.725762218284352,
+        "p84": 7.9992163501145175
+      },
+      "pyneb_Te_10kK_Oplusplus": {
+        "median": 8.105195018479117,
+        "p16": 7.98062266603366,
+        "p84": 8.254076797863826
+      },
+      "pp04_o3n2_oh12": {
+        "median": 8.501668533864567,
+        "p16": 8.45207166142661,
+        "p84": 8.542540685651517
+      },
+      "pp04_n2_oh12": {
+        "median": 8.810235902669573,
+        "p16": 8.795288076256206,
+        "p84": 8.824995372359922
+      },
+      "o3n2_median": 0.7135358316732299,
+      "n2_median": -0.15748087250952036,
+      "headline_oh12": {
+        "median": 8.501668533864567,
+        "p16": 8.45207166142661,
+        "p84": 8.542540685651517
+      },
+      "headline_scale": "Pettini & Pagel 2004 O3N2"
+    }
+  },
+  "starburst": {
+    "header": {
+      "TELESCOP": "SDSS 2.5-M",
+      "PLATEID": 275,
+      "MJD": 51910,
+      "FIBERID": 275,
+      "RA": 161.46651,
+      "DEC": -0.006579,
+      "EXPTIME": 3600.0,
+      "NEXP": 8
+    },
+    "class": "GALAXY",
+    "subclass": "STARBURST",
+    "z": 0.10670316964387894,
+    "z_err": 9.908448191708885e-06,
+    "n_pix": 3820,
+    "sn_median_all": 24.523080825805664,
+    "wave_rest_min_A": 3445.631796208388,
+    "wave_rest_max_A": 8301.736383900747,
+    "specutils_class": "Spectrum",
+    "specutils_hbeta_mean_A": 4862.700828283038,
+    "mass": {
+      "fiber_g_ab": 18.324441298048576,
+      "fiber_r_ab": 17.81510375993428,
+      "fiber_g_minus_r": 0.5093375381142948,
+      "Mr_fiber": -20.722601241416378,
+      "log_ml_r_chabrier": 0.10274327931138147,
+      "log_mstar_fiber": 10.251783775877932,
+      "dl_Mpc": 509.96573943947055,
+      "method": "Bell+2003 M/L_r from fiber g-r, Chabrier -0.15 dex, Planck18 D_L; 3-arcsec SDSS fiber aperture (lower bound on total M*)"
+    },
+    "lines": {
+      "H_beta": {
+        "area": 165.90333675382192,
+        "area_err": 6.636133470152877,
+        "mu_rest": 4862.672660095566,
+        "sig_obs": 1.4573939787378258,
+        "amp": 45.413838986830946,
+        "n_pix": 60,
+        "cont_at_mu": 21.15174551067659
+      },
+      "OIII_4959": {
+        "area": 100.17447929276304,
+        "area_err": 4.86370249298333,
+        "mu_rest": 4959.912811563435,
+        "sig_obs": 2.7097282681174946,
+        "amp": 14.748281470615764,
+        "n_pix": 101,
+        "cont_at_mu": 23.102668119505935
+      },
+      "OIII_5007": {
+        "area": 298.51994829243387,
+        "area_err": 11.940797931697356,
+        "mu_rest": 5007.612723578873,
+        "sig_obs": 2.7097282681174946,
+        "amp": 43.94987878243497,
+        "n_pix": 101,
+        "cont_at_mu": 22.708733141077836
+      },
+      "NII_6548": {
+        "area": 185.77661255543407,
+        "area_err": 18.054049781389306,
+        "mu_rest": 6550.104337179918,
+        "sig_obs": 3.2187774580049098,
+        "amp": 23.025557505940892,
+        "n_pix": 78,
+        "cont_at_mu": 20.685612092095205
+      },
+      "H_alpha": {
+        "area": 815.1090072748118,
+        "area_err": 32.604360290992474,
+        "mu_rest": 6564.600398747328,
+        "sig_obs": 3.2187774580049098,
+        "amp": 101.0263835821437,
+        "n_pix": 78,
+        "cont_at_mu": 20.769646393039075
+      },
+      "NII_6583": {
+        "area": 548.0410070385304,
+        "area_err": 21.92164028154122,
+        "mu_rest": 6585.186919370794,
+        "sig_obs": 3.2187774580049098,
+        "amp": 67.92539464252563,
+        "n_pix": 78,
+        "cont_at_mu": 20.888987350678832
+      },
+      "OII_3726": {
+        "area": 109.39243264014311,
+        "area_err": 7.059581470654471,
+        "mu_rest": 3727.3320000000003,
+        "sig_obs": 2.325715316334227,
+        "amp": 18.76466402814331,
+        "n_pix": 49,
+        "cont_at_mu": 14.778230764151282
+      },
+      "OII_3729": {
+        "area": 220.35500031752858,
+        "area_err": 8.814200012701143,
+        "mu_rest": 3728.821683033323,
+        "sig_obs": 2.325715316334227,
+        "amp": 37.798661644923335,
+        "n_pix": 49,
+        "cont_at_mu": 14.807025699937306
+      }
+    },
+    "spz_crosscheck": {
+      "H_beta": {
+        "ours": 165.90333675382192,
+        "ours_err": 6.636133470152877,
+        "spz": 193.40863037109375,
+        "spz_err": 3.845689296722412,
+        "rel_abs_diff": 0.1422133726116427,
+        "mu_rest": 4862.672660095566
+      },
+      "OIII_4959": {
+        "ours": 100.17447929276304,
+        "ours_err": 4.86370249298333,
+        "spz": 83.71588134765625,
+        "spz_err": 1.388206124305725,
+        "rel_abs_diff": 0.19660066501309756,
+        "mu_rest": 4959.912811563435
+      },
+      "OIII_5007": {
+        "ours": 298.51994829243387,
+        "ours_err": 11.940797931697356,
+        "spz": 253.5753936767578,
+        "spz_err": 4.20487642288208,
+        "rel_abs_diff": 0.17724335931809135,
+        "mu_rest": 5007.612723578873
+      },
+      "H_alpha": {
+        "ours": 815.1090072748118,
+        "ours_err": 32.604360290992474,
+        "spz": 967.9111938476562,
+        "spz_err": 8.303800582885742,
+        "rel_abs_diff": 0.1578679816331318,
+        "mu_rest": 6564.600398747328
+      },
+      "NII_6583": {
+        "ours": 548.0410070385304,
+        "ours_err": 21.92164028154122,
+        "spz": 588.046875,
+        "spz_err": 6.558690547943115,
+        "rel_abs_diff": 0.06803176695985258,
+        "mu_rest": 6585.186919370794
+      }
+    },
+    "oii_covered": true,
+    "abundance": {
+      "n_mc": 2000,
+      "case_b_ha_hb": 2.863157894736842,
+      "ha_over_hb_obs_median": 4.913493078472264,
+      "c_hbeta_median": 0.7879738720540448,
+      "c_hbeta_p16": 0.707622751582918,
+      "c_hbeta_p84": 0.8701407848772463,
+      "balmer_decrement_unphysical": false,
+      "oii_used": true,
+      "ionic_note": "PyNeb Atom('O',3)/Atom('O',2) getIonAbundance at fixed Te, ne=100 cm^-3; no auroral [O III] 4363 so Te is assumed, not measured. O/H = O+ + O++ (no extra ICF).",
+      "pyneb_Te_10kK_oh12": {
+        "median": 8.493319539432036,
+        "p16": 8.456107319954748,
+        "p84": 8.532211609266064
+      },
+      "pyneb_Te_12kK_oh12": {
+        "median": 8.189551293932183,
+        "p16": 8.152658335921414,
+        "p84": 8.227521407917541
+      },
+      "pyneb_Te_10kK_Oplusplus": {
+        "median": 7.773218335381561,
+        "p16": 7.750101679953012,
+        "p84": 7.795931890300757
+      },
+      "pp04_o3n2_oh12": {
+        "median": 8.601934039039723,
+        "p16": 8.591380701103457,
+        "p84": 8.61246961105338
+      },
+      "pp04_n2_oh12": {
+        "median": 8.800305601593085,
+        "p16": 8.786233191901028,
+        "p84": 8.813891816559396
+      },
+      "o3n2_median": 0.40020612800086686,
+      "n2_median": -0.17490245334546567,
+      "headline_oh12": {
+        "median": 8.601934039039723,
+        "p16": 8.591380701103457,
+        "p84": 8.61246961105338
+      },
+      "headline_scale": "Pettini & Pagel 2004 O3N2"
+    }
+  },
+  "chart_png": "artifacts/row41_observational_astrophysics_fits_pyneb.png",
+  "not_reproduced": [
+    "Real VLT/VIMOS IFS cube of Leo A (not in the local cache; talk product).",
+    "Direct Te from auroral [O III] 4363 (SDSS fibers lack high-S/N 4363).",
+    "Total (Petrosian) stellar masses from SDSS photometry (headers have no mag; fiber M* proxy used)."
+  ],
+  "runtime_s": 1.7435293240000647
+}

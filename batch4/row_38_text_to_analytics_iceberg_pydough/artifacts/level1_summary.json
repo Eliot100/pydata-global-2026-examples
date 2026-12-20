@@ -1,0 +1,113 @@
+{
+  "dataset": "Color Shop star schema (synthetic, matching Scott Routledge PyData Global 2026)",
+  "n_colors": 13,
+  "n_customers": 4,
+  "n_suppliers": 3,
+  "n_shipments": 48,
+  "n_light_colors": 5,
+  "light_color_definition": "r > 100 AND g > 100 AND b > 100",
+  "named_relationships": [
+    "colors.shipments",
+    "shipments.color",
+    "suppliers.shipments",
+    "shipments.supplier",
+    "customers.shipments",
+    "shipments.customer"
+  ],
+  "pydough_valid_light_query_compiled": true,
+  "pydough_sql_join_count": 3,
+  "pydough_light_result_rows": 5,
+  "pydough_light_colors": [
+    "pale lavender",
+    "lavender",
+    "lavender",
+    "pale lavender",
+    "mint"
+  ],
+  "pydough_light_suppliers": [
+    "Rainbow Ink",
+    "Rainbow Ink",
+    "Rainbow Ink",
+    "Rainbow Ink",
+    "Palette Emporium"
+  ],
+  "pydough_light_prices": [
+    92.0,
+    79.0,
+    75.0,
+    72.0,
+    60.0
+  ],
+  "pydough_quinton_top3_colors": [
+    "gold",
+    "baby blue",
+    "navy"
+  ],
+  "pydough_quinton_top3_volumes": [
+    44.0,
+    34.0,
+    31.0
+  ],
+  "pydough_invalid_rejected": true,
+  "pydough_invalid_error_type": "PyDoughQDAGException",
+  "pydough_invalid_error_contains": "customers",
+  "n_invalid_relationship_queries": 4,
+  "n_invalid_caught_by_pydough": 4,
+  "pydough_invalid_catch_rate": 1.0,
+  "raw_sql_cartesian_suppliers_x_customers": 12,
+  "raw_sql_cartesian_equals_product": true,
+  "iceberg_color_files_total": 3,
+  "iceberg_color_files_scanned_rgb_gt_100": 2,
+  "iceberg_color_files_pruned_rgb_gt_100": 1,
+  "iceberg_light_rows": 5,
+  "iceberg_color_file_stats": [
+    {
+      "file": "00000-0-1031e392-cf51-423e-a0d2-bc93111ba8eb.parquet",
+      "record_count": 3,
+      "r_min": 40,
+      "r_max": 255,
+      "g_min": 20,
+      "g_max": 215,
+      "b_min": 0,
+      "b_max": 200
+    },
+    {
+      "file": "00000-0-4e99af0b-0eda-4d17-9d85-5d4b9b59a2a9.parquet",
+      "record_count": 5,
+      "r_min": 0,
+      "r_max": 80,
+      "g_min": 0,
+      "g_max": 80,
+      "b_min": 0,
+      "b_max": 128
+    },
+    {
+      "file": "00000-0-f6c90174-3da1-47f0-9c70-fccfc664ed07.parquet",
+      "record_count": 5,
+      "r_min": 137,
+      "r_max": 255,
+      "g_min": 191,
+      "g_max": 255,
+      "b_min": 152,
+      "b_max": 250
+    }
+  ],
+  "iceberg_shipment_files_total": 3,
+  "iceberg_shipment_files_after_runtime_join_filter": 2,
+  "iceberg_shipment_files_pruned": 1,
+  "runtime_join_filter_discovered_supplier_ids": [
+    1,
+    2
+  ],
+  "runtime_join_filter_dropped_partitions": [
+    3
+  ],
+  "join_order_unfiltered_customer_join_rows": 48,
+  "join_order_selective_supplier_join_rows": 34,
+  "join_order_row_reduction": 14,
+  "llm_standin": "deterministic NL\u2192PyDough map (aisuite / pydough-analytics not installed)",
+  "execution_engine": "SQLite via pydough.active_session.connect_database (BodoSQL/Calcite not installed)",
+  "iceberg_catalog": "stdlib sqlite3 LocalSqliteCatalog (PyIceberg SqlCatalog needs SQLAlchemy)",
+  "generated_sql": "WITH _s4 AS (\n  SELECT\n    shipments.customer_id,\n    colors.name,\n    suppliers.name AS name_3,\n    shipments.price,\n    shipments.volume\n  FROM shipments AS shipments\n  JOIN colors AS colors\n    ON colors.b > 100\n    AND colors.color_id = shipments.color_id\n    AND colors.g > 100\n    AND colors.r > 100\n  JOIN suppliers AS suppliers\n    ON shipments.supplier_id = suppliers.supplier_id\n    AND suppliers.name IN ('Palette Emporium', 'Rainbow Ink')\n  ORDER BY\n    4 DESC\n  LIMIT 5\n)\nSELECT\n  _s4.name AS color_name,\n  _s4.name_3 AS supplier_name,\n  customers.name AS customer_name,\n  _s4.volume,\n  _s4.price\nFROM _s4 AS _s4\nJOIN customers AS customers\n  ON _s4.customer_id = customers.customer_id\nORDER BY\n  5 DESC",
+  "runtime_seconds": 0.344
+}

@@ -1,0 +1,577 @@
+{
+  "talk": "Shaurita D. Hutchins \u2014 Building HPC Interfaces with Flask and Open OnDemand",
+  "python": "3.12.16",
+  "elapsed_s": 7.136054135999984,
+  "dataset": {
+    "name": "SDSC-SP2-1998-4.2-cln.swf",
+    "source": "Parallel Workloads Archive",
+    "path": "/workspace/pydata-hackathon/data/row39_hpc/SDSC-SP2-1998-4.2-cln.swf.gz",
+    "bytes": 1205570,
+    "n_jobs": 59715,
+    "computer": "IBM SP2",
+    "installation": "SDSC",
+    "start": "1998-04-24",
+    "end": "2000-04-29",
+    "max_procs": 128,
+    "note": "Local stand-in for a live Slurm sacct daemon; records are real HPC jobs."
+  },
+  "lmod": {
+    "n_modules": 400,
+    "n_families": 228,
+    "lua_path": "/workspace/pydata-hackathon/batch4/row_39_hpc_interfaces_flask_ood/artifacts/spiderT.lua",
+    "lua_bytes": 265185,
+    "lua_kb": 258.97,
+    "cold_parse_s": 0.028122225000061007,
+    "parse_times_s": [
+      0.029425267000078748,
+      0.029045467000287317,
+      0.028122225000061007,
+      0.028093272999740293,
+      0.02772332499989716
+    ],
+    "cached_lookup_one_s": 6.991063750092507e-08,
+    "cached_lookup_all400_s": 2.796425500037003e-05,
+    "subprocess_standin": "python -c pass (Lmod not installed)",
+    "subprocess_n_measured": 20,
+    "subprocess_mean_s": 0.01556253394999203,
+    "subprocess_25_s": 0.3888723879999816,
+    "subprocess_projected_400_s": 6.225013579996812,
+    "speedup_parse_vs_projected_400": 221.355656601969,
+    "scale_n": [
+      1,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400
+    ],
+    "scale_subproc_s": [
+      0.01556253394999203,
+      0.1556253394999203,
+      0.38906334874980075,
+      0.7781266974996015,
+      1.556253394999203,
+      3.112506789998406,
+      6.225013579996812
+    ],
+    "talk_module_spider_s": 180.0,
+    "talk_cache_parse_s": 1.5,
+    "talk_note": "Talk: per-package module spider ~3 min, spiderT.lua parse 1-2 s on Cheaha. This box has no Lmod; subprocess is python -c pass. 400 modules is the requested stand-in size, not Cheaha's full software stack."
+  },
+  "explorer_isolated": {
+    "parquet": {
+      "path": "/workspace/pydata-hackathon/data/row29_nyc_taxi/yellow_tripdata_2023-01.parquet",
+      "bytes": 47673370,
+      "mb": 45.465,
+      "polars": {
+        "kind": "polars_parquet",
+        "engine": "polars.scan_parquet.head(100)",
+        "rows": 100,
+        "cols": 19,
+        "elapsed_s": 0.02635539599987169,
+        "rss0_kb": 103580,
+        "rss1_kb": 125356,
+        "delta_mb": 21.265625,
+        "n_runs": 2,
+        "elapsed_s_runs": [
+          0.021146792999843456,
+          0.02635539599987169
+        ],
+        "delta_mb_runs": [
+          21.5703125,
+          21.265625
+        ]
+      },
+      "pandas": {
+        "kind": "pandas_parquet",
+        "engine": "pandas.read_parquet",
+        "rows": 3066766,
+        "cols": 19,
+        "elapsed_s": 0.5171010060003027,
+        "rss0_kb": 103580,
+        "rss1_kb": 1128860,
+        "delta_mb": 1001.25,
+        "n_runs": 2,
+        "elapsed_s_runs": [
+          0.35807993999969767,
+          0.5171010060003027
+        ],
+        "delta_mb_runs": [
+          1005.1015625,
+          1001.25
+        ]
+      }
+    },
+    "csv": {
+      "path": "/workspace/pydata-hackathon/data/yellow_tripdata_2024-01_slice_200k.csv",
+      "bytes": 11916102,
+      "mb": 11.364,
+      "polars": {
+        "kind": "polars_csv",
+        "engine": "polars.scan_csv.head(100)",
+        "rows": 100,
+        "cols": 11,
+        "elapsed_s": 0.015127450999898429,
+        "rss0_kb": 103580,
+        "rss1_kb": 103580,
+        "delta_mb": 0.0,
+        "n_runs": 2,
+        "elapsed_s_runs": [
+          0.014022654000200419,
+          0.015127450999898429
+        ],
+        "delta_mb_runs": [
+          0.0,
+          0.0
+        ]
+      },
+      "pandas": {
+        "kind": "pandas_csv",
+        "engine": "pandas.read_csv",
+        "rows": 200000,
+        "cols": 11,
+        "elapsed_s": 0.027013305999844306,
+        "rss0_kb": 103580,
+        "rss1_kb": 157596,
+        "delta_mb": 52.75,
+        "n_runs": 2,
+        "elapsed_s_runs": [
+          0.02327608300038264,
+          0.027013305999844306
+        ],
+        "delta_mb_runs": [
+          52.8828125,
+          52.75
+        ]
+      }
+    }
+  },
+  "http": {
+    "modules": {
+      "n_modules": 400,
+      "cold_s": 0.030495913999857294,
+      "cached_s": 0.000837563000004593,
+      "python_hits": 62
+    },
+    "slurm": {
+      "n_jobs": 59715,
+      "n_completed": 43117,
+      "n_other_status": 16598,
+      "n_users": 437,
+      "n_queues": 6,
+      "wait_s": {
+        "max": 5398691.0,
+        "mean": 26474.22836808172,
+        "median": 121.0,
+        "n": 59715,
+        "p90": 55226.0,
+        "p99": 445607.0
+      },
+      "run_s": {
+        "max": 510209.0,
+        "mean": 6687.3700577744285,
+        "median": 237.0,
+        "n": 59715,
+        "p90": 24371.0,
+        "p99": 64822.0
+      },
+      "completed_wait_s": {
+        "max": 5398691.0,
+        "mean": 26244.934411021175,
+        "median": 60.0,
+        "n": 43117,
+        "p90": 54169.0,
+        "p99": 451258.0
+      },
+      "completed_run_s": {
+        "max": 118561.0,
+        "mean": 6878.373402602222,
+        "median": 345.0,
+        "n": 43117,
+        "p90": 25181.0,
+        "p99": 60344.0
+      },
+      "by_queue": [
+        {
+          "median_n_procs": 2.0,
+          "median_run_s": 62.0,
+          "median_wait_s": 23.0,
+          "n_completed": 4053,
+          "n_jobs": 5244,
+          "p90_run_s": 851.0,
+          "p90_wait_s": 2591.0,
+          "queue": "express",
+          "queue_id": 1
+        },
+        {
+          "median_n_procs": 5.0,
+          "median_run_s": 287.0,
+          "median_wait_s": 374.0,
+          "n_completed": 6795,
+          "n_jobs": 9965,
+          "p90_run_s": 21627.0,
+          "p90_wait_s": 35607.0,
+          "queue": "high",
+          "queue_id": 2
+        },
+        {
+          "median_n_procs": 4.0,
+          "median_run_s": 218.0,
+          "median_wait_s": 256.0,
+          "n_completed": 22474,
+          "n_jobs": 30141,
+          "p90_run_s": 24488.0,
+          "p90_wait_s": 61147.0,
+          "queue": "normal",
+          "queue_id": 3
+        },
+        {
+          "median_n_procs": 4.0,
+          "median_run_s": 1095.0,
+          "median_wait_s": 117.0,
+          "n_completed": 9618,
+          "n_jobs": 14009,
+          "p90_run_s": 35422.0,
+          "p90_wait_s": 106064.0,
+          "queue": "low",
+          "queue_id": 4
+        },
+        {
+          "median_n_procs": 1.0,
+          "median_run_s": 35.0,
+          "median_wait_s": 23.0,
+          "n_completed": 177,
+          "n_jobs": 283,
+          "p90_run_s": 721.0,
+          "p90_wait_s": 3523.0,
+          "queue": "standby",
+          "queue_id": 5
+        },
+        {
+          "median_n_procs": -1.0,
+          "median_run_s": -1.0,
+          "median_wait_s": 1258.0,
+          "n_completed": 0,
+          "n_jobs": 73,
+          "p90_run_s": -1.0,
+          "p90_wait_s": 767037.0,
+          "queue": "No_Class",
+          "queue_id": 6
+        }
+      ],
+      "by_status": {
+        "completed": 43117,
+        "failed_to_start": 16598
+      },
+      "efficiency": {
+        "mean": 0.5742437152691724,
+        "median": 0.6856628674265147,
+        "n_with_cpu": 41425,
+        "p10": 0.046875,
+        "p90": 0.9875543084721217
+      },
+      "top_users": [
+        {
+          "max_n_procs": 64,
+          "median_run_s": 88.0,
+          "median_wait_s": 23.0,
+          "n_jobs": 3009,
+          "user_id": 3
+        },
+        {
+          "max_n_procs": 123,
+          "median_run_s": 2435.5,
+          "median_wait_s": 3456.0,
+          "n_jobs": 2518,
+          "user_id": 24
+        },
+        {
+          "max_n_procs": 64,
+          "median_run_s": 614.0,
+          "median_wait_s": 17339.0,
+          "n_jobs": 1735,
+          "user_id": 13
+        },
+        {
+          "max_n_procs": 20,
+          "median_run_s": 74.0,
+          "median_wait_s": 20.0,
+          "n_jobs": 1342,
+          "user_id": 31
+        },
+        {
+          "max_n_procs": 54,
+          "median_run_s": 39382.5,
+          "median_wait_s": 25.0,
+          "n_jobs": 1330,
+          "user_id": 11
+        },
+        {
+          "max_n_procs": 128,
+          "median_run_s": 309.0,
+          "median_wait_s": 25.0,
+          "n_jobs": 1311,
+          "user_id": 98
+        },
+        {
+          "max_n_procs": 126,
+          "median_run_s": 542.5,
+          "median_wait_s": 21.0,
+          "n_jobs": 1256,
+          "user_id": 111
+        },
+        {
+          "max_n_procs": 32,
+          "median_run_s": 36.0,
+          "median_wait_s": 6007.5,
+          "n_jobs": 1248,
+          "user_id": 429
+        }
+      ],
+      "max_n_procs": 128,
+      "median_n_procs": 4.0,
+      "cold_s_runs": [
+        0.3379567080000925,
+        0.2948093139998491,
+        0.32818560600026103
+      ],
+      "cold_s": 0.32818560600026103,
+      "cached_s_runs_n": 50,
+      "cached_median_s": 0.007964416000049823,
+      "cached_mean_s": 0.008219325680011024,
+      "cached_min_s": 0.00755863499989573,
+      "cached_max_s": 0.01449106500012931,
+      "speedup_cold_over_cached": 41.20648720486323,
+      "normal_completed_n": 22474
+    },
+    "explorer": {
+      "parquet_http_s": 0.019999433999601024,
+      "parquet_rows": 100,
+      "parquet_cols": 19,
+      "parquet_file_cols": 19,
+      "csv_http_s": 0.008225497999774234,
+      "csv_rows": 100,
+      "csv_cols": 11,
+      "csv_file_cols": 11,
+      "traversal": [
+        {
+          "path": "../../etc/passwd",
+          "status": 403,
+          "error": "path traversal ('..') is not allowed"
+        },
+        {
+          "path": "/etc/passwd",
+          "status": 403,
+          "error": "path is outside configured data roots"
+        },
+        {
+          "path": "/workspace/pydata-hackathon/data/../../../etc/passwd",
+          "status": 403,
+          "error": "path traversal ('..') is not allowed"
+        },
+        {
+          "path": "/workspace/pydata-hackathon/data/../../etc/shadow",
+          "status": 403,
+          "error": "path traversal ('..') is not allowed"
+        }
+      ],
+      "traversal_n": 4,
+      "traversal_all_403": true
+    },
+    "sbatch": {
+      "n_payloads": 20,
+      "n_valid": 10,
+      "n_invalid": 10,
+      "n_valid_pass": 10,
+      "n_invalid_rejected": 10,
+      "valid_pass_rate": 1.0,
+      "invalid_reject_rate": 1.0,
+      "overall_pass_rate": 1.0,
+      "rows": [
+        {
+          "i": 1,
+          "kind": "valid",
+          "label": "train_model",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 2,
+          "kind": "valid",
+          "label": "debug",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 3,
+          "kind": "valid",
+          "label": "blast_run",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 4,
+          "kind": "valid",
+          "label": "jupyter",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 5,
+          "kind": "valid",
+          "label": "gpu_train",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 6,
+          "kind": "valid",
+          "label": "qc",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 7,
+          "kind": "valid",
+          "label": "align_bwa",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 8,
+          "kind": "valid",
+          "label": "gatk_hc",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 9,
+          "kind": "valid",
+          "label": "hello",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 10,
+          "kind": "valid",
+          "label": "polars_etl",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "i": 11,
+          "kind": "invalid",
+          "label": "inject cpus=8; rm -rf /",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "cpus_per_task"
+        },
+        {
+          "i": 12,
+          "kind": "invalid",
+          "label": "mem_gb=-32",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "mem_gb"
+        },
+        {
+          "i": 13,
+          "kind": "invalid",
+          "label": "mem_gb=0",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "mem_gb"
+        },
+        {
+          "i": 14,
+          "kind": "invalid",
+          "label": "time=99:99:99",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "time"
+        },
+        {
+          "i": 15,
+          "kind": "invalid",
+          "label": "job_name shell ; cat",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "job_name"
+        },
+        {
+          "i": 16,
+          "kind": "invalid",
+          "label": "job_name $(reboot)",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "job_name"
+        },
+        {
+          "i": 17,
+          "kind": "invalid",
+          "label": "output ../../etc/passwd",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "output"
+        },
+        {
+          "i": 18,
+          "kind": "invalid",
+          "label": "cpus_per_task=eight",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "cpus_per_task"
+        },
+        {
+          "i": 19,
+          "kind": "invalid",
+          "label": "partition ../../root",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "partition"
+        },
+        {
+          "i": 20,
+          "kind": "invalid",
+          "label": "jinja body {{config}}",
+          "status": 400,
+          "expected": 400,
+          "pass": true,
+          "field": "body"
+        }
+      ]
+    }
+  },
+  "latency_ratios": {
+    "parquet_pandas_over_polars": 19.62030872170618,
+    "csv_pandas_over_polars": 1.7857143282120487,
+    "parquet_rss_pandas_over_polars": 47.083027185892725,
+    "csv_rss_pandas_over_polars": null,
+    "slurm_cold_over_cached": 41.20648720486323,
+    "lmod_subproc400_over_parse": 221.355656601969
+  },
+  "what_is_real": "59,715-job SDSC-SP2 SWF trace; NYC TLC Yellow Taxi Jan 2023 Parquet (3,066,766 rows) and Jan 2024 200k CSV slice; Flask 3.1 test_client; Jinja2; Polars lazy scans; pandas eager loads; passenger_wsgi.py.",
+  "what_is_standin": "spiderT.lua is generated from real scientific Python/HPC module metadata in Lmod's schema (no Lmod daemon). python -c pass stands in for module spider. No Passenger, Slurm, or pysam on this box.",
+  "not_reproduced": "Talk wall-clock of ~3 min for module spider and 1-2 s for Cheaha's full spiderT.lua; UAB Cheaha / Ohio Supercomputer live OOD apps; pysam VCF viewer (stdlib VCF parser used instead).",
+  "chart": "/workspace/pydata-hackathon/batch4/row_39_hpc_interfaces_flask_ood/artifacts/row39_hpc_interfaces_flask_ood.png"
+}

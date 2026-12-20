@@ -1,0 +1,302 @@
+{
+  "dataset": "NYC TLC Yellow Taxi yellow_tripdata_2023-01.parquet + taxi_zone_lookup.csv",
+  "n_source_trips": 3066766,
+  "n_trips": 500000,
+  "sample": "stride linspace 0..3066765 take 500000",
+  "n_zones": 265,
+  "n_boroughs": 7,
+  "ndv_pulocation_id": 243,
+  "ndv_payment_type": 5,
+  "ndv_pickup_day": 31,
+  "n_location_buckets": 6,
+  "airport_location_ids": [
+    1,
+    132,
+    138
+  ],
+  "airport_location_buckets": [
+    0,
+    2
+  ],
+  "airport_zone_names": [
+    "Newark Airport",
+    "JFK Airport",
+    "LaGuardia Airport"
+  ],
+  "n_valid_queries": 7,
+  "n_valid_compiled": 7,
+  "n_invalid_queries": 3,
+  "n_invalid_caught": 3,
+  "n_invalid_sql_ran": 3,
+  "pydough_invalid_catch_rate": 1.0,
+  "raw_sql_invalid_catch_rate": 0.0,
+  "valid_query_join_counts": {
+    "Q1_top_pickup_zones": 1,
+    "Q2_airport_pickups": 1,
+    "Q3_high_tip_manhattan": 1,
+    "Q4_queens_to_manhattan": 2,
+    "Q5_credit_dropoffs": 1,
+    "Q6_group_passengers": 1,
+    "Q7_long_queens_manhattan": 2
+  },
+  "valid_results": {
+    "Q1_top_pickup_zones": {
+      "n_rows": 5,
+      "n_joins": 1,
+      "columns": [
+        "zone_name",
+        "borough",
+        "n_trips",
+        "avg_tip"
+      ],
+      "head": [
+        {
+          "zone_name": "JFK Airport",
+          "borough": "Queens",
+          "n_trips": 26052,
+          "avg_tip": 8.3793916014
+        },
+        {
+          "zone_name": "Upper East Side South",
+          "borough": "Manhattan",
+          "n_trips": 24161,
+          "avg_tip": 2.5390377054
+        },
+        {
+          "zone_name": "Upper East Side North",
+          "borough": "Manhattan",
+          "n_trips": 22479,
+          "avg_tip": 2.7007989679
+        }
+      ]
+    },
+    "Q2_airport_pickups": {
+      "n_rows": 3,
+      "n_joins": 1,
+      "columns": [
+        "zone_name",
+        "n_pickups",
+        "avg_fare"
+      ],
+      "head": [
+        {
+          "zone_name": "Newark Airport",
+          "n_pickups": 66,
+          "avg_fare": 102.095
+        },
+        {
+          "zone_name": "JFK Airport",
+          "n_pickups": 26052,
+          "avg_fare": 58.7921019499
+        },
+        {
+          "zone_name": "LaGuardia Airport",
+          "n_pickups": 14459,
+          "avg_fare": 40.9110408742
+        }
+      ]
+    },
+    "Q3_high_tip_manhattan": {
+      "n_rows": 5,
+      "n_joins": 1,
+      "columns": [
+        "zone_name",
+        "n_high_tip",
+        "avg_high_tip"
+      ],
+      "head": [
+        {
+          "zone_name": "Upper East Side South",
+          "n_high_tip": 15439,
+          "avg_high_tip": 3.5067905952
+        },
+        {
+          "zone_name": "Upper East Side North",
+          "n_high_tip": 14281,
+          "avg_high_tip": 3.6783404523
+        },
+        {
+          "zone_name": "Midtown Center",
+          "n_high_tip": 14043,
+          "avg_high_tip": 4.2971380759
+        }
+      ]
+    },
+    "Q4_queens_to_manhattan": {
+      "n_rows": 5,
+      "n_joins": 2,
+      "columns": [
+        "zone_name",
+        "n_to_manhattan",
+        "total_fare"
+      ],
+      "head": [
+        {
+          "zone_name": "JFK Airport",
+          "n_to_manhattan": 12987,
+          "total_fare": 900315.3999999999
+        },
+        {
+          "zone_name": "LaGuardia Airport",
+          "n_to_manhattan": 9906,
+          "total_fare": 412259.9000000001
+        },
+        {
+          "zone_name": "East Elmhurst",
+          "n_to_manhattan": 1474,
+          "total_fare": 61404.9
+        }
+      ]
+    },
+    "Q5_credit_dropoffs": {
+      "n_rows": 5,
+      "n_joins": 1,
+      "columns": [
+        "zone_name",
+        "borough",
+        "n_credit",
+        "avg_dist"
+      ],
+      "head": [
+        {
+          "zone_name": "Upper East Side North",
+          "borough": "Manhattan",
+          "n_credit": 19637,
+          "avg_dist": 2.1684569944
+        },
+        {
+          "zone_name": "Upper East Side South",
+          "borough": "Manhattan",
+          "n_credit": 17209,
+          "avg_dist": 1.8170736243
+        },
+        {
+          "zone_name": "Midtown Center",
+          "borough": "Manhattan",
+          "n_credit": 14991,
+          "avg_dist": 2.3412794343
+        }
+      ]
+    },
+    "Q6_group_passengers": {
+      "n_rows": 5,
+      "n_joins": 1,
+      "columns": [
+        "zone_name",
+        "borough",
+        "n_group"
+      ],
+      "head": [
+        {
+          "zone_name": "JFK Airport",
+          "borough": "Queens",
+          "n_group": 1098
+        },
+        {
+          "zone_name": "Midtown Center",
+          "borough": "Manhattan",
+          "n_group": 949
+        },
+        {
+          "zone_name": "Upper East Side South",
+          "borough": "Manhattan",
+          "n_group": 888
+        }
+      ]
+    },
+    "Q7_long_queens_manhattan": {
+      "n_rows": 5,
+      "n_joins": 2,
+      "columns": [
+        "fare",
+        "dist",
+        "pickup",
+        "dropoff"
+      ],
+      "head": [
+        {
+          "fare": 222.8,
+          "dist": 58.1,
+          "pickup": "LaGuardia Airport",
+          "dropoff": "Midtown South"
+        },
+        {
+          "fare": 175.0,
+          "dist": 10.26,
+          "pickup": "Jamaica",
+          "dropoff": "Murray Hill"
+        },
+        {
+          "fare": 142.3,
+          "dist": 38.0,
+          "pickup": "JFK Airport",
+          "dropoff": "Murray Hill"
+        }
+      ]
+    }
+  },
+  "invalid_errors": {
+    "X1_zones.vendors": {
+      "type": "PyDoughQDAGException",
+      "message": "Unrecognized term of Taxi.zones: 'vendors'. Did you mean: key, name, borough?"
+    },
+    "X2_trips.driver": {
+      "type": "PyDoughQDAGException",
+      "message": "Unrecognized term of Taxi.trips: 'driver'. Did you mean: key, vendor_id, dropoff_zone?"
+    },
+    "X3_trips.customers": {
+      "type": "PyDoughQDAGException",
+      "message": "Unrecognized term of Taxi.trips: 'customers'. Did you mean: key, pickup_zone, vendor_id?"
+    }
+  },
+  "sql_silent_counts": {
+    "X1_zones.vendors": 132500000,
+    "X2_trips.driver": 500000,
+    "X3_trips.customers": 70225
+  },
+  "files_total": 24,
+  "files_fare_scanned": 12,
+  "files_day_scanned": 12,
+  "files_airport_loc_scanned": 8,
+  "files_bucket_scanned": 8,
+  "files_fare_pruned": 12,
+  "files_day_pruned": 12,
+  "files_airport_loc_pruned": 16,
+  "files_bucket_pruned": 16,
+  "rows_full_files": 500000,
+  "rows_fare_files": 91192,
+  "rows_day_files": 147123,
+  "rows_airport_loc_files": 167589,
+  "rows_bucket_files": 167589,
+  "rows_fare_after_filter": 91192,
+  "rows_day_after_filter": 147123,
+  "rows_airport_after_filter": 40577,
+  "rows_bucket_after_filter": 167589,
+  "latency_full_ms": 38.157,
+  "latency_fare_ms": 23.442,
+  "latency_bucket_ms": 20.0,
+  "join_unfiltered_rows": 500000,
+  "join_unfiltered_then_filter_rows": 40577,
+  "join_selective_rows": 40577,
+  "join_selective_zones": 3,
+  "join_row_reduction": 459423,
+  "join_row_reduction_pct": 91.88,
+  "join_unfiltered_ms": 31.002,
+  "join_selective_ms": 10.139,
+  "iceberg_manifest_records": 500000,
+  "iceberg_n_partitions": 6,
+  "q1_top_zone": "JFK Airport",
+  "q1_top_zone_trips": 26052,
+  "q2_jfk_pickups": 26052,
+  "q2_lg_pickups": 14459,
+  "q2_ewr_pickups": 66,
+  "q4_top_queens_zone": "JFK Airport",
+  "q4_top_queens_n": 12987,
+  "l1_cartesian": 12,
+  "llm_standin": "deterministic NL\u2192PyDough map (aisuite / pydough-analytics not installed)",
+  "execution_engine": "DuckDB 2.0 (BodoSQL/Calcite not installed; runtime join filter simulated via PyIceberg scan)",
+  "iceberg_catalog": "stdlib sqlite3 LocalSqliteCatalog + real Iceberg manifests / file min-max",
+  "chart": "artifacts/row38_text_to_analytics_iceberg_pydough.png",
+  "runtime_seconds": 1.387,
+  "chart_bytes": 249865
+}

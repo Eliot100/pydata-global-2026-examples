@@ -1,0 +1,71 @@
+{
+  "simulated": true,
+  "description": "Toy VIMOS-style IFS: two 1-hour FITS exposures with cosmic-ray spikes and missing fibers, reconstructed to a (y, x, wavelength) cube.",
+  "shape": [
+    12,
+    12,
+    161
+  ],
+  "wave_start_A": 4750.0,
+  "wave_end_A": 5070.0,
+  "wave_step_A": 2.0,
+  "n_spaxels": 144,
+  "n_missing_both": 6,
+  "n_missing_exp1_only": 10,
+  "n_missing_exp2_only": 10,
+  "n_zero_filled": 6,
+  "n_cosmic_rays_exp1": 36,
+  "n_cosmic_rays_exp2": 36,
+  "n_pair_pixels_wavelength": 18998,
+  "n_single_fiber_pixels_wavelength": 3220,
+  "n_cr_flagged_pairs": 62,
+  "cr_residual_frac_median": 0.0007044691649271222,
+  "cr_residual_frac_p90": 0.001759534520549709,
+  "naive_mean_cr_residual_frac_median": 0.5000241696564852,
+  "header_object": "LeoA_toy",
+  "header_telescope": "VLT",
+  "header_instrument": "VIMOS",
+  "header_exptime_s": 3600.0,
+  "wcs_crval_ra_deg": 149.858,
+  "wcs_crval_dec_deg": 30.746,
+  "slice_hbeta_A": 4862.0,
+  "slice_oiii5007_A": 5006.0,
+  "central_spaxel": [
+    6,
+    6
+  ],
+  "central_hbeta_gauss_area_aduA": 445.34535606354336,
+  "median_rel_err_hbeta": 0.11295700776775572,
+  "median_rel_err_oiii5007": 0.11123675791662807,
+  "half_light_radius_hbeta_pix": 3.8209946349085597,
+  "half_light_radius_oiii_pix": 2.607680962081059,
+  "o_over_h_inner_rings": 0.8302127435963931,
+  "o_over_h_outer_rings": 0.12245107117457311,
+  "ring_radius_pix": [
+    0.6718548123582124,
+    2.0155644370746373,
+    3.359274061791062,
+    4.702983686507487,
+    6.046693311223912,
+    7.390402935940337
+  ],
+  "ring_hbeta": [
+    704.358164169647,
+    613.1239505650227,
+    482.75328770774286,
+    342.33907453603473,
+    200.58832404367968,
+    106.66848760605257
+  ],
+  "ring_oiii5007": [
+    672.0591623585346,
+    421.7312787545134,
+    223.37709124951223,
+    79.45980990150568,
+    28.34402599485299,
+    9.279899717340777
+  ],
+  "runtime_s": 0.28274153299980753,
+  "n_hbeta_snr_spaxels": 75,
+  "specutils_class": "Spectrum"
+}

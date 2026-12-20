@@ -1,0 +1,149 @@
+{
+  "talk": "Shaurita D. Hutchins \u2014 Building HPC Interfaces with Flask and Open OnDemand",
+  "python": "3.12.16",
+  "elapsed_s": 0.4670404020002934,
+  "passenger_wsgi": {
+    "path": "/workspace/pydata-hackathon/batch4/row_39_hpc_interfaces_flask_ood/passenger_wsgi.py",
+    "syntax_ok": true,
+    "has_application": true,
+    "interp": "/workspace/pydata-hackathon/.venv/bin/python",
+    "interp_exists": true,
+    "python_version": "3.12.16",
+    "path_contains_interp_dir": true,
+    "skip_reexec": "1"
+  },
+  "lmod": {
+    "n_modules": 20,
+    "lua_path": "/workspace/pydata-hackathon/batch4/row_39_hpc_interfaces_flask_ood/artifacts/toy_spiderT.lua",
+    "lua_bytes": 13350,
+    "cold_parse_s": 0.0014566540003215778,
+    "second_parse_s": 0.0014039880002201244,
+    "cached_lookup_s": 5.81964000048174e-08,
+    "subprocess_n": 8,
+    "subprocess_mean_s": 0.015521026000044458,
+    "subprocess_projected_20_s": 0.31042052000088916,
+    "talk_per_package_spider_s": 180.0,
+    "talk_cache_parse_s": 1.5,
+    "note": "Subprocess is python -c pass (Lmod is not installed). Talk quoted ~3 min for module spider vs 1-2 s parsing spiderT.lua."
+  },
+  "ttl": {
+    "n_jobs": 12,
+    "n_completed": 10,
+    "job_cache_hit_s": 3.63143999948079e-07,
+    "job_cache_hit_under_1ms": true,
+    "git_ttl_s": 0.05,
+    "git_first_miss": true,
+    "git_second_hit": true,
+    "git_after_ttl_miss": true,
+    "jobs_still_cached_after_git_expiry": true,
+    "git_factory_calls": 2
+  },
+  "http": {
+    "modules": {
+      "n_modules": 20,
+      "python_hits": 6,
+      "load_cmd": "module load python/2.7.18",
+      "second_request_cache_hit": true
+    },
+    "conda_n_envs": 3,
+    "git": {
+      "n_projects": 1,
+      "second_request_cache_hit": true,
+      "ttl_s": 3600.0
+    },
+    "slurm": {
+      "n_jobs": 12,
+      "n_completed": 10,
+      "cold_s": 0.005437636000351631,
+      "cached_median_s": 0.002083514000332798,
+      "cached_under_1ms": true
+    },
+    "explorer": {
+      "gss_preview_s": 0.008304153000153747,
+      "gss_rows": 100,
+      "gss_cols": 9,
+      "gss_file_cols": 9,
+      "vcf_rows": 3,
+      "traversal_n": 4,
+      "traversal_all_403": true,
+      "traversal": [
+        {
+          "path": "../../etc/passwd",
+          "status": 403
+        },
+        {
+          "path": "/etc/passwd",
+          "status": 403
+        },
+        {
+          "path": "/workspace/pydata-hackathon/data/../../etc/passwd",
+          "status": 403
+        },
+        {
+          "path": "/workspace/pydata-hackathon/data/../../../etc/passwd",
+          "status": 403
+        }
+      ]
+    },
+    "sbatch": {
+      "valid_status": 200,
+      "valid_has_cpus_line": true,
+      "python_template_status": 200,
+      "n_invalid": 10,
+      "invalid_all_400": true,
+      "invalid": [
+        {
+          "i": 0,
+          "status": 400,
+          "field": "cpus_per_task"
+        },
+        {
+          "i": 1,
+          "status": 400,
+          "field": "mem_gb"
+        },
+        {
+          "i": 2,
+          "status": 400,
+          "field": "mem_gb"
+        },
+        {
+          "i": 3,
+          "status": 400,
+          "field": "time"
+        },
+        {
+          "i": 4,
+          "status": 400,
+          "field": "job_name"
+        },
+        {
+          "i": 5,
+          "status": 400,
+          "field": "output"
+        },
+        {
+          "i": 6,
+          "status": 400,
+          "field": "cpus_per_task"
+        },
+        {
+          "i": 7,
+          "status": 400,
+          "field": "partition"
+        },
+        {
+          "i": 8,
+          "status": 400,
+          "field": "body"
+        },
+        {
+          "i": 9,
+          "status": 400,
+          "field": "module"
+        }
+      ]
+    }
+  },
+  "what_is_real": "Flask 3.1 test_client, Jinja2 renderer, Polars lazy scan of the real cached GSS vocab CSV, passenger_wsgi.py syntax/import, spiderT.lua parser. Lmod/Slurm/Passenger/pysam are not installed; spiderT.lua and the 12-row SWF are local stand-ins."
+}

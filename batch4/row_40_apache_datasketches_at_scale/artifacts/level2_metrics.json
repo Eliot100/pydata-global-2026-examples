@@ -1,0 +1,391 @@
+{
+  "talk": "Pushkar Devanahalli Gopalakrishna \u2014 Sketching at Scale with Apache DataSketches",
+  "dataset": {
+    "name": "NYC TLC Yellow Taxi trip records, January 2023",
+    "path": "/workspace/pydata-hackathon/data/row29_nyc_taxi/yellow_tripdata_2023-01.parquet",
+    "n_rows": 3066766,
+    "n_january": 3066718,
+    "n_out_of_range_timestamps": 48,
+    "n_zones": 265,
+    "n_boroughs": 7,
+    "boroughs": [
+      "Bronx",
+      "Brooklyn",
+      "EWR",
+      "Manhattan",
+      "Queens",
+      "Staten Island",
+      "Unknown"
+    ]
+  },
+  "parquet_bytes": 47673370,
+  "parquet_mb": 47.67337,
+  "in_memory_col_bytes": 153338300,
+  "in_memory_col_mb": 153.3383,
+  "exact_unique_od_hour": 139033,
+  "exact_unique_od_hour_bytes": 1112264,
+  "exact_python_set_bytes": 4194520,
+  "working_sketches_bytes": 159536,
+  "working_sketches_kb": 155.796875,
+  "compression_parquet_vs_working_sketches": 298.82515545080736,
+  "hll_sweep": [
+    {
+      "lg_k": 8,
+      "exact": 139033,
+      "estimate": 142531.32140759693,
+      "rel_error": 0.02516180624453856,
+      "serialized_bytes": 296,
+      "serialized_kb": 0.2890625,
+      "theoretical_rse": 0.065,
+      "lower_bound_2sd": 128547.44645786894,
+      "upper_bound_2sd": 158315.91228278461,
+      "covers_exact": true
+    },
+    {
+      "lg_k": 10,
+      "exact": 139033,
+      "estimate": 141113.5302972752,
+      "rel_error": 0.014964291191840758,
+      "serialized_bytes": 1064,
+      "serialized_kb": 1.0390625,
+      "theoretical_rse": 0.0325,
+      "lower_bound_2sd": 133992.43074536967,
+      "upper_bound_2sd": 148674.2548615857,
+      "covers_exact": true
+    },
+    {
+      "lg_k": 12,
+      "exact": 139033,
+      "estimate": 139398.845055223,
+      "rel_error": 0.0026313541045867245,
+      "serialized_bytes": 4136,
+      "serialized_kb": 4.0390625,
+      "theoretical_rse": 0.01625,
+      "lower_bound_2sd": 135848.01036439542,
+      "upper_bound_2sd": 143057.23235101157,
+      "covers_exact": true
+    },
+    {
+      "lg_k": 14,
+      "exact": 139033,
+      "estimate": 139446.07789390002,
+      "rel_error": 0.0029710780455001018,
+      "serialized_bytes": 16424,
+      "serialized_kb": 16.0390625,
+      "theoretical_rse": 0.008125,
+      "lower_bound_2sd": 137655.36527554324,
+      "upper_bound_2sd": 141283.9941317241,
+      "covers_exact": true
+    }
+  ],
+  "theta": {
+    "n_credit": 2411462,
+    "n_high_tip": 559929,
+    "n_airport": 323407,
+    "sweep": [
+      {
+        "lg_k": 10,
+        "exact_credit_n_high_tip": 543434,
+        "est_credit_n_high_tip": 568794.279946108,
+        "rel_error_credit_n_high_tip": 0.04666671563816029,
+        "exact_airport_n_high_tip": 213426,
+        "est_airport_n_high_tip": 208913.15746552157,
+        "rel_error_airport_n_high_tip": 0.02114476462323444,
+        "exact_credit_n_airport_n_high_tip": 209832,
+        "est_credit_n_airport_n_high_tip": 219244.34063377255,
+        "rel_error_triple": 0.04485655492857403,
+        "exact_credit_not_airport": 2172504,
+        "est_credit_not_airport": 2196580.092010061,
+        "rel_error_a_not_b": 0.011082185353886938,
+        "serialized_bytes_credit": 9496,
+        "serialized_bytes_high_tip": 14824,
+        "serialized_bytes_airport": 8824,
+        "serialized_kb_three": 32.3671875
+      },
+      {
+        "lg_k": 12,
+        "exact_credit_n_high_tip": 543434,
+        "est_credit_n_high_tip": 553411.7276757772,
+        "rel_error_credit_n_high_tip": 0.018360514203706726,
+        "exact_airport_n_high_tip": 213426,
+        "est_airport_n_high_tip": 213185.04688355792,
+        "rel_error_airport_n_high_tip": 0.001128977333792869,
+        "exact_credit_n_airport_n_high_tip": 209832,
+        "est_credit_n_airport_n_high_tip": 206401.8811753378,
+        "rel_error_triple": 0.01634697674645528,
+        "exact_credit_not_airport": 2172504,
+        "est_credit_not_airport": 2191361.874689319,
+        "rel_error_a_not_b": 0.008680248546985032,
+        "serialized_bytes_credit": 36648,
+        "serialized_bytes_high_tip": 55616,
+        "serialized_bytes_airport": 58024,
+        "serialized_kb_three": 146.765625
+      },
+      {
+        "lg_k": 14,
+        "exact_credit_n_high_tip": 543434,
+        "est_credit_n_high_tip": 553187.6280113029,
+        "rel_error_credit_n_high_tip": 0.017948137237093938,
+        "exact_airport_n_high_tip": 213426,
+        "est_airport_n_high_tip": 211846.94519368027,
+        "rel_error_airport_n_high_tip": 0.007398605635300923,
+        "exact_credit_n_airport_n_high_tip": 209832,
+        "est_credit_n_airport_n_high_tip": 208951.03709507073,
+        "rel_error_triple": 0.0041984201881947025,
+        "exact_credit_not_airport": 2172504,
+        "est_credit_not_airport": 2182186.3015211094,
+        "rel_error_a_not_b": 0.004456747385095455,
+        "serialized_bytes_credit": 236344,
+        "serialized_bytes_high_tip": 195976,
+        "serialized_bytes_airport": 208144,
+        "serialized_kb_three": 625.453125
+      }
+    ]
+  },
+  "kll_sweep": {
+    "fare": [
+      {
+        "k": 100,
+        "n": 3066766,
+        "serialized_bytes": 1464,
+        "serialized_kb": 1.4296875,
+        "normalized_rank_error": 0.02608386139187762,
+        "exact": {
+          "p50": 12.800000190734863,
+          "p90": 38.70000076293945,
+          "p99": 72.30000305175781
+        },
+        "sketch": {
+          "p50": 12.800000190734863,
+          "p90": 38.0,
+          "p99": 70.0
+        },
+        "p50_rank_error": 0.018169954929720733,
+        "p90_rank_error": 0.006506724021330568,
+        "p99_rank_error": 0.004657564352806842,
+        "p50_rel_error": 0.0,
+        "p90_rel_error": 0.01808787465476744,
+        "p99_rel_error": 0.0318119357493152
+      },
+      {
+        "k": 200,
+        "n": 3066766,
+        "serialized_bytes": 2556,
+        "serialized_kb": 2.49609375,
+        "normalized_rank_error": 0.013294757464848584,
+        "exact": {
+          "p50": 12.800000190734863,
+          "p90": 38.70000076293945,
+          "p99": 72.30000305175781
+        },
+        "sketch": {
+          "p50": 12.800000190734863,
+          "p90": 38.70000076293945,
+          "p99": 70.0
+        },
+        "p50_rank_error": 0.015486020126739386,
+        "p90_rank_error": 0.0026540662052468855,
+        "p99_rank_error": 0.0006403031727885145,
+        "p50_rel_error": 0.0,
+        "p90_rel_error": 0.0,
+        "p99_rel_error": 0.0318119357493152
+      },
+      {
+        "k": 400,
+        "n": 3066766,
+        "serialized_bytes": 4884,
+        "serialized_kb": 4.76953125,
+        "normalized_rank_error": 0.006776242727013815,
+        "exact": {
+          "p50": 12.800000190734863,
+          "p90": 38.70000076293945,
+          "p99": 72.30000305175781
+        },
+        "sketch": {
+          "p50": 12.800000190734863,
+          "p90": 39.20000076293945,
+          "p99": 75.80000305175781
+        },
+        "p50_rank_error": 0.01706064303569299,
+        "p90_rank_error": 0.0029775339885730334,
+        "p99_rank_error": 0.0011022490793233253,
+        "p50_rel_error": 0.0,
+        "p90_rel_error": 0.01291989638612148,
+        "p99_rel_error": 0.04840940321253424
+      }
+    ],
+    "tip": [
+      {
+        "k": 100,
+        "n": 3066766,
+        "serialized_bytes": 1464,
+        "serialized_kb": 1.4296875,
+        "normalized_rank_error": 0.02608386139187762,
+        "exact": {
+          "p50": 2.7200000286102295,
+          "p90": 6.920000076293945,
+          "p99": 17.110000610351562
+        },
+        "sketch": {
+          "p50": 2.7200000286102295,
+          "p90": 7.0,
+          "p99": 20.0
+        },
+        "p50_rank_error": 0.005049945121342825,
+        "p90_rank_error": 0.005559406880081497,
+        "p99_rank_error": 0.007029013625428182,
+        "p50_rel_error": 0.0,
+        "p90_rel_error": 0.011560682489023788,
+        "p99_rel_error": 0.1689070301902845
+      },
+      {
+        "k": 200,
+        "n": 3066766,
+        "serialized_bytes": 2556,
+        "serialized_kb": 2.49609375,
+        "normalized_rank_error": 0.013294757464848584,
+        "exact": {
+          "p50": 2.7200000286102295,
+          "p90": 6.920000076293945,
+          "p99": 17.110000610351562
+        },
+        "sketch": {
+          "p50": 2.7200000286102295,
+          "p90": 7.0,
+          "p99": 17.360000610351562
+        },
+        "p50_rank_error": 0.006423378894901022,
+        "p90_rank_error": 0.002045607653143433,
+        "p99_rank_error": 0.004023893573882109,
+        "p50_rel_error": 0.0,
+        "p90_rel_error": 0.011560682489023788,
+        "p99_rel_error": 0.014611337877378556
+      },
+      {
+        "k": 400,
+        "n": 3066766,
+        "serialized_bytes": 4884,
+        "serialized_kb": 4.76953125,
+        "normalized_rank_error": 0.006776242727013815,
+        "exact": {
+          "p50": 2.7200000286102295,
+          "p90": 6.920000076293945,
+          "p99": 17.110000610351562
+        },
+        "sketch": {
+          "p50": 2.740000009536743,
+          "p90": 6.860000133514404,
+          "p99": 17.110000610351562
+        },
+        "p50_rank_error": 0.005115486476633679,
+        "p90_rank_error": 0.0006803910047261663,
+        "p99_rank_error": 0.0009352979653485249,
+        "p50_rel_error": 0.007352934086817846,
+        "p90_rel_error": 0.00867051186676784,
+        "p99_rel_error": 0.0
+      }
+    ]
+  },
+  "store": {
+    "n_blobs": 782,
+    "blob_bytes": 1220640,
+    "n_leaves": 217,
+    "n_populated_leaves": 217,
+    "n_empty_leaves": 0,
+    "leaf_build_s": 1.1925557959998514,
+    "hll_lg_k": 12,
+    "kll_k": 200
+  },
+  "three_week_query": {
+    "query": "citywide distinct (PU,DO,hour) for 2023-01-01..2023-01-21 (3 weeks)",
+    "exact_distinct": 123046,
+    "leaf_only": {
+      "n_blobs": 147,
+      "expected_blobs": 147,
+      "median_merge_ms": 0.49998999975287006,
+      "estimate": 123547.15368007102,
+      "rel_error": 0.004072896965939701
+    },
+    "weekly_citywide_rollups": {
+      "n_blobs": 3,
+      "expected_blobs": 3,
+      "median_merge_ms": 0.06237500019778963,
+      "estimate": 123547.15368007102,
+      "rel_error": 0.004072896965939701
+    },
+    "blob_read_reduction": 49.0,
+    "merge_speedup": 8.015871714106833,
+    "talk_analog": "18-month query as 1 year + 2 quarters (3 files, not 18)"
+  },
+  "late_correction": {
+    "n_leaves": 217,
+    "n_dirty_leaves": 2,
+    "dirty_leaf_pct": 0.9216589861751152,
+    "dirty_partitions": [
+      "2023-01-15|Manhattan",
+      "2023-01-22|Queens"
+    ],
+    "dirty_partition_stats": {
+      "2023-01-15|Manhattan": {
+        "n_part": 84823,
+        "n_voided": 647
+      },
+      "2023-01-22|Queens": {
+        "n_part": 9725,
+        "n_voided": 169
+      }
+    },
+    "n_voided_in_dirty": 816,
+    "n_phantom_keys": 8000,
+    "phantom_fare_usd": 999.0,
+    "n_parents_rebuilt": 7,
+    "parents_rebuilt": [
+      "month|2023-01|CITYWIDE",
+      "month|2023-01|Manhattan",
+      "month|2023-01|Queens",
+      "week|2023-W3|CITYWIDE",
+      "week|2023-W3|Manhattan",
+      "week|2023-W4|CITYWIDE",
+      "week|2023-W4|Queens"
+    ],
+    "exact_distinct_before": 139033,
+    "exact_distinct_corrected": 139033,
+    "exact_p90_fare_corrected": 38.70000076293945,
+    "exact_p99_fare_corrected": 72.30000305175781,
+    "exact_p90_fare_before": 38.70000076293945,
+    "exact_p99_fare_before": 72.30000305175781,
+    "naive_hll_est": 148405.03917681394,
+    "rebuilt_hll_est": 140839.77429183113,
+    "scratch_hll_est": 139383.11099574695,
+    "naive_hll_rel_error_vs_corrected": 0.06740873876571704,
+    "rebuilt_hll_rel_error_vs_corrected": 0.012995290987255737,
+    "scratch_hll_rel_error_vs_corrected": 0.0025181862992738795,
+    "naive_p90": 40.099998474121094,
+    "rebuilt_p90": 38.70000076293945,
+    "naive_p99": 98.9000015258789,
+    "rebuilt_p99": 79.81999969482422,
+    "scratch_p99": 70.19999694824219,
+    "naive_p90_rel_error_vs_corrected": 0.036175650738548046,
+    "rebuilt_p90_rel_error_vs_corrected": 0.0,
+    "naive_p99_rel_error_vs_corrected": 0.3679114433104353,
+    "rebuilt_p99_rel_error_vs_corrected": 0.10401101418603016,
+    "insert_only": true,
+    "cannot_subtract": true
+  },
+  "definitions": {
+    "od_hour_key": "PULocationID * 10000 + DOLocationID * 100 + pickup_hour",
+    "credit_card": "payment_type == 1 (TLC dictionary)",
+    "high_tip": "tip_amount >= 5.0 USD",
+    "airport": "RatecodeID in {2,3} (JFK, Newark) OR PU/DO in {1,132,138} (EWR, JFK, LGA)",
+    "theta_entities": "trip row index (estimation-mode set ops on 0.2\u20132.4M ids)",
+    "leaf_grain": "(pickup calendar day, pickup borough) for January 2023"
+  },
+  "not_reproduced": [
+    "US property/transaction extracts (talk domain)",
+    "BigQuery historical ingestion",
+    "Apache Beam / Dataflow fan-out",
+    "Postgres + Debezium CDC + Kafka + Flink streaming path",
+    "Bigtable hierarchical sketch store (SQLite KV used instead)"
+  ],
+  "runtime_s": 8.371948684000017
+}

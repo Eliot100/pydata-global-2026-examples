@@ -1,0 +1,182 @@
+{
+  "talk": "Pushkar Devanahalli Gopalakrishna \u2014 Sketching at Scale with Apache DataSketches",
+  "level": 1,
+  "domain": "simulated US property listing/sale stream (illustrative)",
+  "n_events": 50000,
+  "n_properties_universe": 12000,
+  "exact_distinct_sold_properties": 2684,
+  "raw_event_bytes": 500000,
+  "raw_event_kb": 488.28125,
+  "hll_lg_k12_bytes": 4136,
+  "hll_lg_k12_kb": 4.0390625,
+  "compression_ratio_raw_vs_hll12": 120.88974854932302,
+  "hll_sweep": [
+    {
+      "lg_k": 8,
+      "estimate": 2774.137519303931,
+      "exact": 2684,
+      "rel_error": 0.033583278429184495,
+      "lower_bound_2sd": 2501.9644153139816,
+      "upper_bound_2sd": 3081.358594231724,
+      "covers_exact": true,
+      "serialized_bytes": 296,
+      "merged_two_halves_estimate": 2779.625138154747,
+      "merge_vs_direct_rel_error": 0.001978135118619841,
+      "theoretical_rse": 0.065
+    },
+    {
+      "lg_k": 10,
+      "estimate": 2695.283694380687,
+      "exact": 2684,
+      "rel_error": 0.0042040590091978166,
+      "lower_bound_2sd": 2559.2699225766714,
+      "upper_bound_2sd": 2839.6943514803993,
+      "covers_exact": true,
+      "serialized_bytes": 1064,
+      "merged_two_halves_estimate": 2728.1145489580126,
+      "merge_vs_direct_rel_error": 0.01218085303813239,
+      "theoretical_rse": 0.0325
+    },
+    {
+      "lg_k": 12,
+      "estimate": 2656.847154818204,
+      "exact": 2684,
+      "rel_error": 0.01011655930767354,
+      "lower_bound_2sd": 2589.1706612158523,
+      "upper_bound_2sd": 2726.5735279039236,
+      "covers_exact": true,
+      "serialized_bytes": 4136,
+      "merged_two_halves_estimate": 2651.8948627533637,
+      "merge_vs_direct_rel_error": 0.001863973264649246,
+      "theoretical_rse": 0.01625
+    },
+    {
+      "lg_k": 14,
+      "estimate": 2708.288832885161,
+      "exact": 2684,
+      "rel_error": 0.009049490642757414,
+      "lower_bound_2sd": 2673.5100347974,
+      "upper_bound_2sd": 2743.9844085360196,
+      "covers_exact": true,
+      "serialized_bytes": 16424,
+      "merged_two_halves_estimate": 2688.9951176005707,
+      "merge_vs_direct_rel_error": 0.00712395038901242,
+      "theoretical_rse": 0.008125
+    }
+  ],
+  "theta": {
+    "lg_k": 12,
+    "exact_investor": 3517,
+    "exact_high_rent": 1245,
+    "exact_intersection": 354,
+    "exact_investor_not_high": 3163,
+    "exact_union": 4408,
+    "theta_intersection_est": 354.0,
+    "theta_a_not_b_est": 3163.0,
+    "theta_union_est": 4381.210082827828,
+    "intersection_rel_error": 0.0,
+    "a_not_b_rel_error": 0.0,
+    "union_rel_error": 0.006077567416554436,
+    "investor_serialized_bytes": 28152,
+    "high_rent_serialized_bytes": 9976,
+    "roundtrip_ok": true
+  },
+  "kll_sweep": [
+    {
+      "k": 100,
+      "n": 50000,
+      "serialized_bytes": 1256,
+      "normalized_rank_error": 0.02608386139187762,
+      "exact": {
+        "p50": 2197.51123046875,
+        "p90": 4463.9169921875,
+        "p99": 7963.310546875
+      },
+      "sketch": {
+        "p50": 2203.469482421875,
+        "p90": 4464.755859375,
+        "p99": 7746.35693359375
+      },
+      "p50_rank_error": 0.0012199999999999989,
+      "p90_rank_error": 0.0047000000000000375,
+      "p99_rank_error": 0.0045600000000000085,
+      "p50_rel_error": 0.002711363596469106,
+      "p90_rel_error": 0.00018792177116378706,
+      "p99_rel_error": 0.027244148272779337
+    },
+    {
+      "k": 200,
+      "n": 50000,
+      "serialized_bytes": 2332,
+      "normalized_rank_error": 0.013294757464848584,
+      "exact": {
+        "p50": 2197.51123046875,
+        "p90": 4463.9169921875,
+        "p99": 7963.310546875
+      },
+      "sketch": {
+        "p50": 2212.341796875,
+        "p90": 4513.5654296875,
+        "p99": 9624.173828125
+      },
+      "p50_rank_error": 0.0009799999999999809,
+      "p90_rank_error": 0.0011600000000000499,
+      "p99_rank_error": 0.006719999999999948,
+      "p50_rel_error": 0.006748801189555923,
+      "p90_rel_error": 0.011122168621614591,
+      "p99_rel_error": 0.20856442449073695
+    },
+    {
+      "k": 400,
+      "n": 50000,
+      "serialized_bytes": 4480,
+      "normalized_rank_error": 0.006776242727013815,
+      "exact": {
+        "p50": 2197.51123046875,
+        "p90": 4463.9169921875,
+        "p99": 7963.310546875
+      },
+      "sketch": {
+        "p50": 2194.184326171875,
+        "p90": 4480.25537109375,
+        "p99": 8030.7509765625
+      },
+      "p50_rank_error": 0.0008000000000000229,
+      "p90_rank_error": 0.0007599999999999829,
+      "p99_rank_error": 0.0013600000000000279,
+      "p50_rel_error": 0.0015139418860514037,
+      "p90_rel_error": 0.003660099176316344,
+      "p99_rel_error": 0.00846889359526049
+    }
+  ],
+  "insert_only_failure": {
+    "n_leaves": 70,
+    "n_dirty_leaves": 2,
+    "dirty_leaf_pct": 2.857142857142857,
+    "phantom_keys_injected": 400,
+    "exact_distinct": 2684,
+    "parent_estimate_before": 2655.6496181781426,
+    "naive_parent_estimate": 3071.020118431041,
+    "rebuilt_parent_estimate": 2655.4851418363146,
+    "naive_rel_error_vs_exact": 0.1441952751233386,
+    "rebuilt_rel_error_vs_exact": 0.01062401570927176,
+    "naive_drift_vs_before": 0.15641012933696244,
+    "rebuild_matches_before_rel_error": 6.193450397303726e-05,
+    "cannot_subtract_from_sketch": true
+  },
+  "filter_requires_shard": {
+    "seattle_exact": 987,
+    "citywide_hll_estimate": 2656.847154818204,
+    "seattle_sharded_hll_estimate": 990.2492471903923,
+    "citywide_cannot_filter_to_seattle": true,
+    "seattle_shard_rel_error": 0.003292043759262755
+  },
+  "high_rent_threshold_usd": 3000.0,
+  "runtime_s": 0.1125313229999847,
+  "notes": {
+    "simulated": true,
+    "talk_claim_100mb_to_2kb": "reproduced as a size ratio on this toy stream, not on 100 MB of listings",
+    "mergeability": "hll_union of two 25k halves matches a single-pass HLL",
+    "k_tunes_accuracy_vs_ram": true
+  }
+}

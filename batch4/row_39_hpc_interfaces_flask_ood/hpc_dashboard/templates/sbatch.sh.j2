@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name={{ job_name }}
+#SBATCH --nodes={{ nodes }}
+#SBATCH --ntasks={{ ntasks }}
+#SBATCH --cpus-per-task={{ cpus_per_task }}
+#SBATCH --mem={{ mem_gb }}G
+#SBATCH --time={{ time }}
+#SBATCH --partition={{ partition }}
+#SBATCH --output={{ output }}
+set -euo pipefail
+{% if module %}
+module load {{ module }}
+{% endif %}
+{{ body }}

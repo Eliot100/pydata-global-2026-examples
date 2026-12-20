@@ -1,0 +1,6 @@
+##fileformat=VCFv4.2
+##source=level1_toy
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr1	100	rs1	A	G	30	PASS	DP=10
+chr1	200	rs2	C	T	40	PASS	DP=12
+chr2	50	rs3	G	A	20	PASS	DP=8

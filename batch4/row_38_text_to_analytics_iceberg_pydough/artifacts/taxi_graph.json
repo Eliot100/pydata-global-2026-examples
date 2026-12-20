@@ -1,0 +1,187 @@
+[
+  {
+    "name": "Taxi",
+    "version": "V2",
+    "collections": [
+      {
+        "name": "trips",
+        "type": "simple table",
+        "table path": "trips",
+        "unique properties": [
+          "key"
+        ],
+        "description": "NYC TLC Yellow Taxi trips, January 2023 sample.",
+        "properties": [
+          {
+            "name": "key",
+            "type": "table column",
+            "column name": "trip_id",
+            "data type": "numeric"
+          },
+          {
+            "name": "vendor_id",
+            "type": "table column",
+            "column name": "vendor_id",
+            "data type": "numeric"
+          },
+          {
+            "name": "pickup_day",
+            "type": "table column",
+            "column name": "pickup_day",
+            "data type": "numeric"
+          },
+          {
+            "name": "passenger_count",
+            "type": "table column",
+            "column name": "passenger_count",
+            "data type": "numeric"
+          },
+          {
+            "name": "trip_distance",
+            "type": "table column",
+            "column name": "trip_distance",
+            "data type": "numeric"
+          },
+          {
+            "name": "pulocation_id",
+            "type": "table column",
+            "column name": "pulocation_id",
+            "data type": "numeric"
+          },
+          {
+            "name": "dolocation_id",
+            "type": "table column",
+            "column name": "dolocation_id",
+            "data type": "numeric"
+          },
+          {
+            "name": "payment_type",
+            "type": "table column",
+            "column name": "payment_type",
+            "data type": "numeric"
+          },
+          {
+            "name": "fare_amount",
+            "type": "table column",
+            "column name": "fare_amount",
+            "data type": "numeric"
+          },
+          {
+            "name": "tip_amount",
+            "type": "table column",
+            "column name": "tip_amount",
+            "data type": "numeric"
+          },
+          {
+            "name": "total_amount",
+            "type": "table column",
+            "column name": "total_amount",
+            "data type": "numeric"
+          }
+        ]
+      },
+      {
+        "name": "zones",
+        "type": "simple table",
+        "table path": "zones",
+        "unique properties": [
+          "key"
+        ],
+        "description": "TLC taxi zone lookup (LocationID, Borough, Zone, service_zone).",
+        "properties": [
+          {
+            "name": "key",
+            "type": "table column",
+            "column name": "location_id",
+            "data type": "numeric"
+          },
+          {
+            "name": "name",
+            "type": "table column",
+            "column name": "name",
+            "data type": "string",
+            "sample values": [
+              "JFK Airport",
+              "LaGuardia Airport",
+              "Newark Airport",
+              "East Village"
+            ]
+          },
+          {
+            "name": "borough",
+            "type": "table column",
+            "column name": "borough",
+            "data type": "string",
+            "sample values": [
+              "Manhattan",
+              "Queens",
+              "Brooklyn",
+              "Bronx",
+              "EWR"
+            ]
+          },
+          {
+            "name": "service_zone",
+            "type": "table column",
+            "column name": "service_zone",
+            "data type": "string",
+            "sample values": [
+              "Yellow Zone",
+              "Boro Zone",
+              "Airports",
+              "EWR"
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "pickup_zone",
+        "type": "simple join",
+        "parent collection": "trips",
+        "child collection": "zones",
+        "singular": true,
+        "keys": {
+          "pulocation_id": [
+            "key"
+          ]
+        },
+        "description": "Taxi zone where the trip was picked up."
+      },
+      {
+        "name": "pickup_trips",
+        "type": "reverse",
+        "original parent": "trips",
+        "original property": "pickup_zone",
+        "singular": false,
+        "description": "Trips picked up in this zone."
+      },
+      {
+        "name": "dropoff_zone",
+        "type": "simple join",
+        "parent collection": "trips",
+        "child collection": "zones",
+        "singular": true,
+        "keys": {
+          "dolocation_id": [
+            "key"
+          ]
+        },
+        "description": "Taxi zone where the trip was dropped off."
+      },
+      {
+        "name": "dropoff_trips",
+        "type": "reverse",
+        "original parent": "trips",
+        "original property": "dropoff_zone",
+        "singular": false,
+        "description": "Trips dropped off in this zone."
+      }
+    ],
+    "additional definitions": [
+      "A high_tip trip has tip_amount > 0.2 * fare_amount and fare_amount > 0.",
+      "An airport_trip is a trip whose pickup_zone.service_zone is Airports or EWR (JFK, LaGuardia, Newark)."
+    ]
+  }
+]
