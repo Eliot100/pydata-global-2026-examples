@@ -1,0 +1,277 @@
+{
+  "talk": "Emil Hvitfeldt \u2014 Preprocessing as a Contract",
+  "video": "https://www.youtube.com/watch?v=d5jWHmkaw20",
+  "libraries": {
+    "mlfeatures": "0.1.2",
+    "narwhals": "2.31.0",
+    "polars": "2.2.0",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "lightgbm": "4.7.0"
+  },
+  "dataset": {
+    "name": "Ames Housing",
+    "citation": "De Cock, D. (2011). Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project. Journal of Statistics Education 19(3).",
+    "via": "mlfeatures.data.ames (R modeldata::ames)",
+    "cache": "/workspace/pydata-hackathon/data/row14_ames.parquet",
+    "n_rows": 2930,
+    "n_columns_full": 74,
+    "n_numeric_full": 34,
+    "n_nominal_full": 40,
+    "n_missing_full": 0,
+    "target": "Sale_Price",
+    "target_mean": 180796.0600682594,
+    "n_model_columns": 23,
+    "model_nominal": [
+      "Neighborhood",
+      "Bldg_Type",
+      "House_Style",
+      "MS_Zoning",
+      "Exter_Cond",
+      "Street",
+      "Foundation",
+      "Central_Air"
+    ],
+    "model_numeric": [
+      "Gr_Liv_Area",
+      "Year_Built",
+      "Lot_Area",
+      "Garage_Area",
+      "Garage_Cars",
+      "Total_Bsmt_SF",
+      "First_Flr_SF",
+      "Fireplaces",
+      "Full_Bath",
+      "Lot_Frontage",
+      "Latitude",
+      "Longitude",
+      "Year_Remod_Add",
+      "Mas_Vnr_Area"
+    ],
+    "synthetic_id": "Parcel_ID",
+    "full_recipe_n_features": 286,
+    "full_recipe_polars_seconds": 0.729319358986686
+  },
+  "recipe": {
+    "steps": [
+      "StepImputeMedian(numeric_features)",
+      "StepUnknown(nominal_features)",
+      "StepDummy(nominal_features)",
+      "StepPca(numeric_features - has_source(step_type=StepDummy), num_comp=5)",
+      "StepNormalize(numeric_features)"
+    ],
+    "lineage_selector": "numeric_features() - has_source(step_type=StepDummy)",
+    "id_role": "Parcel_ID marked id, transform_required=False",
+    "n_features_model": 68,
+    "feature_names_head": [
+      "Neighborhood_Blueste",
+      "Neighborhood_Briardale",
+      "Neighborhood_Brookside",
+      "Neighborhood_Clear_Creek",
+      "Neighborhood_College_Creek",
+      "Neighborhood_Crawford",
+      "Neighborhood_Edwards",
+      "Neighborhood_Gilbert"
+    ],
+    "feature_names_tail": [
+      "Central_Air_unknown",
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5"
+    ]
+  },
+  "cv": {
+    "n_splits": 5,
+    "seed": 2026,
+    "mlfeatures_ridge": {
+      "rmse_folds": [
+        33398.17524607302,
+        36551.796279041126,
+        34893.10157320442,
+        37229.305260808214,
+        33912.3605372804
+      ],
+      "r2_folds": [
+        0.8358313459754568,
+        0.7735547714773015,
+        0.8125065422422744,
+        0.7699109248632657,
+        0.8265622378337087
+      ],
+      "rmse_mean": 35196.947779281436,
+      "rmse_std": 1654.0980106619434,
+      "r2_mean": 0.8036731644784014,
+      "r2_std": 0.03034424698266554,
+      "seconds": 3.569417654987774
+    },
+    "sklearn_ridge": {
+      "rmse_folds": [
+        33398.18028561152,
+        36551.794819401824,
+        34893.09644175978,
+        37229.30631199622,
+        33912.36194579178
+      ],
+      "r2_folds": [
+        0.8358312964317732,
+        0.7735547895627792,
+        0.812506597388546,
+        0.7699109118699059,
+        0.8265622234266274
+      ],
+      "rmse_mean": 35196.94796091223,
+      "rmse_std": 1654.0966267740348,
+      "r2_mean": 0.8036731637359263,
+      "r2_std": 0.030344234279355706,
+      "seconds": 0.13401768000039738
+    },
+    "mlfeatures_lgbm": {
+      "rmse_folds": [
+        33227.434956805955,
+        31470.738069566363,
+        32067.404594382944,
+        31961.12907138996,
+        33432.47831680082
+      ],
+      "r2_folds": [
+        0.8375056023903984,
+        0.8321352215276661,
+        0.8416439749987972,
+        0.8304216674456024,
+        0.8314360254208647
+      ],
+      "rmse_mean": 32431.83700178921,
+      "rmse_std": 853.2800302602247,
+      "r2_mean": 0.8346284983566656,
+      "r2_std": 0.004785404351863569,
+      "seconds": 3.691876388998935
+    },
+    "sklearn_lgbm": {
+      "rmse_folds": [
+        33355.391643335206,
+        31809.013963076937,
+        33234.777680298925,
+        32010.59420020566,
+        33501.31900210596
+      ],
+      "r2_folds": [
+        0.836251681977077,
+        0.8285071023582908,
+        0.8299046171808784,
+        0.8298963602751884,
+        0.8307411318892215
+      ],
+      "rmse_mean": 32782.219297804535,
+      "rmse_std": 805.1356914769394,
+      "r2_mean": 0.8310601787361312,
+      "r2_std": 0.0030108757737728796,
+      "seconds": 0.6380660819995683
+    }
+  },
+  "parity": {
+    "pandas_seconds": 0.48996710299979895,
+    "polars_seconds": 0.10806523599603679,
+    "speedup_polars_over_pandas": 4.533993735207945,
+    "n_features": 68,
+    "columns_equal": true,
+    "max_abs_diff": 1.4210854715202004e-14,
+    "pandas_output_type": "pandas.DataFrame",
+    "polars_output_type": "polars.DataFrame"
+  },
+  "schema_drift": {
+    "note": "FittedRecipe.schema is captured at fit. Extra columns are ignored by the check; RecipeTransformer drops to feature names. StepUnknown recodes unseen levels. Target is never required at transform.",
+    "tests": [
+      {
+        "id": "missing_col",
+        "label": "Missing column  (drop Gr_Liv_Area)",
+        "contract_raise": true,
+        "mlfeatures_raises": true,
+        "mlfeatures_error": "missing required column(s) at transform time: 'Gr_Liv_Area'",
+        "sklearn_raises": true,
+        "sklearn_error": "columns are missing: {'Gr_Liv_Area'}"
+      },
+      {
+        "id": "extra_col",
+        "label": "Extra column  (noise feature)",
+        "contract_raise": false,
+        "mlfeatures_raises": false,
+        "mlfeatures_error": null,
+        "sklearn_raises": false,
+        "sklearn_error": null
+      },
+      {
+        "id": "wrong_dtype",
+        "label": "Wrong dtype  (Gr_Liv_Area \u2192 string)",
+        "contract_raise": true,
+        "mlfeatures_raises": true,
+        "mlfeatures_error": "dtype mismatch against the training schema: 'Gr_Liv_Area' (expected Int64, got String)",
+        "sklearn_raises": false,
+        "sklearn_error": null
+      },
+      {
+        "id": "unseen_category",
+        "label": "Unseen category  (Neighborhood='Atlantis')",
+        "contract_raise": false,
+        "mlfeatures_raises": false,
+        "mlfeatures_error": null,
+        "sklearn_raises": false,
+        "sklearn_error": null
+      },
+      {
+        "id": "missing_target",
+        "label": "Missing target at transform",
+        "contract_raise": false,
+        "mlfeatures_raises": false,
+        "mlfeatures_error": null,
+        "sklearn_raises": false,
+        "sklearn_error": null
+      }
+    ]
+  },
+  "leakage": {
+    "contracted_ridge_rmse": 35196.947779281436,
+    "target_in_numeric_rmse": 60.587441798444445,
+    "target_in_numeric_r2": 0.9999994224089919,
+    "id_passthrough_rmse": 35207.64447686637,
+    "id_passthrough_feature_names": [
+      "remainder__Parcel_ID"
+    ],
+    "rmse_ratio_contracted_over_leaky": 580.9281054706142,
+    "pitfalls": [
+      "make_column_selector(dtype_include=np.number) includes Sale_Price if it is still in X",
+      "remainder='passthrough' keeps Parcel_ID as a numeric feature",
+      "numeric() without _features pulls the outcome into PCA",
+      "ColumnTransformer must hard-code column names after dummy/PCA; lineage selectors do not"
+    ]
+  },
+  "mlf_trap": {
+    "n_train": 2344,
+    "n_test": 586,
+    "n_train_cols": 67,
+    "n_test_cols": 65,
+    "columns_only_on_train": [
+      "Exter_Cond_Fair",
+      "MS_Zoning_C_all",
+      "MS_Zoning_I_all"
+    ],
+    "columns_only_on_test": [
+      "Neighborhood_Landmark"
+    ],
+    "Sale_Price_still_present": false,
+    "Parcel_ID_still_present": false,
+    "role_blind_numeric_absorbed_target_and_id_into_pca": true,
+    "Lot_Area_median_train": 9484.5,
+    "Lot_Area_median_test": 9240.5,
+    "contracted_test_n_features": 67,
+    "contracted_test_columns_match_train_recipe": false,
+    "lesson": "df.mlf.step_* fit-and-forgets. Serving new Ames rows requires the FittedRecipe."
+  },
+  "runtime_seconds_total": 11.46359302199562,
+  "artifacts": {
+    "figure": "/workspace/pydata-hackathon/batch2/row_14_preprocessing_contract/artifacts/row14_preprocessing_contract.png",
+    "metrics": "/workspace/pydata-hackathon/batch2/row_14_preprocessing_contract/artifacts/level2_metrics.json",
+    "ames_cache": "/workspace/pydata-hackathon/data/row14_ames.parquet"
+  }
+}

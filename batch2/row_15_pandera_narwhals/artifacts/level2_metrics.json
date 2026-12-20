@@ -1,0 +1,288 @@
+{
+  "talk": "Deepyaman Datta \u2014 One backend to validate them all \u2014 Pandera and Narwhals",
+  "video": "https://www.youtube.com/watch?v=Z05Up_U4do0",
+  "libraries": {
+    "pandera": "0.37.1",
+    "narwhals": "2.31.0",
+    "polars": "2.2.0",
+    "ibis": "12.0.0",
+    "pyarrow": "26.0.1",
+    "pandas": "3.1.2",
+    "duckdb": "2.0.1"
+  },
+  "config_api": {
+    "set_config": "pandera.set_config(use_narwhals_backend=True)",
+    "env": "PANDERA_USE_NARWHALS_BACKEND=True"
+  },
+  "schema": {
+    "fare_amount": "> 0",
+    "trip_distance": ">= 0",
+    "passenger_count": "isin([1, 2, 3, 4, 5, 6])",
+    "payment_type": "isin([1, 2, 3, 4, 5, 6])",
+    "total_amount": "> 0"
+  },
+  "dataset": {
+    "path": "/workspace/pydata-hackathon/data/yellow_tripdata_2024-01.parquet",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "n_rows_full": 2964624,
+    "n_valid_full": 2756751,
+    "n_invalid_full": 207873,
+    "anomaly_counts": {
+      "fare_le_0": 38341,
+      "distance_lt_0": 0,
+      "passenger_null": 140162,
+      "passenger_0": 31465,
+      "passenger_not_1_6": 31525,
+      "payment_not_1_6": 140162,
+      "total_le_0": 35920
+    }
+  },
+  "slice": {
+    "n_dirty": 500000,
+    "n_clean": 487576,
+    "n_invalid": 12424
+  },
+  "engines": {
+    "pandas": {
+      "native_is_narwhals": false,
+      "native": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.021662,
+          "output_type": "pandas.DataFrame",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.046676,
+          "output_type": null,
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "error_type": "SchemaErrors",
+          "n_schema_errors": 3
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.091203,
+          "materialize_seconds": 4e-05,
+          "n_kept": 487576,
+          "output_type": "pandas.DataFrame"
+        }
+      },
+      "narwhals": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.03384,
+          "output_type": "pandas.DataFrame",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.067014,
+          "output_type": null,
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "error_type": "SchemaErrors",
+          "n_schema_errors": 3
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.077093,
+          "materialize_seconds": 7.6e-05,
+          "n_kept": 487576,
+          "output_type": "pandas.DataFrame"
+        }
+      }
+    },
+    "polars_lazy": {
+      "native_is_narwhals": false,
+      "native": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.011302,
+          "output_type": "polars.LazyFrame",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.018014,
+          "output_type": null,
+          "failure_cases_type": "polars.DataFrame",
+          "forced_to_pandas": false,
+          "error_type": "SchemaErrors",
+          "n_schema_errors": 3
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.013887,
+          "materialize_seconds": 0.000792,
+          "n_kept": 487576,
+          "output_type": "polars.LazyFrame"
+        }
+      },
+      "narwhals": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.015267,
+          "output_type": "polars.LazyFrame",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.024674,
+          "output_type": null,
+          "failure_cases_type": "polars.DataFrame",
+          "forced_to_pandas": false,
+          "error_type": "SchemaErrors",
+          "n_schema_errors": 3
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.01992,
+          "materialize_seconds": 0.000911,
+          "n_kept": 487576,
+          "output_type": "polars.LazyFrame"
+        }
+      }
+    },
+    "pyarrow": {
+      "native_is_narwhals": true,
+      "native": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.018834,
+          "output_type": "pyarrow.Table",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.044281,
+          "output_type": null,
+          "failure_cases_type": "pyarrow.Table",
+          "forced_to_pandas": false,
+          "error_type": "SchemaErrors",
+          "n_schema_errors": 3
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.046156,
+          "materialize_seconds": 3e-06,
+          "n_kept": 487576,
+          "output_type": "pyarrow.Table"
+        }
+      },
+      "narwhals": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.015329,
+          "output_type": "pyarrow.Table",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.041258,
+          "output_type": null,
+          "failure_cases_type": "pyarrow.Table",
+          "forced_to_pandas": false,
+          "error_type": "SchemaErrors",
+          "n_schema_errors": 3
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.03826,
+          "materialize_seconds": 3e-06,
+          "n_kept": 487576,
+          "output_type": "pyarrow.Table"
+        }
+      }
+    },
+    "ibis": {
+      "native_is_narwhals": false,
+      "native": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.301149,
+          "output_type": "ibis.Table",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.192098,
+          "output_type": null,
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "error_type": "SchemaErrors",
+          "n_schema_errors": 3
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.17852,
+          "materialize_seconds": 0.027888,
+          "n_kept": 487576,
+          "output_type": "ibis.Table"
+        },
+        "fare_amount_failure_cases": {
+          "passed": false,
+          "seconds": 0.046264,
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "error_type": "SchemaErrors",
+          "pandas_rows_pulled": 7126
+        }
+      },
+      "narwhals": {
+        "clean": {
+          "passed": true,
+          "seconds": 0.062782,
+          "output_type": "ibis.Table",
+          "failure_cases_type": null,
+          "forced_to_pandas": false
+        },
+        "dirty": {
+          "passed": false,
+          "seconds": 0.118963,
+          "output_type": null,
+          "failure_cases_type": null,
+          "forced_to_pandas": false,
+          "error_type": "RelationError",
+          "message": "Table schemas must be equal for set operations."
+        },
+        "drop_invalid_rows": {
+          "seconds": 0.115156,
+          "materialize_seconds": 0.01168,
+          "n_kept": 487576,
+          "output_type": "ibis.Table"
+        },
+        "fare_amount_failure_cases": {
+          "passed": false,
+          "seconds": 0.036435,
+          "failure_cases_type": "ibis.Table",
+          "forced_to_pandas": false,
+          "error_type": "SchemaErrors",
+          "in_engine_count": 7126,
+          "in_engine_count_seconds": 0.008125
+        }
+      }
+    }
+  },
+  "parity_passed": [
+    "pandas: drop_invalid_rows native==narwhals==487576",
+    "polars_lazy: drop_invalid_rows native==narwhals==487576",
+    "pyarrow: drop_invalid_rows native==narwhals==487576",
+    "ibis: drop_invalid_rows native==narwhals==487576",
+    "Ibis failure_cases: native pandas pull vs Narwhals in-engine table",
+    "PyArrow is Narwhals-only: failure_cases stay pyarrow.Table",
+    "Polars failure_cases stay polars.DataFrame (not pandas)"
+  ],
+  "drop_invalid_rows_kept": 487576,
+  "code_footprint_talk": {
+    "polars_native_lines": 2700,
+    "ibis_native_lines": 2100,
+    "pyspark_native_lines": 3300,
+    "native_total_lines": 8100,
+    "pyarrow_register_lines": 51,
+    "datafusion_register_lines": 64,
+    "builtin_checks_written_once": 14
+  },
+  "chart": "artifacts/row15_pandera_narwhals.png"
+}

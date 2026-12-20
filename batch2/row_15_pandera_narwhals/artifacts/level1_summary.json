@@ -1,0 +1,343 @@
+{
+  "talk": "Deepyaman Datta \u2014 One backend to validate them all \u2014 Pandera and Narwhals",
+  "video": "https://www.youtube.com/watch?v=Z05Up_U4do0",
+  "libraries": {
+    "pandera": "0.37.1",
+    "narwhals": "2.31.0",
+    "polars": "2.2.0",
+    "ibis": "12.0.0",
+    "pyarrow": "26.0.1",
+    "pandas": "3.1.2",
+    "duckdb": "2.0.1"
+  },
+  "config_api": {
+    "set_config": "pandera.set_config(use_narwhals_backend=True)",
+    "env": "PANDERA_USE_NARWHALS_BACKEND=True",
+    "imports": [
+      "pandera.pandas",
+      "pandera.polars",
+      "pandera.ibis",
+      "pandera.pyarrow"
+    ]
+  },
+  "schema": {
+    "timestamp": "unique",
+    "amount": "float > 0",
+    "type": "isin(['breast milk', 'formula'])"
+  },
+  "toy_rows": [
+    {
+      "timestamp": "2026-01-01T02:00:00",
+      "amount": 90.0,
+      "type": "breast milk"
+    },
+    {
+      "timestamp": "2026-01-01T05:00:00",
+      "amount": -60.0,
+      "type": "formula"
+    },
+    {
+      "timestamp": "2026-01-01T08:00:00",
+      "amount": 120.0,
+      "type": "beast milk"
+    }
+  ],
+  "typos": [
+    "-60 ml at 05:00",
+    "beast milk"
+  ],
+  "valid_row_kept_by_drop_invalid_rows": 1,
+  "matrix": {
+    "pandas": {
+      "native": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "pandas.DataFrame",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      },
+      "narwhals": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "pandas.DataFrame",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      }
+    },
+    "polars": {
+      "native": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "polars.DataFrame",
+          "forced_to_pandas": false,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "polars.DataFrame",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      },
+      "narwhals": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "polars.DataFrame",
+          "forced_to_pandas": false,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "polars.DataFrame",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      }
+    },
+    "polars_lazy": {
+      "native": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "polars.DataFrame",
+          "forced_to_pandas": false,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "polars.LazyFrame",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      },
+      "narwhals": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "polars.DataFrame",
+          "forced_to_pandas": false,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "polars.LazyFrame",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      }
+    },
+    "pyarrow": {
+      "native": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "pyarrow.Table",
+          "forced_to_pandas": false,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "pyarrow.Table",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      },
+      "narwhals": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "pyarrow.Table",
+          "forced_to_pandas": false,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "pyarrow.Table",
+          "n_kept": 1,
+          "same_native_type": true
+        }
+      }
+    },
+    "ibis": {
+      "native": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "n_schema_errors": 2
+        },
+        "drop_invalid_rows": {
+          "output_type": "ibis.Table",
+          "n_kept": 1,
+          "same_native_type": true
+        },
+        "amount_failure_cases": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "pandas.DataFrame",
+          "forced_to_pandas": true,
+          "n_schema_errors": 1
+        }
+      },
+      "narwhals": {
+        "validate": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "RelationError",
+          "failure_cases_type": null,
+          "forced_to_pandas": false,
+          "message": "Table schemas must be equal for set operations."
+        },
+        "drop_invalid_rows": {
+          "output_type": "ibis.Table",
+          "n_kept": 1,
+          "same_native_type": true
+        },
+        "amount_failure_cases": {
+          "passed": false,
+          "output_type": null,
+          "n_rows": null,
+          "error_type": "SchemaErrors",
+          "failure_cases_type": "ibis.Table",
+          "forced_to_pandas": false,
+          "n_schema_errors": 1
+        }
+      }
+    }
+  },
+  "invariants_passed": [
+    "drop_invalid_rows keeps 1 valid row on pandas",
+    "drop_invalid_rows keeps 1 valid row on polars",
+    "drop_invalid_rows keeps 1 valid row on polars_lazy",
+    "drop_invalid_rows keeps 1 valid row on pyarrow",
+    "drop_invalid_rows keeps 1 valid row on ibis",
+    "Ibis native failure_cases are pandas; Narwhals stays ibis.Table",
+    "Polars failure_cases stay polars.DataFrame",
+    "PyArrow failure_cases stay pyarrow.Table (Narwhals-only backend)",
+    "drop_invalid_rows unwraps to the native input type"
+  ],
+  "known_gaps": {
+    "uniqueness_failures_not_dropped": {
+      "input_rows": 3,
+      "native_kept": 1,
+      "narwhals_kept": 3,
+      "gap": "drop_invalid_rows does not remove uniqueness failures on Narwhals",
+      "asserted": true,
+      "by_engine": {
+        "pandas": {
+          "native": 1,
+          "narwhals": 3
+        },
+        "polars": {
+          "native": 1,
+          "narwhals": 3
+        }
+      }
+    },
+    "elementwise_python_udf_on_sql": {
+      "gap": "element-wise Python UDFs raise on SQL engines under Narwhals; native Ibis runs them as UDFs",
+      "asserted": true,
+      "native": {
+        "raised": true,
+        "error_type": "SchemaErrors",
+        "mentions_element_wise_sql": false,
+        "native_ran_udf": true
+      },
+      "narwhals": {
+        "raised": true,
+        "error_type": "SchemaErrors",
+        "mentions_element_wise_sql": true,
+        "native_ran_udf": false
+      }
+    },
+    "coerce_noop_with_warning": {
+      "gap": "column coerce is a no-op with warning on the Narwhals backend",
+      "asserted": true,
+      "polars_native": {
+        "dtype": "Float64",
+        "n_warnings": 0,
+        "coerced": true
+      },
+      "polars_narwhals": {
+        "raised": true,
+        "coerce_warning": true,
+        "wrong_datatype": true,
+        "warning": "coerce=True is not applied by the narwhals backend for column 'amount'. The column dtype will not be coerced; any dtype mismatch will be reported as a WRONG_DATATYPE error."
+      },
+      "ibis_narwhals": {
+        "raised": true,
+        "coerce_warning": true,
+        "warning": "The 'future.infer_string' option is deprecated and will be removed in pandas 4.0. Inferring str dtype for string data has been the default since pandas 3.0, and it will no longer be possible to disable it. coerce=True is not applied by the "
+      }
+    },
+    "pandas_wrapping_still_eager": {
+      "gap": "wrapping pandas is still eager \u2014 Narwhals, not unicorns",
+      "asserted": true,
+      "pandas_map_batches_ran_before_collect": true,
+      "polars_map_batches_ran_before_collect": false,
+      "polars_map_batches_ran_on_collect": true
+    },
+    "series_and_index_stay_native": {
+      "gap": "Series schemas stay native; index/MultiIndex is handed back to pandas",
+      "asserted": true,
+      "native": {
+        "series_backend": "pandera.backends.pandas.array.SeriesSchemaBackend",
+        "dataframe_backend": "pandera.backends.pandas.container.DataFrameSchemaBackend",
+        "series_ok": true,
+        "multiindex_ok": true
+      },
+      "narwhals": {
+        "series_backend": "pandera.backends.pandas.array.SeriesSchemaBackend",
+        "dataframe_backend": "pandera.backends.narwhals.container.DataFrameSchemaBackend",
+        "series_ok": true,
+        "multiindex_ok": true
+      }
+    },
+    "pyspark_integer_vs_long": {
+      "gap": "PySpark IntegerType versus LongType needs a native dtype branch",
+      "asserted": false,
+      "tested": false,
+      "reason": "no JVM / PySpark on this box; documented in the talk and pandera Narwhals dtype check"
+    }
+  },
+  "talk_code_footprint": {
+    "polars_native_lines": 2700,
+    "ibis_native_lines": 2100,
+    "pyspark_native_lines": 3300,
+    "pyarrow_register_lines": 51,
+    "datafusion_register_lines": 64,
+    "builtin_checks_written_once": 14
+  }
+}

@@ -1,0 +1,145 @@
+identity:
+  bundle_schema_version: "6.3.48"
+  name: films_wiki24
+  domain: films
+  domain_version: "6.3.48.wiki24.1"
+  description: Schema-full directors-and-films contract over 24 Wikipedia extracts.
+ontology:
+  PERSON:
+    DIRECTOR:
+      definition: A named filmmaker.
+      model_label: director
+      confidence_floor: 0.50
+      evidence_weights:
+        cue_claim: {value: 1.0, lineage: bootstrap}
+        gliner: {value: 0.90, lineage: bootstrap}
+        spacy: {value: 0.70, lineage: bootstrap, normalization: 0.5}
+      positive_examples:
+        [Christopher Nolan, Quentin Tarantino, Greta Gerwig, Denis Villeneuve,
+         Bong Joon-ho, Hayao Miyazaki, Jonathan Nolan, Emma Thomas, Noah Baumbach,
+         Toshio Suzuki, Isao Takahata, Han Jin-won]
+    ACTOR:
+      definition: A named performer.
+      model_label: actor
+      confidence_floor: 0.40
+      evidence_weights:
+        gliner: {value: 0.80, lineage: bootstrap}
+        spacy: {value: 0.70, lineage: bootstrap, normalization: 0.5}
+      positive_examples: [Leonardo DiCaprio, Uma Thurman, Margot Robbie, Cillian Murphy]
+  WORK_OF_ART:
+    FILM:
+      definition: A named motion picture.
+      model_label: film
+      confidence_floor: 0.50
+      evidence_weights:
+        gliner: {value: 0.85, lineage: bootstrap}
+        spacy: {value: 0.70, lineage: bootstrap, normalization: 0.5}
+      positive_examples:
+        [Inception, Interstellar, Oppenheimer, The Dark Knight, Pulp Fiction,
+         Kill Bill, Inglourious Basterds, Barbie, Lady Bird, Little Women,
+         Dune, Arrival, Blade Runner 2049, Parasite, Memories of Murder,
+         Spirited Away, Princess Mononoke]
+  ORG:
+    STUDIO:
+      definition: A production studio.
+      model_label: studio
+      confidence_floor: 0.50
+      evidence_weights:
+        gliner: {value: 0.80, lineage: bootstrap}
+      positive_examples: [Studio Ghibli, Toho, Mattel]
+  AWARD:
+    AWARD:
+      definition: A named honour.
+      model_label: award
+      confidence_floor: 0.45
+      evidence_weights:
+        keyword: {value: 0.90, lineage: bootstrap}
+        gliner: {value: 0.80, lineage: bootstrap}
+      positive_examples:
+        [Academy Award, Golden Globe Award, BAFTA, Canadian Screen Award,
+         Asian Film Award, Time 100]
+  YEAR:
+    YEAR:
+      definition: A four-digit release year.
+      model_label: year
+      confidence_floor: 0.80
+      evidence_weights:
+        keyword: {value: 1.0, lineage: bootstrap}
+relationships:
+  directed_by:
+    query_predicate: DIRECTED
+    subject_types: [DIRECTOR]
+    object_types: [FILM]
+    model_label: directed
+    evidence_weights: {cue_claim: {value: 1.0, lineage: bootstrap}}
+    confidence_floor: {mass: 0.35, cue_claim: 0.30}
+    cues:
+      threshold: 0.55
+      tokens:
+        - {token: "written and directed by", weight: 1.00}
+        - {token: "written, co-produced, and directed by", weight: 1.00}
+        - {token: "co-produced and directed by", weight: 0.95}
+        - {token: "directed by", weight: 1.00}
+        - {token: "directorial debut", weight: 0.70}
+        - {token: "filmmaker", weight: 0.40}
+  produced_by:
+    query_predicate: PRODUCED_BY
+    subject_types: [FILM]
+    object_types: [DIRECTOR, STUDIO, ACTOR]
+    model_label: produced by
+    evidence_weights: {cue_claim: {value: 1.0, lineage: bootstrap}}
+    confidence_floor: {mass: 0.30, cue_claim: 0.30}
+    cues:
+      threshold: 0.50
+      tokens:
+        - {token: "produced it with", weight: 0.90}
+        - {token: "produced by", weight: 1.00}
+        - {token: "animated by", weight: 0.85}
+        - {token: "co-produced", weight: 0.75}
+  received_award:
+    query_predicate: WON_AWARD
+    subject_types: [DIRECTOR]
+    object_types: [AWARD]
+    model_label: received award
+    evidence_weights: {cue_claim: {value: 1.0, lineage: bootstrap}}
+    confidence_floor: {mass: 0.30, cue_claim: 0.30}
+    cues:
+      threshold: 0.50
+      tokens:
+        - {token: "accolades include", weight: 0.95}
+        - {token: "has won", weight: 0.90}
+        - {token: "recipient of", weight: 0.90}
+        - {token: "has received", weight: 0.85}
+        - {token: "academy awards", weight: 1.00}
+  collaborated_with:
+    query_predicate: COLLABORATED_WITH
+    subject_types: [DIRECTOR]
+    object_types: [DIRECTOR, ACTOR, STUDIO]
+    model_label: collaborated with
+    evidence_weights: {cue_claim: {value: 1.0, lineage: bootstrap}}
+    confidence_floor: {mass: 0.28, cue_claim: 0.28}
+    cues:
+      threshold: 0.45
+      tokens:
+        - {token: "co-wrote the screenplay with", weight: 1.00}
+        - {token: "from a screenplay she wrote with", weight: 0.95}
+        - {token: "co-founded", weight: 0.95}
+        - {token: "founded on", weight: 0.85}
+        - {token: "founded", weight: 0.70}
+        - {token: "produced it with", weight: 0.80}
+  released_in:
+    query_predicate: RELEASED_IN
+    subject_types: [FILM]
+    object_types: [YEAR]
+    model_label: released in
+    evidence_weights: {cue_claim: {value: 1.0, lineage: bootstrap}}
+    confidence_floor: {mass: 0.40, cue_claim: 0.40}
+    cues:
+      threshold: 0.50
+      tokens:
+        - {token: "is a 19", weight: 0.85}
+        - {token: "is a 20", weight: 0.85}
+ner_models:
+  models:
+    - {name: en_core_web_sm, version: "3.8.0", role: spacy}
+    - {name: gliner, role: gliner, note: "Talk said Glimmer; library is GLiNER."}

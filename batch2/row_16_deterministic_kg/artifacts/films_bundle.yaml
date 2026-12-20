@@ -1,0 +1,190 @@
+# kgspin-blueprint bundle instance, schema 6.3.48
+# Domain contract for Wikipedia directors-and-films extraction.
+# Deterministic levers live here (weights, floors, spaCy/GLiNER cues),
+# not in extractor code — Pireno's "bundle / contract".
+identity:
+  bundle_schema_version: "6.3.48"
+  name: films
+  domain: films
+  domain_version: "6.3.48.demo.1"
+  description: >
+    Directors, films, studios and awards. A handful of predicates so
+    COUNT/JOIN and graph-of-graphs queries stay well-typed.
+  analyst_persona: a film historian querying directors, works, studios and awards
+  provenance:
+    authored_by: PyData Global 2026 hackathon (Pireno / kgspin demo)
+    bootstrap_edit: "Offline CPU reproduction of the directors-and-films bundle."
+ontology:
+  PERSON:
+    stoplist: []
+    DIRECTOR:
+      definition: A named filmmaker who directs motion pictures.
+      model_label: director
+      confidence_floor: 0.50
+      evidence_weights:
+        anchor:  {value: 0.95, lineage: bootstrap}
+        cue_claim: {value: 1.00, lineage: bootstrap}
+        gliner: {value: 0.90, lineage: bootstrap}
+        spacy:  {value: 0.70, lineage: bootstrap, normalization: 0.5}
+        keyword: {value: 0.90, lineage: bootstrap}
+        type_signature: {value: 0.50, lineage: bootstrap}
+      anchors:
+        - {tokens: [director, directors, filmmaker, filmmakers], birth: true, position: trailing}
+      keywords: [directed, helmed, filmmaker]
+      positive_examples: [Christopher Nolan, Quentin Tarantino, Greta Gerwig, Denis Villeneuve, Bong Joon-ho, Hayao Miyazaki]
+    ACTOR:
+      definition: A named performer appearing in a film.
+      model_label: actor
+      confidence_floor: 0.45
+      evidence_weights:
+        anchor: {value: 0.85, lineage: bootstrap}
+        gliner: {value: 0.80, lineage: bootstrap}
+        spacy:  {value: 0.70, lineage: bootstrap, normalization: 0.5}
+      keywords: [stars, starring, cast]
+      positive_examples: [Leonardo DiCaprio, Uma Thurman, Margot Robbie, Cillian Murphy]
+  WORK_OF_ART:
+    stoplist: []
+    FILM:
+      definition: A named motion picture, including live-action and animated features.
+      model_label: film
+      confidence_floor: 0.50
+      evidence_weights:
+        anchor: {value: 0.90, lineage: bootstrap}
+        gliner: {value: 0.85, lineage: bootstrap}
+        spacy:  {value: 0.70, lineage: bootstrap, normalization: 0.5}
+        keyword: {value: 0.90, lineage: bootstrap}
+      anchors:
+        - {tokens: [film, movie, picture], birth: true, position: trailing}
+      keywords: [film, movie, animated]
+      positive_examples: [Inception, Interstellar, Oppenheimer, The Dark Knight, Pulp Fiction, Kill Bill, Spirited Away]
+  ORG:
+    stoplist: []
+    STUDIO:
+      definition: A named production studio or distributor.
+      model_label: studio
+      confidence_floor: 0.50
+      evidence_weights:
+        gliner: {value: 0.80, lineage: bootstrap}
+        spacy:  {value: 0.70, lineage: bootstrap, normalization: 0.5}
+        keyword: {value: 0.85, lineage: bootstrap}
+      keywords: [studio, animated by, distributed by]
+      positive_examples: [Studio Ghibli, Toho]
+  AWARD:
+    AWARD:
+      definition: A named film honour (Academy Award, BAFTA, Golden Globe, Chaplin Award).
+      model_label: award
+      confidence_floor: 0.45
+      evidence_weights:
+        gliner: {value: 0.80, lineage: bootstrap}
+        keyword: {value: 0.90, lineage: bootstrap}
+        spacy:  {value: 0.65, lineage: bootstrap, normalization: 0.5}
+      keywords: [award, accolade, oscar]
+      positive_examples: [Academy Award, Golden Globe Award, BAFTA, Chaplin Award]
+relationships:
+  directed_by:
+    query_predicate: DIRECTED
+    definition: A director directed a film (inverse stored director-centric as DIRECTED).
+    subject_types: [DIRECTOR]
+    object_types: [FILM]
+    direction: directed
+    relation_kind: standard
+    signal_strength: 0.35
+    model_label: directed
+    evidence_weights:
+      anchor: {value: 1.0, lineage: bootstrap}
+      cue_claim: {value: 1.0, lineage: bootstrap}
+      model_proposal: {value: 0.6, lineage: bootstrap}
+    confidence_floor:
+      mass: 0.35
+      cue_claim: 0.30
+    cues:
+      threshold: 0.55
+      tokens:
+        - {token: "written and directed by", weight: 1.00}
+        - {token: "co-produced and directed by", weight: 0.95}
+        - {token: "written, co-produced, and directed by", weight: 1.00}
+        - {token: "directed by", weight: 1.00}
+        - {token: "directorial debut", weight: 0.70}
+        - {token: "filmmaker", weight: 0.40}
+    anchors:
+      - {tokens: ["directed by", "written and directed by"]}
+    positive_examples:
+      - {subject: Christopher Nolan, object: Inception}
+      - {subject: Quentin Tarantino, object: Pulp Fiction}
+  produced_by:
+    query_predicate: PRODUCED_BY
+    definition: A film was produced by a named person or studio.
+    subject_types: [FILM]
+    object_types: [DIRECTOR, STUDIO, ACTOR]
+    direction: directed
+    relation_kind: standard
+    model_label: produced by
+    evidence_weights:
+      cue_claim: {value: 1.0, lineage: bootstrap}
+      anchor: {value: 1.0, lineage: bootstrap}
+    confidence_floor: {mass: 0.30, cue_claim: 0.30}
+    cues:
+      threshold: 0.50
+      tokens:
+        - {token: "produced it with", weight: 0.90}
+        - {token: "produced by", weight: 1.00}
+        - {token: "animated by", weight: 0.85}
+        - {token: "co-produced", weight: 0.80}
+    anchors:
+      - {tokens: ["produced by", "produced it with", "animated by"]}
+  received_award:
+    query_predicate: WON_AWARD
+    definition: A person received a named award.
+    subject_types: [DIRECTOR, ACTOR]
+    object_types: [AWARD]
+    direction: directed
+    relation_kind: standard
+    model_label: received award
+    evidence_weights:
+      cue_claim: {value: 1.0, lineage: bootstrap}
+      keyword: {value: 0.9, lineage: bootstrap}
+    confidence_floor: {mass: 0.30, cue_claim: 0.30}
+    cues:
+      threshold: 0.50
+      tokens:
+        - {token: "accolades include", weight: 0.90}
+        - {token: "academy awards", weight: 1.00}
+        - {token: "received", weight: 0.70}
+        - {token: "won", weight: 0.85}
+        - {token: "chaplin award", weight: 1.00}
+    anchors:
+      - {tokens: ["accolades include", "received", "won"]}
+  starred_in:
+    query_predicate: STARRED_IN
+    definition: A named actor starred in a film.
+    subject_types: [ACTOR]
+    object_types: [FILM]
+    direction: directed
+    relation_kind: standard
+    model_label: starred in
+    evidence_weights:
+      cue_claim: {value: 1.0, lineage: bootstrap}
+    confidence_floor: {mass: 0.30, cue_claim: 0.30}
+    cues:
+      threshold: 0.50
+      tokens:
+        - {token: "the film stars", weight: 1.00}
+        - {token: "stars", weight: 0.75}
+        - {token: "starring", weight: 0.90}
+        - {token: "the cast includes", weight: 0.80}
+    anchors:
+      - {tokens: ["stars", "starring", "the film stars"]}
+ner_models:
+  models:
+    - {name: en_core_web_sm, version: "3.8.0", role: spacy,
+       note: "Pinned by kgspin-quickstart; not downloaded in this offline path."}
+    - {name: gliner, role: gliner,
+       note: "Talk said Glimmer; library is GLiNER. Cue/anchor path used offline."}
+  merge: union
+gliner_label_mode: plain_set
+relationship_defaults:
+  seat_choice:
+    sentence_window:
+      cue_claim: 0
+      anchor: 0
+      model_proposal: 0

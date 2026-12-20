@@ -1,0 +1,409 @@
+{
+  "talk": "Emil Hvitfeldt \u2014 Preprocessing as a Contract",
+  "video": "https://www.youtube.com/watch?v=d5jWHmkaw20",
+  "library": {
+    "mlfeatures": "0.1.2",
+    "narwhals": "2.31.0",
+    "polars": "2.2.0",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "n_builtin_steps": 30
+  },
+  "toy_frame": {
+    "n_rows": 60,
+    "n_missing": 19,
+    "n_numeric_features": 3,
+    "n_nominal_features": 2,
+    "columns": [
+      "Id",
+      "LotArea",
+      "GrLivArea",
+      "YearBuilt",
+      "Neighborhood",
+      "HouseStyle",
+      "SalePrice"
+    ],
+    "target": "SalePrice",
+    "id": "Id"
+  },
+  "a_specify_then_fit_then_transform": {
+    "untrained_type": "Recipe",
+    "untrained_is_recipe": true,
+    "fitted_type": "FittedRecipe",
+    "trained_is_fitted_recipe": true,
+    "keep_original_cols_default": false,
+    "new_column_role_default": "feature",
+    "output_columns": [
+      "Id",
+      "SalePrice",
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "feature_columns": [
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "dummy_columns": [
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown"
+    ],
+    "pca_columns": [
+      "PC1",
+      "PC2"
+    ],
+    "original_numerics_dropped": true,
+    "original_nominals_dropped": true,
+    "lineage_selector": "numeric_features() - has_source(step_type=StepDummy)",
+    "normalize_includes_pca": true,
+    "dummy_post_normalize_abs_mean_max": 7.031412489292658e-17,
+    "pca_post_normalize_abs_mean_max": 2.0354088784794535e-17,
+    "roles_after_fit": {
+      "SalePrice": [
+        "target"
+      ],
+      "Id": [
+        "id"
+      ],
+      "Neighborhood_Edwards": [
+        "feature"
+      ],
+      "Neighborhood_NAmes": [
+        "feature"
+      ],
+      "Neighborhood_OldTown": [
+        "feature"
+      ],
+      "Neighborhood_unknown": [
+        "feature"
+      ],
+      "HouseStyle_1Story": [
+        "feature"
+      ],
+      "HouseStyle_2Story": [
+        "feature"
+      ],
+      "HouseStyle_unknown": [
+        "feature"
+      ],
+      "PC1": [
+        "feature"
+      ],
+      "PC2": [
+        "feature"
+      ]
+    }
+  },
+  "b_target_required_at_fit_not_transform": {
+    "prototype_missing_target_raises": true,
+    "prototype_missing_target_error": "column 'SalePrice' is not in the prototype data",
+    "schema_transform_required": {
+      "Id": false,
+      "LotArea": true,
+      "GrLivArea": true,
+      "YearBuilt": true,
+      "Neighborhood": true,
+      "HouseStyle": true,
+      "SalePrice": false
+    },
+    "transform_without_SalePrice_raises": false,
+    "transform_without_SalePrice_shape": [
+      60,
+      10
+    ],
+    "recipe_transformer_joins_y_at_fit": true,
+    "recipe_transformer_feature_names": [
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "recipe_transformer_predict_without_y_ok": true,
+    "ridge_pred_head": [
+      156773.10740102964,
+      237546.07010274447,
+      201091.3138518773,
+      166183.29061194218,
+      188741.6014784429
+    ],
+    "tunable_step_kwargs_sample": [
+      "recipe__recipe__dummy__keep_original_cols",
+      "recipe__recipe__dummy__name_fn",
+      "recipe__recipe__dummy__role",
+      "recipe__recipe__pca__keep_original_cols",
+      "recipe__recipe__pca__num_comp",
+      "recipe__recipe__pca__prefix",
+      "recipe__recipe__pca__role",
+      "recipe__recipe__unknown__new_level"
+    ]
+  },
+  "c_id_role_not_required_at_transform": {
+    "role": "id",
+    "method": "update_role('Id', new_role='id'); update_role_requirements('id', transform_required=False)",
+    "schema_transform_required_Id": false,
+    "transform_without_Id_raises": false,
+    "transform_without_Id_columns": [
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "transform_with_Id_passthrough_columns": [
+      "Id",
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "id_in_recipe_transformer_output": false
+  },
+  "d_schema_drift": {
+    "missing_column_raises": true,
+    "missing_column_error": "missing required column(s) at transform time: 'LotArea'",
+    "renamed_column_raises": true,
+    "renamed_column_error": "missing required column(s) at transform time: 'LotArea'",
+    "wrong_dtype_raises": true,
+    "wrong_dtype_error": "dtype mismatch against the training schema: 'LotArea' (expected Float64, got String)",
+    "extra_column_schema_check": "ignored (FittedRecipe may pass ExtraCol through; RecipeTransformer drops to feature names)",
+    "extra_column_fittedrecipe_raises": false,
+    "extra_column_fittedrecipe_columns": [
+      "Id",
+      "ExtraCol",
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "extra_column_recipetransformer_raises": false,
+    "extra_column_recipetransformer_shape": [
+      60,
+      9
+    ],
+    "unseen_category_raises": false,
+    "unseen_category_reason": "StepUnknown recodes new levels to 'unknown'",
+    "unseen_Neighborhood_unknown_mean": 3.2888701200665666,
+    "missing_target_at_transform_raises": false
+  },
+  "e_pandas_polars_parity": {
+    "pandas_in_pandas_out": true,
+    "polars_in_polars_out": true,
+    "pandas_output_type": "pandas.DataFrame",
+    "polars_output_type": "polars.DataFrame",
+    "columns_equal": true,
+    "n_features": 9,
+    "max_abs_diff": 4.440892098500626e-16
+  },
+  "f_mlf_accessor_trap": {
+    "accessor": "polars DataFrame.mlf (import mlfeatures.polars)",
+    "pandas_has_mlf": false,
+    "role_blind_numeric_includes_SalePrice": true,
+    "role_blind_nominal_dummies_Id": true,
+    "saleprice_absorbed_into_pca": true,
+    "mlf_train_columns": [
+      "Id_H001",
+      "Id_H002",
+      "Id_H003",
+      "Id_H004",
+      "Id_H005",
+      "Id_H006",
+      "Id_H007",
+      "Id_H008",
+      "Id_H009",
+      "Id_H010",
+      "Id_H011",
+      "Id_H012",
+      "Id_H013",
+      "Id_H014",
+      "Id_H015",
+      "Id_H016",
+      "Id_H017",
+      "Id_H018",
+      "Id_H019",
+      "Id_H020",
+      "Id_H021",
+      "Id_H022",
+      "Id_H023",
+      "Id_H024",
+      "Id_H025",
+      "Id_H026",
+      "Id_H027",
+      "Id_H028",
+      "Id_H029",
+      "Id_H030",
+      "Id_H031",
+      "Id_H032",
+      "Id_H033",
+      "Id_H034",
+      "Id_H035",
+      "Id_H036",
+      "Id_H037",
+      "Id_H038",
+      "Id_H039",
+      "Id_unknown",
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "mlf_test_columns": [
+      "Id_H041",
+      "Id_H042",
+      "Id_H043",
+      "Id_H044",
+      "Id_H045",
+      "Id_H046",
+      "Id_H047",
+      "Id_H048",
+      "Id_H049",
+      "Id_H050",
+      "Id_H051",
+      "Id_H052",
+      "Id_H053",
+      "Id_H054",
+      "Id_H055",
+      "Id_H056",
+      "Id_H057",
+      "Id_H058",
+      "Id_H059",
+      "Id_unknown",
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "columns_only_on_train": [
+      "Id_H001",
+      "Id_H002",
+      "Id_H003",
+      "Id_H004",
+      "Id_H005",
+      "Id_H006",
+      "Id_H007",
+      "Id_H008",
+      "Id_H009",
+      "Id_H010",
+      "Id_H011",
+      "Id_H012",
+      "Id_H013",
+      "Id_H014",
+      "Id_H015",
+      "Id_H016",
+      "Id_H017",
+      "Id_H018",
+      "Id_H019",
+      "Id_H020",
+      "Id_H021",
+      "Id_H022",
+      "Id_H023",
+      "Id_H024",
+      "Id_H025",
+      "Id_H026",
+      "Id_H027",
+      "Id_H028",
+      "Id_H029",
+      "Id_H030",
+      "Id_H031",
+      "Id_H032",
+      "Id_H033",
+      "Id_H034",
+      "Id_H035",
+      "Id_H036",
+      "Id_H037",
+      "Id_H038",
+      "Id_H039"
+    ],
+    "columns_only_on_test": [
+      "Id_H041",
+      "Id_H042",
+      "Id_H043",
+      "Id_H044",
+      "Id_H045",
+      "Id_H046",
+      "Id_H047",
+      "Id_H048",
+      "Id_H049",
+      "Id_H050",
+      "Id_H051",
+      "Id_H052",
+      "Id_H053",
+      "Id_H054",
+      "Id_H055",
+      "Id_H056",
+      "Id_H057",
+      "Id_H058",
+      "Id_H059"
+    ],
+    "column_sets_equal": false,
+    "LotArea_median_train": 11362.0,
+    "LotArea_median_test": 10965.0,
+    "median_drift": -397.0,
+    "fitted_recipe_serves_test_with_train_stats": true,
+    "fitted_recipe_test_columns": [
+      "Neighborhood_Edwards",
+      "Neighborhood_NAmes",
+      "Neighborhood_OldTown",
+      "Neighborhood_unknown",
+      "HouseStyle_1Story",
+      "HouseStyle_2Story",
+      "HouseStyle_unknown",
+      "PC1",
+      "PC2"
+    ],
+    "lesson": "Exploratory .mlf chains fit-and-forget. Serving new rows requires a FittedRecipe."
+  },
+  "failure_modes_named_in_talk": [
+    "sklearn ColumnTransformer DAGs for mixed types",
+    "numeric selectors that accidentally transform the outcome (use numeric_features, not numeric)",
+    "mutating y inside the recipe (do it before the split)",
+    "treating exploratory .mlf chains as serving artifacts",
+    "custom steps are supported; multi-table joins are not"
+  ]
+}

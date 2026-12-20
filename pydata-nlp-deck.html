@@ -214,6 +214,15 @@
   .ov-item:hover, .ov-item.cur { border-color: var(--accent); background: var(--accent-soft); }
   .ov-num { font-size: 10.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
   .ov-ttl { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .gh-links { display: inline-flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .gh-link {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px; border-radius: 999px;
+    background: #fff; border: 1px solid #cbd5e1; color: #0f172a;
+    font-size: 11px; font-weight: 600; text-decoration: none;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .gh-link:hover { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
 </style>
 </head>
 <body>
@@ -291,7 +300,7 @@
   </div>
   <div class="takeaway">
     <div><strong>Navigation:</strong> Use <code>&larr;</code> / <code>&rarr;</code> arrow keys to move slides, <code>O</code> for slide overview, <code>F</code> for fullscreen.</div>
-    <span class="meta">100% offline single-file HTML · Batch 1 (Rows 1–10) + Batch 2 (Rows 11–13)</span>
+    <span class="gh-links"><span class="meta">100% offline HTML · Batch 1 + 2</span><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples" target="_blank" rel="noopener">GitHub Repo &#8599;</a></span>
   </div>
 </section>
 
@@ -373,7 +382,7 @@ an = {<span class="st">"input_tokens"</span>: <span class="num">50</span>, <span
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> In LLM systems, <code>0</code> is a claim, not a missing value — enforce invariants in code.</div>
-    <span class="meta">Level 1 Toy · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_01_silent_measurement_bugs" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_01_silent_measurement_bugs/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -433,7 +442,7 @@ an = {<span class="st">"input_tokens"</span>: <span class="num">50</span>, <span
   </div>
   <div class="takeaway">
     <div><strong>Checklist:</strong> Before trusting any LLM benchmark or cost dashboard, run 5 unit-level controls: invoice pin, label shuffle, denominator lock, sister-plugin diff, and confusion-matrix patch audit.</div>
-    <span class="meta">openai/gsm8k · test · n=300</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_01_silent_measurement_bugs" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_01_silent_measurement_bugs/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -492,7 +501,7 @@ an = {<span class="st">"input_tokens"</span>: <span class="num">50</span>, <span
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Keep 99% of your NLP pipeline in Python — move only the profiled inner loop to Rust with exact parity tests.</div>
-    <span class="meta">Level 1 Toy · verified CPU + Rust</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_02_python_to_rust_levenshtein" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_02_python_to_rust_levenshtein/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -571,7 +580,7 @@ an = {<span class="st">"input_tokens"</span>: <span class="num">50</span>, <span
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Batch your FFI boundary, detach the GIL for web threads, and reserve Rayon for batch jobs.</div>
-    <span class="meta">google-10000-english · 400k pairs · 8 CPU cores</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_02_python_to_rust_levenshtein" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_02_python_to_rust_levenshtein/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -645,7 +654,7 @@ top_zones = con.<span class="fn">execute</span>(<span class="st">"""
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Match the storage layout to the access pattern — row stores for single-row lookups, Parquet + DuckDB for scans.</div>
-    <span class="meta">Level 1 Toy + 800k NYC Taxi preview</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_03_database_vs_datalake" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_03_database_vs_datalake/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -714,7 +723,7 @@ top_zones = con.<span class="fn">execute</span>(<span class="st">"""
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Don't scale your OLTP database vertically to run analytics — export Parquet and point DuckDB at it.</div>
-    <span class="meta">NYC TLC Yellow Taxi Jan 2024 · 2.96M rows</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_03_database_vs_datalake" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_03_database_vs_datalake/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -786,7 +795,7 @@ top_zones = con.<span class="fn">execute</span>(<span class="st">"""
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Immutable per-attempt JSONs give you audit-grade lineage for pennies — without operating a lineage server.</div>
-    <span class="meta">Level 1 Toy · W3C PROV · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_04_lightweight_ml_provenance" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_04_lightweight_ml_provenance/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -851,7 +860,7 @@ top_zones = con.<span class="fn">execute</span>(<span class="st">"""
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> When a production NLP model degrades, 3 pandas tables + BFS over object-store JSONs answer "which models are tainted?" in milliseconds.</div>
-    <span class="meta">fancyzhx/ag_news · 1,000 articles · 12 runs</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_04_lightweight_ml_provenance" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_04_lightweight_ml_provenance/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -907,7 +916,7 @@ ate = <span class="fn">do_price_sales</span>(scm, <span class="num">21.0</span>,
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Stop picking decision models by holdout R&sup2; — draw the DAG, separate confounders from mediators, and estimate <code>do(X)</code>.</div>
-    <span class="meta">Level 1 Toy · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_05_causal_vs_observational" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_05_causal_vs_observational/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -978,7 +987,7 @@ ate = <span class="fn">do_price_sales</span>(scm, <span class="num">21.0</span>,
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Report posterior interventional contrasts and confounder tipping points — never just holdout R&sup2;.</div>
-    <span class="meta">PyMC NUTS (6 s) · Ecdat/Cigarette.csv (n = 528)</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_05_causal_vs_observational" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_05_causal_vs_observational/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1062,7 +1071,7 @@ pm.<span class="fn">Binomial</span>(<span class="st">"y"</span>, n=n_cell, p=pm.
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Without overdispersion, RW2 treats every noisy last observation as a brand-new permanent trend.</div>
-    <span class="meta">Level 1 Toy · PyMC NUTS · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_06_bayesian_period_cohort" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_06_bayesian_period_cohort/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1121,7 +1130,7 @@ pm.<span class="fn">Binomial</span>(<span class="st">"y"</span>, n=n_cell, p=pm.
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> The same PyMC RW2 Period&ndash;Cohort pattern cleanly separates period shocks from cohort mix in retention, churn, and survey analytics.</div>
-    <span class="meta">carData/GSSvocab.csv · n = 28,867 · PyMC NUTS (19 s)</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_06_bayesian_period_cohort" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_06_bayesian_period_cohort/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1192,7 +1201,7 @@ pm.<span class="fn">Binomial</span>(<span class="st">"y"</span>, n=n_cell, p=pm.
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Mergeable sketches keep memory constant at ~53 KB even as agent sub-runs explode to millions.</div>
-    <span class="meta">Level 1 Toy · HMAC + HLL++ + Weighted MG</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_07_llm_telemetry_sketches" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_07_llm_telemetry_sketches/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1246,7 +1255,7 @@ pm.<span class="fn">Binomial</span>(<span class="st">"y"</span>, n=n_cell, p=pm.
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Ship HMAC + HLL++ + interval-bounded Frequent-Items in your LLM gateway — never store raw user sets for telemetry.</div>
-    <span class="meta">OpenAssistant/oasst1 · 2,000 traces · 69 days</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_07_llm_telemetry_sketches" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_07_llm_telemetry_sketches/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1304,7 +1313,7 @@ actual   = [(<span class="st">"details"</span>, <span class="st">"prod_B"</span>
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Trace every turn, tool call, and token &mdash; and grade agent trajectories on tool-call bags, not brittle exact order.</div>
-    <span class="meta">Level 1 Toy · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_08_shopping_agent_eval" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_08_shopping_agent_eval/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1385,7 +1394,7 @@ actual   = [(<span class="st">"details"</span>, <span class="st">"prod_B"</span>
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Measure the hidden token and turn tax of every agent layer (skills, memory, guardrails) in traces before shipping.</div>
-    <span class="meta">DummyJSON 194 products · 287 spans</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_08_shopping_agent_eval" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_08_shopping_agent_eval/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1454,7 +1463,7 @@ recommend = np.where(
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> You cannot skip the randomized experiment &mdash; and you cannot trust a smooth uplift curve without deciles + a permutation null.</div>
-    <span class="meta">Level 1 Toy · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_09_uplift_diagnostics" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_09_uplift_diagnostics/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1514,7 +1523,7 @@ recommend = np.where(
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Pre-register your targeting threshold, keep a holdout control, and audit every uplift model with deciles + 200&times; permutations.</div>
-    <span class="meta">Hillstrom 64k RCT · 30 s CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_09_uplift_diagnostics" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_09_uplift_diagnostics/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1568,7 +1577,7 @@ recommend = np.where(
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Pin <code>model.lock</code> snapshots, run cheap-first deterministic YAML graders on every PR, and gate critical tags with <code>pass^8</code>.</div>
-    <span class="meta">Level 1 Toy · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_10_eval_as_code" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_10_eval_as_code/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1636,7 +1645,7 @@ recommend = np.where(
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Never trust RAG faithfulness or suite averages alone &mdash; alert on per-question context recall delta and gate critical tags 8&times;.</div>
-    <span class="meta">Bitext 500 cases · golden_cases.yaml</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch1/row_10_eval_as_code" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch1/row_10_eval_as_code/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1685,7 +1694,7 @@ recommend = np.where(
   </div>
   <div class="takeaway">
     <div><strong>Navigation:</strong> Use <code>&larr;</code> / <code>&rarr;</code> arrow keys to move slides, <code>O</code> for slide overview, <code>F</code> for fullscreen.</div>
-    <span class="meta">Batch 2 · Rows 11&ndash;13 verified CPU</span>
+    <span class="gh-links"><span class="meta">Batch 2 · Rows 11&ndash;13</span><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch2" target="_blank" rel="noopener">GitHub batch2/ &#8599;</a></span>
   </div>
 </section>
 
@@ -1745,7 +1754,7 @@ safe.ParseFromString(wire)
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Keep the magic, control the chaos &mdash; field numbers, deadlines, bounded queues, and per-process channels are policy, not library defaults.</div>
-    <span class="meta">Level 1 Toy · grpcio 1.86.1 · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch2/row_11_grpc_real_systems" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch2/row_11_grpc_real_systems/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1817,7 +1826,7 @@ safe.ParseFromString(wire)
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Prediction reliability in a Python NLP service comes from schema discipline, explicit deadlines, bounded queues, and process-local channels.</div>
-    <span class="meta">AG News n = 1,000 · grpcio 1.86.1</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch2/row_11_grpc_real_systems" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch2/row_11_grpc_real_systems/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1867,7 +1876,7 @@ safe.ParseFromString(wire)
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Silent wrong results are the worst failure class &mdash; assert a golden distinct count, never that the job finished with exit code 0.</div>
-    <span class="meta">Level 1 Toy · Catalyst SPJ port · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch2/row_12_spark_spj_bug" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch2/row_12_spark_spj_bug/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -1960,7 +1969,7 @@ safe.ParseFromString(wire)
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Hunt silent wrong results by flipping the optimization, asserting golden counts, bisecting versions, and seeding a hot key large enough to split.</div>
-    <span class="meta">NYC TLC 2.96M trips · DuckDB oracle</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch2/row_12_spark_spj_bug" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch2/row_12_spark_spj_bug/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
@@ -2011,7 +2020,7 @@ val_agent  = con.execute(agent).fetchone()[<span class="num">0</span>]
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> Put a semantic layer in front of the LLM, force the assumption list, and keep a deterministic validator beside every agent number.</div>
-    <span class="meta">Level 1 Toy · DuckDB SaaS · verified CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch2/row_13_ai_agents_ds_workflow" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch2/row_13_ai_agents_ds_workflow/level1_toy.py" target="_blank" rel="noopener">level1_toy.py &#8599;</a></span>
   </div>
 </section>
 
@@ -2083,7 +2092,7 @@ val_agent  = con.execute(agent).fetchone()[<span class="num">0</span>]
   </div>
   <div class="takeaway">
     <div><strong>Takeaway:</strong> You can delegate SQL, EDA, and AutoML &mdash; keep the metric definition, the leakage check, and the decision.</div>
-    <span class="meta">IBM Telco n = 7,043 · 5.0 s CPU</span>
+    <span class="gh-links"><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/tree/main/batch2/row_13_ai_agents_ds_workflow" target="_blank" rel="noopener">Folder &#8599;</a><a class="gh-link" href="https://github.com/Eliot100/pydata-global-2026-examples/blob/main/batch2/row_13_ai_agents_ds_workflow/level2_deep_dive.py" target="_blank" rel="noopener">level2_deep_dive.py &#8599;</a></span>
   </div>
 </section>
 
