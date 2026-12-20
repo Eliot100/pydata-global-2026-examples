@@ -1,0 +1,384 @@
+{
+  "talk": "Reuven M. Lerner \u2014 The PyArrow revolution in pandas (PyData Global 2026)",
+  "pandas_version": "3.1.2",
+  "pyarrow_version": "26.0.1",
+  "polars_version": "2.2.0",
+  "duckdb_version": "2.0.1",
+  "n_runs": 3,
+  "timing_note": "Median of 3 runs after one pyarrow CSV warmup (page cache warm). Shared 8-core CPU, OMP_NUM_THREADS=3.",
+  "data": {
+    "csv_path": "/workspace/pydata-hackathon/data/row34_pyarrow/yellow_tripdata_2023-01.csv",
+    "parquet_original_path": "/workspace/pydata-hackathon/data/row29_nyc_taxi/yellow_tripdata_2023-01.parquet",
+    "n_rows": 3066766,
+    "n_cols": 19,
+    "columns": [
+      "VendorID",
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "passenger_count",
+      "trip_distance",
+      "RatecodeID",
+      "store_and_fwd_flag",
+      "PULocationID",
+      "DOLocationID",
+      "payment_type",
+      "fare_amount",
+      "extra",
+      "mta_tax",
+      "tip_amount",
+      "tolls_amount",
+      "improvement_surcharge",
+      "total_amount",
+      "congestion_surcharge",
+      "airport_fee"
+    ],
+    "csv_bytes": 321956581,
+    "csv_mb": 321.957,
+    "real_open_source": true,
+    "source": "NYC TLC Yellow Taxi trip records, January 2023"
+  },
+  "full_load": {
+    "csv_c_median_s": 1.8537,
+    "csv_c_runs_s": [
+      1.9321,
+      1.8537,
+      1.7532
+    ],
+    "csv_pyarrow_median_s": 0.7077,
+    "csv_pyarrow_runs_s": [
+      0.7077,
+      0.8084,
+      0.659
+    ],
+    "csv_pyarrow_backend_median_s": 0.599,
+    "csv_pyarrow_backend_runs_s": [
+      0.5976,
+      0.6966,
+      0.599
+    ],
+    "csv_speedup_pyarrow_over_c": 2.6192,
+    "feather_median_s": 0.3313,
+    "feather_runs_s": [
+      0.3173,
+      0.3608,
+      0.3313
+    ],
+    "parquet_written_median_s": 0.345,
+    "parquet_written_runs_s": [
+      0.3644,
+      0.345,
+      0.263
+    ],
+    "parquet_original_median_s": 0.3593,
+    "parquet_original_runs_s": [
+      0.3593,
+      0.4317,
+      0.3211
+    ],
+    "feather_write_s": 0.3464,
+    "parquet_write_s": 0.9374
+  },
+  "datetime_inference": {
+    "pandas_c_pickup_dtype": "str",
+    "pyarrow_engine_pickup_dtype": "datetime64[s]",
+    "pyarrow_backend_pickup_dtype": "timestamp[s][pyarrow]",
+    "pyarrow_infers_datetime_without_parse_dates": true,
+    "pandas_c_keeps_string_without_parse_dates": true
+  },
+  "full_sizes": {
+    "csv_bytes": 321956581,
+    "csv_mb": 321.957,
+    "feather_bytes": 114848890,
+    "feather_mb": 114.849,
+    "parquet_written_bytes": 58142934,
+    "parquet_written_mb": 58.143,
+    "parquet_original_bytes": 47673370,
+    "parquet_original_mb": 47.673,
+    "csv_over_parquet_written": 5.537,
+    "csv_over_feather": 2.803,
+    "feather_over_parquet_written": 1.975
+  },
+  "subset_400k": {
+    "n_rows": 400000,
+    "write_csv_s": 2.211,
+    "write_feather_s": 0.0574,
+    "write_parquet_s": 0.1547,
+    "csv_bytes": 42131498,
+    "csv_mb": 42.131,
+    "feather_bytes": 15393482,
+    "feather_mb": 15.393,
+    "parquet_bytes": 7886212,
+    "parquet_mb": 7.886,
+    "load_csv_c_median_s": 0.2419,
+    "load_csv_c_runs_s": [
+      0.2722,
+      0.2419,
+      0.2132
+    ],
+    "load_csv_pyarrow_median_s": 0.105,
+    "load_csv_pyarrow_runs_s": [
+      0.1077,
+      0.105,
+      0.0902
+    ],
+    "load_feather_median_s": 0.0238,
+    "load_feather_runs_s": [
+      0.0283,
+      0.0238,
+      0.0237
+    ],
+    "load_parquet_median_s": 0.0312,
+    "load_parquet_runs_s": [
+      0.0314,
+      0.0312,
+      0.024
+    ],
+    "csv_over_parquet": 5.342
+  },
+  "memory": {
+    "n_rows": 3066766,
+    "string_columns": [
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "store_and_fwd_flag"
+    ],
+    "object_strings_mb": 961.673,
+    "default_mb": 586.064,
+    "pyarrow_engine_mb": 469.153,
+    "pyarrow_backend_mb": 456.925,
+    "string_cols_object_mb": 569.127,
+    "string_cols_str_mb": 193.518,
+    "string_cols_str_as_frac_of_object": 0.34,
+    "default_as_frac_of_object": 0.6094,
+    "backend_as_frac_of_default": 0.7797,
+    "dtypes_default": {
+      "VendorID": "int64",
+      "tpep_pickup_datetime": "str",
+      "tpep_dropoff_datetime": "str",
+      "passenger_count": "float64",
+      "trip_distance": "float64",
+      "RatecodeID": "float64",
+      "store_and_fwd_flag": "str",
+      "PULocationID": "int64",
+      "DOLocationID": "int64",
+      "payment_type": "int64",
+      "fare_amount": "float64",
+      "extra": "float64",
+      "mta_tax": "float64",
+      "tip_amount": "float64",
+      "tolls_amount": "float64",
+      "improvement_surcharge": "float64",
+      "total_amount": "float64",
+      "congestion_surcharge": "float64",
+      "airport_fee": "float64"
+    },
+    "dtypes_pyarrow_engine": {
+      "VendorID": "int64",
+      "tpep_pickup_datetime": "datetime64[s]",
+      "tpep_dropoff_datetime": "datetime64[s]",
+      "passenger_count": "float64",
+      "trip_distance": "float64",
+      "RatecodeID": "float64",
+      "store_and_fwd_flag": "str",
+      "PULocationID": "int64",
+      "DOLocationID": "int64",
+      "payment_type": "int64",
+      "fare_amount": "float64",
+      "extra": "float64",
+      "mta_tax": "float64",
+      "tip_amount": "float64",
+      "tolls_amount": "float64",
+      "improvement_surcharge": "float64",
+      "total_amount": "float64",
+      "congestion_surcharge": "float64",
+      "airport_fee": "float64"
+    },
+    "dtypes_pyarrow_backend": {
+      "VendorID": "int64[pyarrow]",
+      "tpep_pickup_datetime": "timestamp[s][pyarrow]",
+      "tpep_dropoff_datetime": "timestamp[s][pyarrow]",
+      "passenger_count": "double[pyarrow]",
+      "trip_distance": "double[pyarrow]",
+      "RatecodeID": "double[pyarrow]",
+      "store_and_fwd_flag": "string[pyarrow]",
+      "PULocationID": "int64[pyarrow]",
+      "DOLocationID": "int64[pyarrow]",
+      "payment_type": "int64[pyarrow]",
+      "fare_amount": "double[pyarrow]",
+      "extra": "double[pyarrow]",
+      "mta_tax": "double[pyarrow]",
+      "tip_amount": "double[pyarrow]",
+      "tolls_amount": "double[pyarrow]",
+      "improvement_surcharge": "double[pyarrow]",
+      "total_amount": "double[pyarrow]",
+      "congestion_surcharge": "double[pyarrow]",
+      "airport_fee": "double[pyarrow]"
+    }
+  },
+  "ops": {
+    "n_rows": 400000,
+    "row_sample": 3000,
+    "row_loop_n": 400,
+    "nlargest": {
+      "default_median_s": 0.004773,
+      "pyarrow_median_s": 0.004873,
+      "default_median_ms": 4.7732,
+      "pyarrow_median_ms": 4.8731,
+      "default_runs_s": [
+        0.00521,
+        0.004761,
+        0.004716,
+        0.004837,
+        0.004773
+      ],
+      "pyarrow_runs_s": [
+        0.005048,
+        0.004875,
+        0.004855,
+        0.004844,
+        0.004873
+      ],
+      "ratio_pa_over_default": 1.0209
+    },
+    "value_counts": {
+      "default_median_s": 0.001811,
+      "pyarrow_median_s": 0.002547,
+      "default_median_ms": 1.8107,
+      "pyarrow_median_ms": 2.5466,
+      "default_runs_s": [
+        0.00183,
+        0.001811,
+        0.002136,
+        0.001628,
+        0.001712
+      ],
+      "pyarrow_runs_s": [
+        0.002606,
+        0.002522,
+        0.002547,
+        0.002559,
+        0.002483
+      ],
+      "ratio_pa_over_default": 1.4064
+    },
+    "groupby_mean": {
+      "default_median_s": 0.004503,
+      "pyarrow_median_s": 0.00517,
+      "default_median_ms": 4.5028,
+      "pyarrow_median_ms": 5.1703,
+      "default_runs_s": [
+        0.004714,
+        0.004503,
+        0.004391,
+        0.005,
+        0.004455
+      ],
+      "pyarrow_runs_s": [
+        0.005508,
+        0.005805,
+        0.00517,
+        0.004964,
+        0.005011
+      ],
+      "ratio_pa_over_default": 1.1482
+    },
+    "str_contains": {
+      "default_median_s": 0.017926,
+      "pyarrow_median_s": 0.018248,
+      "default_median_ms": 17.9258,
+      "pyarrow_median_ms": 18.2477,
+      "default_runs_s": [
+        0.017857,
+        0.017855,
+        0.017926,
+        0.025343,
+        0.017937
+      ],
+      "pyarrow_runs_s": [
+        0.017487,
+        0.018269,
+        0.017908,
+        0.019035,
+        0.018248
+      ],
+      "ratio_pa_over_default": 1.018
+    },
+    "iloc_fancy": {
+      "default_median_s": 0.001671,
+      "pyarrow_median_s": 0.00145,
+      "default_median_ms": 1.6707,
+      "pyarrow_median_ms": 1.45,
+      "default_runs_s": [
+        0.002002,
+        0.001671,
+        0.001469,
+        0.001415,
+        0.00431
+      ],
+      "pyarrow_runs_s": [
+        0.001482,
+        0.00159,
+        0.00145,
+        0.001351,
+        0.001369
+      ],
+      "ratio_pa_over_default": 0.8679
+    },
+    "row_loop": {
+      "default_median_s": 0.012895,
+      "pyarrow_median_s": 0.025702,
+      "default_median_ms": 12.8947,
+      "pyarrow_median_ms": 25.7023,
+      "default_runs_s": [
+        0.012944,
+        0.012895,
+        0.012663
+      ],
+      "pyarrow_runs_s": [
+        0.025767,
+        0.025702,
+        0.025652
+      ],
+      "ratio_pa_over_default": 1.9933
+    }
+  },
+  "interop": {
+    "pyarrow_table_from_pandas_s": 0.0018,
+    "pyarrow_table_to_pandas_s": 0.0017,
+    "pyarrow_roundtrip_rows": 400000,
+    "polars_from_pandas_s": 0.0292,
+    "polars_to_pandas_s": 0.0142,
+    "polars_scan_parquet_count": 3066766,
+    "polars_scan_parquet_s": 0.0058,
+    "duckdb_parquet_count": 3066766,
+    "duckdb_parquet_count_s": 0.0342,
+    "duckdb_query_pandas_df_s": 0.0049,
+    "duckdb_avg_fare": 19.977713,
+    "pandas_avg_fare": 19.977713
+  },
+  "assertions": {
+    "engines_equal_values": true,
+    "n_rows": 3066766,
+    "pyarrow_datetime_inference": true
+  },
+  "speaker_cited": {
+    "csv_pandas_s": 8.47,
+    "csv_pyarrow_s": 1.5,
+    "csv_pre_pandas_3_1_s": 100,
+    "csv_size": ">2 GB",
+    "feather_size": "1.5 GB",
+    "parquet_size": "380 MB",
+    "object_strings_ram": "15 GB",
+    "pyarrow_strings_ram_note": "about one-third",
+    "row_lookup_slower_pct": "25-30%",
+    "dataset_note": "Speaker used a large parking-tickets CSV, not this taxi extract."
+  },
+  "not_reproduced": [
+    "Speaker CSV load 8.47 s \u2192 1.5 s (and pre-3.1 ~100 s) used a different, ~2 GB file on different hardware.",
+    "Speaker on-disk sizes CSV >2 GB / Feather 1.5 GB / Parquet 380 MB are from that file, not this 322 MB taxi CSV.",
+    "Speaker RAM 15 GB object strings \u2192 ~1/3 is from that file; this taxi extract is hundreds of MB.",
+    "dtype_backend='pyarrow' is still documented as experimental in pandas."
+  ],
+  "chart_png": "/workspace/pydata-hackathon/batch4/row_34_pyarrow_pandas/artifacts/row34_pyarrow_pandas.png",
+  "runtime_s": 33.4654
+}

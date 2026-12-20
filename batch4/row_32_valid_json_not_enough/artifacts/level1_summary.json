@@ -1,0 +1,144 @@
+{
+  "talk": "Jennifer Jiang-Kells \u2014 When Valid JSON Isn't Enough \u2014 PyData Global 2026",
+  "library": "healthchain 0.18.1 (FHIRToolkit, validate_resource). fhir.resources Pydantic models under the hood.",
+  "agent_drafts": "deterministic simulation of agent behaviour, not real LLM output",
+  "fhir_version": "R4 / R4B (healthchain default)",
+  "mri_task": {
+    "resource_type": "Task",
+    "schema_valid": true,
+    "n_issues": 0,
+    "layers": {
+      "shape": {
+        "ok": true,
+        "detail": "Task has status, intent, code, for, focus with the right types"
+      },
+      "workflow": {
+        "ok": true,
+        "detail": "Task.status 'requested' is in the required value set"
+      },
+      "meaning": {
+        "ok": false,
+        "detail": "code is the symptom 'low back pain' while the note documents lumbar radiculopathy / L5 spinal nerve root compression \u2014 too vague to justify the MRI, so prior auth is denied"
+      },
+      "relationships": {
+        "ok": true,
+        "detail": "for -> Patient/pat-mri (exists); focus -> ServiceRequest/mri-lumbar"
+      }
+    },
+    "n_layers_pass": 3,
+    "n_layers": 4,
+    "symptom_code": "279039007",
+    "symptom_display": "Low back pain",
+    "diagnosis_code": "128196005",
+    "diagnosis_display": "Lumbar radiculopathy",
+    "note_excerpt": "Please review MRI lumbar spine. HPI: low back pain. Assessment: L5 spinal nerve root compression with lumbar radiculopathy.",
+    "corrected_schema_valid": true,
+    "corrected_meaning_ok": true,
+    "takeaway": "A valid record can still be wrong.",
+    "patient_ok": true,
+    "order_ok": true
+  },
+  "icu_occupancy": {
+    "n_patients": 8,
+    "n_encounters": 8,
+    "n_site_a": 4,
+    "n_site_b": 4,
+    "site_a_status": "in-progress",
+    "site_b_status": "current",
+    "talk_said_site_a_status": "active",
+    "fhir_r4_encounter_active_in_valueset": false,
+    "fhir_r4_encounter_live_status": "in-progress",
+    "n_schema_valid": 4,
+    "n_validation_flagged": 4,
+    "filter_in_progress_kept": 4,
+    "filter_in_progress_dropped": 4,
+    "filter_in_progress_drop_pct": 50.0,
+    "filter_active_kept": 0,
+    "filter_active_dropped": 8,
+    "filter_active_drop_pct": 100.0,
+    "site_b_issue_diagnostics": "Value 'current' is not in the required value set. Allowed values: planned, arrived, triaged, in-progress, onleave, finished, cancelled, +",
+    "site_b_issue_expression": "Encounter.status",
+    "site_a_bed": "ICU-3",
+    "site_b_bed": "dependency-3",
+    "n_beds_mappable_to_icu": 8,
+    "acuity_map": {
+      "Severe": "high",
+      "Red": "high"
+    },
+    "takeaway": "Same word, different data: allowed differences need a mapping; illegal statuses fail silently unless you validate."
+  },
+  "agent_loop": {
+    "simulation": "deterministic scripted drafts, not LLM output",
+    "library": "healthchain.tools.FHIRToolkit (run_tool / get_tools) + validate_resource",
+    "tool_names": [
+      "build_resource",
+      "validate_resource",
+      "load_bundle",
+      "get_resources",
+      "get_coded_entries",
+      "resolve_reference",
+      "lookup_code",
+      "list_codes"
+    ],
+    "lookup_description_says_never_invent": true,
+    "gate1_lookup": {
+      "query_name_only": "metoprolol",
+      "n_hits_name_only": 2,
+      "name_only_codes": [
+        "866427",
+        "866412"
+      ],
+      "name_only_displays": [
+        "24 HR metoprolol succinate 25 MG Extended Release Oral Tablet",
+        "24 HR metoprolol succinate 100 MG Extended Release Oral Tablet"
+      ],
+      "query_product": "metoprolol 25",
+      "n_hits_product": 1,
+      "chosen_rxcui": "866427",
+      "chosen_display": "24 HR metoprolol succinate 25 MG Extended Release Oral Tablet",
+      "invented_query": "METO-25-ER",
+      "invented_rejected": true,
+      "patient_reference_from_bundle": "Patient/pat-meds"
+    },
+    "gate2_validation": {
+      "draft1_status": "discontinued",
+      "draft1_ok": false,
+      "draft1_issue_code": "code-invalid",
+      "draft1_expression": "MedicationStatement.status",
+      "draft1_diagnostics": "Value 'discontinued' is not in the required value set. Allowed values: active, completed, entered-in-error, intended, stopped, on-hold, unknown, not-taken",
+      "n_allowed_statuses": 8,
+      "allowed_statuses": [
+        "active",
+        "completed",
+        "entered-in-error",
+        "intended",
+        "stopped",
+        "on-hold",
+        "unknown",
+        "not-taken"
+      ],
+      "hint_use": "stopped",
+      "draft2_status": "stopped",
+      "draft2_ok": true,
+      "draft2_rxcui": "866427",
+      "n_retries": 1
+    },
+    "gate3_human_review": {
+      "required_for_meaning_errors": true,
+      "mri_schema_valid_but_wrong_code": true,
+      "reason": "whether the diagnosis is the right one is clinical judgment; a validator cannot decide it"
+    },
+    "n_gates": 3,
+    "n_gates_that_catch_discontinued": 2,
+    "n_gates_that_catch_mri_symptom_code": 1,
+    "takeaway": "Validate actions, not payloads."
+  },
+  "four_layers": [
+    "shape",
+    "workflow",
+    "meaning",
+    "relationships"
+  ],
+  "takeaway": "Validate actions, not payloads. Narrow typed tools so the agent is not relying on memory; validation so it can fix its own mistakes; a person in the loop for the things that are valid but still wrong.",
+  "runtime_s": 0.084
+}

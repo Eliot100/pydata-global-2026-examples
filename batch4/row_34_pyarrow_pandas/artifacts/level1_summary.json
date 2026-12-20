@@ -1,0 +1,131 @@
+{
+  "talk": "Reuven M. Lerner \u2014 The PyArrow revolution in pandas (PyData Global 2026)",
+  "pandas_version": "3.1.2",
+  "pyarrow_version": "26.0.1",
+  "numpy_version": "2.5.5",
+  "nullable_int": {
+    "numpy_int64_plus_nan": {
+      "before_dtype": "int64",
+      "after_dtype": "float64",
+      "values": [
+        10.0,
+        null,
+        30.0
+      ],
+      "upcast_to_float64": true
+    },
+    "pyarrow_int64_plus_nan": {
+      "before_dtype": "int64[pyarrow]",
+      "after_dtype": "int64[pyarrow]",
+      "values": [
+        10,
+        null,
+        30
+      ],
+      "na_is_pd_NA": true,
+      "keeps_integer_dtype": true
+    },
+    "pyarrow_string_plus_nan_is_pd_NA": true
+  },
+  "overflow_int8": {
+    "input": [
+      10,
+      70,
+      100
+    ],
+    "numpy_plus_100": {
+      "values": [
+        110,
+        -86,
+        -56
+      ],
+      "dtype": "int8",
+      "wrapped": true
+    },
+    "numpy_plus_1000": {
+      "raised": "OverflowError",
+      "message": "Python integer 1000 out of bounds for int8"
+    },
+    "pyarrow_plus_100": {
+      "values": [
+        110,
+        170,
+        200
+      ],
+      "dtype": "int64[pyarrow]",
+      "upcast_to_int64": true
+    },
+    "pyarrow_plus_1000": {
+      "values": [
+        1010,
+        1070,
+        1100
+      ],
+      "dtype": "int64[pyarrow]",
+      "upcast_to_int64": true
+    }
+  },
+  "string_memory": {
+    "n_medium": 200000,
+    "default_dtype": "str",
+    "default_storage": "pyarrow",
+    "array_type": "ArrowStringArray",
+    "object_bytes": 17599432,
+    "str_pyarrow_bytes": 9399432,
+    "ratio_object_over_str": 1.8724,
+    "object_mb": 17.5994,
+    "str_pyarrow_mb": 9.3994,
+    "short_yn_n": 200000,
+    "short_object_bytes": 10000132,
+    "short_str_bytes": 1800132,
+    "short_ratio_object_over_str": 5.5552
+  },
+  "csv_fallback": {
+    "two_char_separator": {
+      "sep": "||",
+      "pyarrow_error_type": "ValueError",
+      "pyarrow_error_message": "the 'pyarrow' engine does not support separators > 1 char, including regex separators",
+      "pandas_python_engine_ok": true,
+      "pandas_shape": [
+        2,
+        3
+      ],
+      "pandas_columns": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "ragged_rows": {
+      "pyarrow_error_type": "ParserError",
+      "pyarrow_error_message": "CSV parse error: Expected 3 columns, got 2: 4,5",
+      "pandas_ok": true,
+      "pandas_shape": [
+        2,
+        3
+      ]
+    },
+    "odd_date_format": {
+      "example": "31-Jan-2023 14:05",
+      "pyarrow_dtype": "str",
+      "pandas_dtype": "str",
+      "pyarrow_inferred_datetime": false,
+      "pandas_inferred_datetime": false,
+      "pyarrow_raised": false
+    },
+    "iso_datetime_inference": {
+      "example": "2023-01-31 14:05:00",
+      "pyarrow_dtype": "datetime64[s]",
+      "pandas_dtype": "str",
+      "pyarrow_inferred_datetime_without_parse_dates": true,
+      "pandas_inferred_datetime_without_parse_dates": false
+    },
+    "tiny_file": {
+      "n_rows": 20,
+      "pandas_s": 0.000423,
+      "pyarrow_s": 0.002546,
+      "note": "Both succeed; absolute times are milliseconds. Speaker: skip Arrow on tiny files."
+    }
+  },
+  "runtime_s": 0.1669
+}

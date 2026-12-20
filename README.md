@@ -66,6 +66,14 @@ Overview: [`batch2/SLIDE_PLAN_BATCH2.md`](batch2/SLIDE_PLAN_BATCH2.md) · manife
 
 Consolidated Batch 3 index: [SLIDE_PLAN_BATCH3.md](batch3/SLIDE_PLAN_BATCH3.md) · [manifest.json](batch3/manifest.json)
 
+## Batch 4 (Rows 31–41; chunk 1 = Rows 32–34, Row 31 keynote skipped)
+
+| Row | Topic | Folder | Level 1 | Level 2 | Slide plan |
+|---|---|---|---|---|---|
+| 32 | Jennifer Jiang-Kells — *When Valid JSON Isn't Enough* (Synthea FHIR R4 + RxNorm, healthchain) | [folder](batch4/row_32_valid_json_not_enough) | [toy](batch4/row_32_valid_json_not_enough/level1_toy.py) | [deep dive](batch4/row_32_valid_json_not_enough/level2_deep_dive.py) | [plan](batch4/row_32_valid_json_not_enough/slide_plan.md) |
+| 33 | Egemen Tunçarslan — *0.99 R² in Testing, -3.06 in Production* (NASA PCoE Li-ion battery aging, group splits) | [folder](batch4/row_33_battery_group_split_leakage) | [toy](batch4/row_33_battery_group_split_leakage/level1_toy.py) | [deep dive](batch4/row_33_battery_group_split_leakage/level2_deep_dive.py) | [plan](batch4/row_33_battery_group_split_leakage/slide_plan.md) |
+| 34 | Reuven M. Lerner — *The PyArrow revolution in Pandas* (NYC TLC Yellow Taxi Jan 2023) | [folder](batch4/row_34_pyarrow_pandas) | [toy](batch4/row_34_pyarrow_pandas/level1_toy.py) | [deep dive](batch4/row_34_pyarrow_pandas/level2_deep_dive.py) | [plan](batch4/row_34_pyarrow_pandas/slide_plan.md) |
+
 ## Setup
 
 ```bash

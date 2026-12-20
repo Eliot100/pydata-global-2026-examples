@@ -1,0 +1,707 @@
+{
+  "talk": "Jennifer Jiang-Kells \u2014 When Valid JSON Isn't Enough \u2014 PyData Global 2026",
+  "data": {
+    "source": "Synthea FHIR R4 sample + NLM RxNav RxNorm (cached)",
+    "synthea_url": "https://synthetichealth.github.io/synthea-sample-data/downloads/latest/synthea_sample_data_fhir_latest.zip",
+    "n_json_files": 124,
+    "n_patient_bundles": 118,
+    "n_patients": 118,
+    "n_hospital_org_location_bundle": 1,
+    "n_practitioner_bundle": 1,
+    "n_rxnorm_files": 4,
+    "synthetic": true,
+    "license_note": "Synthea sample data is synthetic and openly licensed; RxNorm via NLM RxNav.",
+    "type_counts": {
+      "Patient": 118,
+      "Encounter": 6886,
+      "Condition": 4453,
+      "DiagnosticReport": 14382,
+      "DocumentReference": 6886,
+      "Claim": 11572,
+      "ExplanationOfBenefit": 11572,
+      "CareTeam": 387,
+      "CarePlan": 387,
+      "MedicationRequest": 4686,
+      "Observation": 64460,
+      "Procedure": 18878,
+      "Device": 744,
+      "SupplyDelivery": 3590,
+      "ImagingStudy": 517,
+      "Immunization": 1753,
+      "Medication": 1906,
+      "MedicationAdministration": 1906,
+      "Provenance": 118,
+      "AllergyIntolerance": 139
+    },
+    "enc_status": {
+      "finished": 6886
+    },
+    "mr_status": {
+      "completed": 4327,
+      "active": 359
+    },
+    "n_encounters": 6886,
+    "n_medication_requests": 4686,
+    "n_conditions": 4453,
+    "n_observations": 64460,
+    "n_imaging_studies": 517,
+    "n_chronic_lbp": 24,
+    "chronic_lbp_code": "278860009",
+    "chronic_lbp_display": "Chronic low back pain (finding)"
+  },
+  "validator": {
+    "library": "healthchain 0.18.1 (healthchain.fhir.validation.validate_resource, FHIRToolkit)",
+    "fhir_version": "R4/R4B",
+    "checks": "structure (types, required, extra fields) + required primitive code bindings",
+    "does_not_check": [
+      "CodeableConcept/Coding bindings (no ValueSet expansion)",
+      "reference integrity",
+      "clinical meaning / right code for this patient",
+      "FHIRPath invariants",
+      "profile conformance (US Core etc.)"
+    ]
+  },
+  "corpus_validation": {
+    "per_type": {
+      "Patient": {
+        "n": 118,
+        "n_valid": 118,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "n_shape_flag": 0,
+        "n_valueset_flag": 0
+      },
+      "Encounter": {
+        "n": 6886,
+        "n_valid": 6886,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "n_shape_flag": 0,
+        "n_valueset_flag": 0
+      },
+      "Condition": {
+        "n": 4453,
+        "n_valid": 4453,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "n_shape_flag": 0,
+        "n_valueset_flag": 0
+      },
+      "MedicationRequest": {
+        "n": 4686,
+        "n_valid": 4686,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "n_shape_flag": 0,
+        "n_valueset_flag": 0
+      },
+      "Medication": {
+        "n": 1906,
+        "n_valid": 1906,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "n_shape_flag": 0,
+        "n_valueset_flag": 0
+      },
+      "MedicationAdministration": {
+        "n": 1906,
+        "n_valid": 1906,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "n_shape_flag": 0,
+        "n_valueset_flag": 0
+      },
+      "ImagingStudy": {
+        "n": 517,
+        "n_valid": 517,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "n_shape_flag": 0,
+        "n_valueset_flag": 0
+      },
+      "Observation_sample": {
+        "n": 800,
+        "n_valid": 800,
+        "n_invalid": 0,
+        "valid_pct": 100.0,
+        "sampled": true,
+        "sample_cap": 800
+      }
+    },
+    "n_checked": 21272,
+    "n_valid": 21272,
+    "valid_pct": 100.0,
+    "validate_s": 3.727,
+    "fail_examples": []
+  },
+  "mutations": {
+    "n_sampled": {
+      "Encounter": 250,
+      "MedicationRequest": 250,
+      "Condition": 150
+    },
+    "detection": {
+      "shape": {
+        "schema": {
+          "n": 650,
+          "n_flagged": 650,
+          "pct": 100.0
+        },
+        "valueset": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "referential": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "gold": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        }
+      },
+      "workflow": {
+        "schema": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "valueset": {
+          "n": 650,
+          "n_flagged": 500,
+          "pct": 76.92
+        },
+        "referential": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "gold": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        }
+      },
+      "dangling": {
+        "schema": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "valueset": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "referential": {
+          "n": 650,
+          "n_flagged": 650,
+          "pct": 100.0
+        },
+        "gold": {
+          "n": 650,
+          "n_flagged": 650,
+          "pct": 100.0
+        }
+      },
+      "swapped": {
+        "schema": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "valueset": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "referential": {
+          "n": 650,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "gold": {
+          "n": 650,
+          "n_flagged": 650,
+          "pct": 100.0
+        }
+      },
+      "meaning": {
+        "schema": {
+          "n": 549,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "valueset": {
+          "n": 549,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "referential": {
+          "n": 549,
+          "n_flagged": 0,
+          "pct": 0.0
+        },
+        "gold": {
+          "n": 549,
+          "n_flagged": 549,
+          "pct": 100.0
+        }
+      }
+    },
+    "workflow_by_type": {
+      "Encounter": {
+        "n": 250,
+        "valueset_flag": 250,
+        "schema_valid": 0,
+        "valueset_pct": 100.0,
+        "schema_valid_pct": 0.0
+      },
+      "MedicationRequest": {
+        "n": 250,
+        "valueset_flag": 250,
+        "schema_valid": 0,
+        "valueset_pct": 100.0,
+        "schema_valid_pct": 0.0
+      },
+      "Condition": {
+        "n": 150,
+        "valueset_flag": 0,
+        "schema_valid": 150,
+        "valueset_pct": 0.0,
+        "schema_valid_pct": 100.0
+      }
+    },
+    "notes": {
+      "schema": "healthchain structural issues (types, required, extra fields)",
+      "valueset": "healthchain required primitive code bindings (status etc.)",
+      "referential": "subject/for/patient reference resolves to a Patient id in the 118-patient set",
+      "gold": "mutated code or subject differs from the original Synthea values \u2014 no generic validator has this label",
+      "condition_clinicalStatus_is_codeableconcept": true
+    }
+  },
+  "silent_drop": {
+    "n_encounters": 6886,
+    "n_medication_requests": 4686,
+    "original_enc_status": {
+      "finished": 6886
+    },
+    "original_mr_status": {
+      "completed": 4327,
+      "active": 359
+    },
+    "completed_only_filter_drops_legal_active": 359,
+    "completed_only_filter_drop_pct": 7.66,
+    "encounter_curve": [
+      {
+        "site_b_pct": 0,
+        "n_remapped": 0,
+        "filter_finished_kept": 6886,
+        "filter_finished_dropped": 0,
+        "filter_kept_pct": 100.0,
+        "validation_flagged": 0,
+        "validation_flagged_pct": 0.0
+      },
+      {
+        "site_b_pct": 10,
+        "n_remapped": 689,
+        "filter_finished_kept": 6197,
+        "filter_finished_dropped": 689,
+        "filter_kept_pct": 89.99,
+        "validation_flagged": 689,
+        "validation_flagged_pct": 10.01
+      },
+      {
+        "site_b_pct": 20,
+        "n_remapped": 1377,
+        "filter_finished_kept": 5509,
+        "filter_finished_dropped": 1377,
+        "filter_kept_pct": 80.0,
+        "validation_flagged": 1377,
+        "validation_flagged_pct": 20.0
+      },
+      {
+        "site_b_pct": 25,
+        "n_remapped": 1722,
+        "filter_finished_kept": 5164,
+        "filter_finished_dropped": 1722,
+        "filter_kept_pct": 74.99,
+        "validation_flagged": 1722,
+        "validation_flagged_pct": 25.01
+      },
+      {
+        "site_b_pct": 30,
+        "n_remapped": 2066,
+        "filter_finished_kept": 4820,
+        "filter_finished_dropped": 2066,
+        "filter_kept_pct": 70.0,
+        "validation_flagged": 2066,
+        "validation_flagged_pct": 30.0
+      },
+      {
+        "site_b_pct": 40,
+        "n_remapped": 2754,
+        "filter_finished_kept": 4132,
+        "filter_finished_dropped": 2754,
+        "filter_kept_pct": 60.01,
+        "validation_flagged": 2754,
+        "validation_flagged_pct": 39.99
+      },
+      {
+        "site_b_pct": 50,
+        "n_remapped": 3443,
+        "filter_finished_kept": 3443,
+        "filter_finished_dropped": 3443,
+        "filter_kept_pct": 50.0,
+        "validation_flagged": 3443,
+        "validation_flagged_pct": 50.0
+      },
+      {
+        "site_b_pct": 60,
+        "n_remapped": 4132,
+        "filter_finished_kept": 2754,
+        "filter_finished_dropped": 4132,
+        "filter_kept_pct": 39.99,
+        "validation_flagged": 4132,
+        "validation_flagged_pct": 60.01
+      },
+      {
+        "site_b_pct": 70,
+        "n_remapped": 4820,
+        "filter_finished_kept": 2066,
+        "filter_finished_dropped": 4820,
+        "filter_kept_pct": 30.0,
+        "validation_flagged": 4820,
+        "validation_flagged_pct": 70.0
+      },
+      {
+        "site_b_pct": 80,
+        "n_remapped": 5509,
+        "filter_finished_kept": 1377,
+        "filter_finished_dropped": 5509,
+        "filter_kept_pct": 20.0,
+        "validation_flagged": 5509,
+        "validation_flagged_pct": 80.0
+      },
+      {
+        "site_b_pct": 90,
+        "n_remapped": 6197,
+        "filter_finished_kept": 689,
+        "filter_finished_dropped": 6197,
+        "filter_kept_pct": 10.01,
+        "validation_flagged": 6197,
+        "validation_flagged_pct": 89.99
+      },
+      {
+        "site_b_pct": 100,
+        "n_remapped": 6886,
+        "filter_finished_kept": 0,
+        "filter_finished_dropped": 6886,
+        "filter_kept_pct": 0.0,
+        "validation_flagged": 6886,
+        "validation_flagged_pct": 100.0
+      }
+    ],
+    "mr_curve": [
+      {
+        "site_b_pct": 0,
+        "n_remapped": 0,
+        "filter_original_status_kept": 4686,
+        "validation_flagged": 0
+      },
+      {
+        "site_b_pct": 10,
+        "n_remapped": 469,
+        "filter_original_status_kept": 4217,
+        "validation_flagged": 469
+      },
+      {
+        "site_b_pct": 20,
+        "n_remapped": 937,
+        "filter_original_status_kept": 3749,
+        "validation_flagged": 937
+      },
+      {
+        "site_b_pct": 25,
+        "n_remapped": 1172,
+        "filter_original_status_kept": 3514,
+        "validation_flagged": 1172
+      },
+      {
+        "site_b_pct": 30,
+        "n_remapped": 1406,
+        "filter_original_status_kept": 3280,
+        "validation_flagged": 1406
+      },
+      {
+        "site_b_pct": 40,
+        "n_remapped": 1874,
+        "filter_original_status_kept": 2812,
+        "validation_flagged": 1874
+      },
+      {
+        "site_b_pct": 50,
+        "n_remapped": 2343,
+        "filter_original_status_kept": 2343,
+        "validation_flagged": 2343
+      },
+      {
+        "site_b_pct": 60,
+        "n_remapped": 2812,
+        "filter_original_status_kept": 1874,
+        "validation_flagged": 2812
+      },
+      {
+        "site_b_pct": 70,
+        "n_remapped": 3280,
+        "filter_original_status_kept": 1406,
+        "validation_flagged": 3280
+      },
+      {
+        "site_b_pct": 80,
+        "n_remapped": 3749,
+        "filter_original_status_kept": 937,
+        "validation_flagged": 3749
+      },
+      {
+        "site_b_pct": 90,
+        "n_remapped": 4217,
+        "filter_original_status_kept": 469,
+        "validation_flagged": 4217
+      },
+      {
+        "site_b_pct": 100,
+        "n_remapped": 4686,
+        "filter_original_status_kept": 0,
+        "validation_flagged": 4686
+      }
+    ],
+    "p25": {
+      "site_b_pct": 25,
+      "n_remapped": 1722,
+      "filter_finished_kept": 5164,
+      "filter_finished_dropped": 1722,
+      "filter_kept_pct": 74.99,
+      "validation_flagged": 1722,
+      "validation_flagged_pct": 25.01
+    },
+    "p50": {
+      "site_b_pct": 50,
+      "n_remapped": 3443,
+      "filter_finished_kept": 3443,
+      "filter_finished_dropped": 3443,
+      "filter_kept_pct": 50.0,
+      "validation_flagged": 3443,
+      "validation_flagged_pct": 50.0
+    },
+    "probe_encounter_current": {
+      "valid": false,
+      "valueset_flag": true,
+      "diagnostics": "Value 'current' is not in the required value set. Allowed values: planned, arrived, triaged, in-progress, onleave, finished, cancelled, +",
+      "expression": "Encounter.status"
+    },
+    "occupancy_sim": {
+      "n": 400,
+      "n_site_a_in_progress": 200,
+      "n_site_b_current": 200,
+      "filter_in_progress_kept": 200,
+      "filter_in_progress_dropped": 200,
+      "filter_in_progress_drop_pct": 50.0,
+      "filter_active_kept": 0,
+      "filter_active_dropped": 400,
+      "validation_flagged": 200,
+      "schema_valid": 200,
+      "note": "Talk said site A uses Encounter.status 'active'; FHIR R4 Encounter.status does not include 'active' (live-stay value is 'in-progress'). Filtering on the talk's word 'active' keeps 0 of these occupancy rows."
+    }
+  },
+  "rxnorm": {
+    "drugs": {
+      "metoprolol": {
+        "n_sbd_scd": 36,
+        "tty_counts": {
+          "BPCK": 0,
+          "GPCK": 0,
+          "SBD": 14,
+          "SCD": 22
+        }
+      },
+      "ibuprofen": {
+        "n_sbd_scd": 79,
+        "tty_counts": {
+          "BPCK": 0,
+          "GPCK": 0,
+          "SBD": 33,
+          "SCD": 46
+        }
+      },
+      "lisinopril": {
+        "n_sbd_scd": 21,
+        "tty_counts": {
+          "BPCK": 0,
+          "GPCK": 0,
+          "SBD": 11,
+          "SCD": 10
+        }
+      },
+      "atorvastatin": {
+        "n_sbd_scd": 32,
+        "tty_counts": {
+          "BPCK": 0,
+          "GPCK": 0,
+          "SBD": 13,
+          "SCD": 19
+        }
+      }
+    },
+    "lookup": {
+      "metoprolol": {
+        "name_only_query": "metoprolol",
+        "product_query": "metoprolol succinate 25 MG Extended Release Oral Tablet",
+        "n_name_only": 36,
+        "n_product": 2,
+        "product_rxcuis": [
+          "866429",
+          "866427"
+        ],
+        "product_names": [
+          "24 HR metoprolol succinate 25 MG Extended Release Oral Tablet [Toprol]",
+          "24 HR metoprolol succinate 25 MG Extended Release Oral Tablet"
+        ],
+        "n_sbd_scd": 36
+      },
+      "ibuprofen": {
+        "name_only_query": "ibuprofen",
+        "product_query": "ibuprofen 200 MG Oral Tablet",
+        "n_name_only": 79,
+        "n_product": 24,
+        "product_rxcuis": [
+          "1101919",
+          "1300267",
+          "153008",
+          "201126",
+          "206886",
+          "643102",
+          "850424",
+          "858772",
+          "858838",
+          "859317",
+          "895666",
+          "900434",
+          "1297390",
+          "1299021",
+          "1310503",
+          "1369775",
+          "310965",
+          "858770",
+          "858778",
+          "858798",
+          "859315",
+          "895664",
+          "997164",
+          "997165"
+        ],
+        "product_names": [
+          "ibuprofen 200 MG Oral Tablet [Counteract IB]",
+          "ibuprofen 200 MG Oral Tablet [Proprinal]",
+          "ibuprofen 200 MG Oral Tablet [Advil]",
+          "ibuprofen 200 MG Oral Tablet [Motrin]",
+          "ibuprofen 200 MG Oral Tablet [Genpril]",
+          "ibuprofen 200 MG Oral Tablet [Wal-Profen]",
+          "ibuprofen 200 MG Oral Tablet [Ibuprohm]",
+          "hydrocodone bitartrate 2.5 MG / ibuprofen 200 MG Oral Tablet [Reprexain]",
+          "hydrocodone bitartrate 7.5 MG / ibuprofen 200 MG Oral Tablet [Vicoprofen]",
+          "hydrocodone bitartrate 10 MG / ibuprofen 200 MG Oral Tablet [Ibudone]",
+          "diphenhydramine citrate 38 MG / ibuprofen 200 MG Oral Tablet [Motrin PM]",
+          "ibuprofen 200 MG Oral Tablet [Addaprin]",
+          "chlorpheniramine maleate 2 MG / ibuprofen 200 MG / pseudoephedrine hydrochloride 30 MG Oral Tablet",
+          "ibuprofen 200 MG / pseudoephedrine hydrochloride 30 MG Oral Tablet",
+          "chlorpheniramine maleate 4 MG / ibuprofen 200 MG / phenylephrine hydrochloride 10 MG Oral Tablet",
+          "ibuprofen 200 MG / phenylephrine hydrochloride 10 MG Oral Tablet",
+          "ibuprofen 200 MG Oral Tablet",
+          "hydrocodone bitartrate 2.5 MG / ibuprofen 200 MG Oral Tablet",
+          "hydrocodone bitartrate 5 MG / ibuprofen 200 MG Oral Tablet",
+          "hydrocodone bitartrate 7.5 MG / ibuprofen 200 MG Oral Tablet",
+          "hydrocodone bitartrate 10 MG / ibuprofen 200 MG Oral Tablet",
+          "diphenhydramine citrate 38 MG / ibuprofen 200 MG Oral Tablet",
+          "codeine phosphate 12.5 MG / ibuprofen 200 MG Oral Tablet",
+          "codeine phosphate 12.8 MG / ibuprofen 200 MG Oral Tablet"
+        ],
+        "n_sbd_scd": 79
+      },
+      "lisinopril": {
+        "name_only_query": "lisinopril",
+        "product_query": "lisinopril 10 MG Oral Tablet",
+        "n_name_only": 21,
+        "n_product": 5,
+        "product_rxcuis": [
+          "104377",
+          "206765",
+          "823986",
+          "197885",
+          "314076"
+        ],
+        "product_names": [
+          "lisinopril 10 MG Oral Tablet [Zestril]",
+          "lisinopril 10 MG Oral Tablet [Prinivil]",
+          "hydrochlorothiazide 12.5 MG / lisinopril 10 MG Oral Tablet [Zestoretic]",
+          "hydrochlorothiazide 12.5 MG / lisinopril 10 MG Oral Tablet",
+          "lisinopril 10 MG Oral Tablet"
+        ],
+        "n_sbd_scd": 21
+      },
+      "atorvastatin": {
+        "name_only_query": "atorvastatin",
+        "product_query": "atorvastatin 40 MG Oral Tablet",
+        "n_name_only": 32,
+        "n_product": 8,
+        "product_rxcuis": [
+          "617320",
+          "750207",
+          "750235",
+          "1422096",
+          "597984",
+          "597990",
+          "597993",
+          "617311"
+        ],
+        "product_names": [
+          "atorvastatin 40 MG Oral Tablet [Lipitor]",
+          "amlodipine 10 MG / atorvastatin 40 MG Oral Tablet [Caduet]",
+          "amlodipine 5 MG / atorvastatin 40 MG Oral Tablet [Caduet]",
+          "atorvastatin 40 MG / ezetimibe 10 MG Oral Tablet",
+          "amlodipine 5 MG / atorvastatin 40 MG Oral Tablet",
+          "amlodipine 10 MG / atorvastatin 40 MG Oral Tablet",
+          "amlodipine 2.5 MG / atorvastatin 40 MG Oral Tablet",
+          "atorvastatin 40 MG Oral Tablet"
+        ],
+        "n_sbd_scd": 32
+      }
+    },
+    "catalog_n": 168,
+    "toolkit_lookup_metoprolol_n": 36,
+    "toolkit_lookup_metoprolol_25_n": 10,
+    "toolkit_metoprolol_25_has_866427": true,
+    "metoprolol_25er_rxcui": "866427",
+    "metoprolol_25er_name": "24 HR metoprolol succinate 25 MG Extended Release Oral Tablet",
+    "talk_code_is_product_level": true
+  },
+  "level1_echo": {
+    "mri_schema_valid": true,
+    "mri_layers_pass": 3,
+    "mri_symptom_code": "279039007",
+    "mri_diagnosis_code": "128196005",
+    "icu_filter_in_progress_drop_pct": 50.0,
+    "icu_filter_active_drop_pct": 100.0,
+    "agent_draft1_ok": false,
+    "agent_draft2_ok": true,
+    "agent_rxcui": "866427",
+    "n_allowed_medicationstatement_statuses": 8
+  },
+  "chart": "artifacts/row32_valid_json_not_enough.png",
+  "takeaway": "Validate actions, not payloads.",
+  "runtime_s": 8.757,
+  "chart_path": "/workspace/pydata-hackathon/batch4/row_32_valid_json_not_enough/artifacts/row32_valid_json_not_enough.png"
+}
